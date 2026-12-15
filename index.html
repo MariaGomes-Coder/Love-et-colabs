@@ -1,0 +1,2130 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Love &amp; Colabs – Open space</title>
+<meta name="claude:search" content="Jeu de drague au bureau et de révision du cours de sourcing, avec une carte façon Zelda : on déplace Rachel dans l'open space, on écoute les conseils de ses collègues acheteurs, puis on parle avec Mickaël et on répond aux QCM. Visual novel, quiz et jeu d'aventure vu de dessus, en français et en anglais.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@500;700&family=Special+Elite&family=Fredoka:wght@600&display=swap">
+<style>
+/* Layout: scène 16:9 façon visual novel, HUD au-dessus, boîte de dialogue en surimpression (sous la scène sur mobile). Univers unique et clair, volontairement mono-thème. */
+:root{
+  --ink:#2b2340;
+  --paper:#fbf7ff;
+  --wall:#e9e3f5;
+  --desk:#c9a27e;
+  --rose:#e2557a;
+  --blue:#3b6fd8;
+  --screen:#0f1a2e;
+  --screen-fg:#cfe3ff;
+  --muted:#6f6688;
+  --ok:#2f9e6b;
+  --bad:#d9443f;
+  --f-display:"Grandstander","Comic Sans MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:#f1ecf8;color:var(--ink);font-family:var(--f-body);font-size:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h1{font-family:var(--f-display);font-weight:800;font-size:1.6rem;margin:0;text-wrap:balance}
+h1 span{color:var(--rose)}
+.hud{position:absolute;top:3%;left:2.5%;z-index:4;display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);pointer-events:none;
+  background:#ffd6e3b3;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid #ffffff99;border-radius:999px;
+  padding:clamp(6px,1vw,10px) clamp(18px,2.6vw,30px) clamp(6px,1vw,10px) clamp(10px,1.4vw,16px)}
+.track{position:relative;display:block;width:clamp(70px,14vw,170px);height:clamp(8px,1.2vw,13px);background:#ffffffa6;border-radius:99px}
+.track i{display:block;height:100%;border-radius:99px;transition:width .6s ease}
+.perf .track i{background:linear-gradient(90deg,#ffd84d,#f5b800)}
+.tip{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:clamp(16px,2.4vw,26px);line-height:1;transition:left .6s ease;filter:drop-shadow(0 1px 2px #0003)}
+.tip.bump{animation:bump .5s}
+#rachele .perfbox{position:absolute;left:44%;top:0;transform:translate(-50%,-150%);z-index:3;width:clamp(100px,19vw,210px);pointer-events:none}
+.perftrack{background:#fff3c9;box-shadow:0 2px 6px #2b234033,inset 0 2px 3px #e0c76655}
+.perftrack i{background:linear-gradient(180deg,#ffe680,#ffcc1a 55%,#e8a800)!important}
+.perftrack .ltip{filter:drop-shadow(0 2px 3px #9a6a0066)}
+.xp{position:absolute;left:100%;top:50%;height:clamp(22px,3.6vw,40px);width:auto;margin-left:6px;pointer-events:none;animation:xp 1.5s ease-out forwards}
+@keyframes xp{0%{opacity:0;transform:translateY(-50%) scale(.4)}15%{opacity:1;transform:translateY(-50%) scale(1.15)}30%{transform:translateY(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-140%) scale(1)}}
+/* barre d'amour au-dessus de la tête d'Mickaël */
+#henri .lovebox{position:absolute;left:46%;top:0;transform:translate(-50%,-88%);z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(2px,.4vw,5px);width:clamp(100px,19vw,210px);pointer-events:none}
+.lives{display:flex;gap:clamp(2px,.4vw,5px)}
+.lives svg{width:clamp(12px,2.5vw,28px);height:auto;fill:url(#hg);filter:drop-shadow(0 2px 2px #8a1d4466);transition:fill .3s}
+.lives svg.lost{fill:#9b8fb4;filter:drop-shadow(0 1px 1px #0003)}
+.lives svg.breaking{animation:breakh .9s ease-in-out}
+@keyframes breakh{0%,100%{transform:none}15%,45%,75%{transform:translateX(-3px) rotate(-8deg)}30%,60%{transform:translateX(3px) rotate(8deg)}}
+.lovetrack{position:relative;width:100%;height:clamp(7px,1.4vw,15px);border-radius:99px;background:#e9dcff;border:clamp(1px,.25vw,3px) solid #fff;box-shadow:0 2px 6px #2b234033,inset 0 2px 3px #b9a6e055}
+.lovetrack i{display:block;height:100%;border-radius:99px;background:linear-gradient(180deg,#ff8ab3,#ff4f8b 55%,#e2366f);box-shadow:inset 0 2px 0 #ffffff66;transition:width .6s ease}
+.ltip{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:clamp(20px,3.6vw,40px);line-height:1;transition:left .6s ease;filter:drop-shadow(0 2px 3px #8a1d4466)}
+.ltip.bump{animation:lbump .6s}
+@keyframes lbump{40%{transform:translate(-50%,-50%) scale(1.5) rotate(-8deg)}}
+.spark{position:absolute;left:0;top:50%;font-size:clamp(10px,1.6vw,18px);color:#ffd84d;pointer-events:none;text-shadow:0 0 6px #fff;animation:spark .9s ease-out forwards}
+@keyframes spark{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2) rotate(90deg)}}
+@keyframes bump{50%{transform:translate(-50%,-50%) scale(1.4)}}
+/* notifications façon téléphone, en bas à droite */
+.notifs{position:absolute;right:2%;bottom:30%;width:min(36%,380px);z-index:6;display:flex;flex-direction:column;justify-content:flex-end;
+  align-items:stretch;gap:clamp(4px,.8vw,8px);pointer-events:none}
+.notif{width:100%;display:flex;gap:clamp(4px,.9vw,10px);align-items:flex-start;background:#fff8fbf2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-radius:clamp(8px,1.4vw,16px);padding:clamp(4px,.9vw,10px) clamp(6px,1vw,12px);box-shadow:0 10px 30px #2b234040;border:1px solid #ffd6e3;animation:nin .4s ease-out}
+.notif.out{animation:nout 1.4s ease-in forwards}
+@keyframes nin{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes nout{0%{opacity:1}100%{opacity:0;transform:scale(1.04);filter:blur(2px)}}
+.notif .ico{flex:none;width:clamp(20px,3.6vw,40px);height:clamp(20px,3.6vw,40px);border-radius:clamp(5px,.9vw,10px);display:grid;place-items:center;font-size:clamp(11px,1.9vw,21px);background:var(--rose)}
+.notif.perf .ico{background:#ffd84d}
+.notif .meta{font-size:clamp(8px,1.1vw,12.5px);color:var(--muted);font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.notif p{margin:2px 0 0;font-size:clamp(9.5px,1.4vw,16px);line-height:1.35;color:var(--ink)}
+.notif .body{min-width:0;flex:1}
+@media (max-width:640px){
+  .notifs{right:2%;bottom:3%;width:62%}
+  .notif:not(:last-child){display:none}
+  .notif .ico,.notif .meta{display:none}
+  .notif p{font-size:11.5px;margin:0}
+}
+.chip{font-family:var(--f-mono);font-size:clamp(9px,1.2vw,13px);box-shadow:0 3px 10px #2b234033;background:var(--screen);color:var(--screen-fg);padding:clamp(4px,.7vw,7px) clamp(8px,1.2vw,12px);border-radius:999px;font-variant-numeric:tabular-nums}
+.chip.warn{background:var(--bad);color:#fff}
+
+.stage{position:relative;width:100%;max-width:100%;border-radius:18px;overflow:hidden;background:var(--paper)}
+.scene{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#f3e3d3 url("decors/decor_bureau.jpg") center/cover no-repeat}
+/* écran du PC dans le décor : s'allume quand le QCM approche */
+.stage[data-scene="mail"] .scene{background-image:url("decors/decor_bureau_mail.jpg")}
+.stage[data-scene="ecran"] .scene{background-image:url("decors/decor_bureau_ecran.jpg")}
+.stage[data-scene="mail"] .sprite,.stage[data-scene="ecran"] .sprite{opacity:0;pointer-events:none}
+.sprite{transition:opacity .4s ease,transform .5s ease,filter .3s}
+/* zone de l'écran du PC dans le décor (cliquable quand un mail arrive) */
+.pc{position:absolute;left:34.2%;top:33.6%;width:32.5%;height:34%;border-radius:8px;pointer-events:none;z-index:2;
+  display:flex;flex-direction:column;gap:6%;padding:3% 4%;color:var(--ink);font-family:var(--f-mono)}
+.stage[data-scene="mail"] .pc{pointer-events:auto;cursor:pointer;animation:ring 1.1s ease-in-out infinite}
+.pc:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@keyframes ring{50%{box-shadow:0 0 0 6px #e2557a55,0 0 28px 8px #e2557a66}}
+.screenui{display:flex;flex-direction:column;gap:8px;height:100%}
+.screenui .mtop{display:flex;justify-content:space-between;gap:8px;font-size:clamp(9px,1.2vw,13px);font-weight:700;color:var(--muted)}
+.screenui .qnum{font-family:var(--f-display);font-weight:800;font-size:clamp(14px,2.6vw,30px);color:var(--ink);line-height:1.1}
+.qtime{height:8px;background:#e9e3f5;border-radius:9px;overflow:hidden}
+.qtime i{display:block;height:100%;background:var(--rose);width:100%;transition:width 1s linear}
+.verdict{font-family:var(--f-body);font-weight:800;font-size:clamp(12px,1.8vw,20px);margin-top:auto}
+
+/* personnages temporaires */
+.char{position:absolute;bottom:22%;width:22%;display:flex;flex-direction:column;align-items:center;transition:transform .5s ease,filter .3s}
+.char .head{width:42%;aspect-ratio:1;border-radius:50%;background:var(--c);position:relative;display:grid;place-items:center;font-size:clamp(14px,2.4vw,26px)}
+.char .body{width:80%;aspect-ratio:1/1.1;border-radius:40% 40% 8px 8px;background:var(--c);opacity:.85;margin-top:4%}
+.char .file{position:absolute;bottom:-18%;font-family:var(--f-mono);font-size:clamp(9px,1.1vw,11px);background:#fff;padding:2px 6px;border-radius:4px;white-space:nowrap;color:var(--muted)}
+.char .art{transition:filter .3s}
+.char.dim .art{filter:saturate(.4) brightness(.92)}
+#rachele{left:-6%}
+#henri{right:-2%}
+.sprite{bottom:0;top:auto;height:80%;width:auto;display:block}
+.sprite .art{height:100%;width:auto;max-width:none;display:block}
+#rachele .file{bottom:auto;top:12%;left:14%}
+@keyframes pulse2{50%{transform:translate(-50%,-55%) scale(1.3)}}
+#henri .file{bottom:auto;top:12%;left:auto;right:8%}
+#henri .file.todo{background:#fff3c4;color:#7a5a00}
+#henri{transform-origin:50% 100%}
+#henri.close{transform:translateX(-30%) scale(1.06)}
+.file{display:none}
+.face{font-family:var(--f-display);color:var(--ink);line-height:1}
+
+.heart{position:absolute;top:-22%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;
+  background:#fff;padding:3px 9px;border-radius:999px;font-weight:800;font-size:clamp(11px,1.4vw,14px);color:var(--rose)}
+.heart svg{width:1.1em;height:1.1em;fill:var(--rose)}
+.heart.pulse{animation:pulse .5s}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.3)}}
+.float{position:absolute;top:-30%;left:50%;font-family:var(--f-display);font-weight:800;font-size:clamp(16px,2.4vw,26px);
+  animation:up 1.6s ease-out forwards;pointer-events:none}
+@keyframes up{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-60px)}}
+
+/* dialogue */
+.box{position:relative;isolation:isolate;border-radius:18px;padding:clamp(10px,1.4vw,16px) clamp(16px,2.6vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(10px,2vw,22px);row-gap:8px;align-items:end;
+  border:3px solid #d2508c;box-shadow:inset 0 0 0 2px #ffe3ef,0 8px 24px #b8385c40;color:#2d1a2b;
+  background:
+    repeating-linear-gradient(0deg,#ffffff38 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(90deg,#ffffff38 0 1px,transparent 1px 26px),
+    radial-gradient(ellipse 38% 70% at 22% 30%,#ee7fb366,transparent 70%),
+    radial-gradient(ellipse 30% 60% at 70% 75%,#e968a64d,transparent 70%),
+    radial-gradient(ellipse 45% 80% at 55% 10%,#ffe0ee99,transparent 70%),
+    radial-gradient(circle at 88% 30%,#ffd1e680,transparent 40%),
+    linear-gradient(135deg,#f9c2dc,#f4a6cb 55%,#f7b8d6)}
+.box::before,.box::after{content:"";position:absolute;width:clamp(30px,4.6vw,58px);aspect-ratio:140/110;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20140%20110%22%20fill%3D%22none%22%20stroke%3D%22%23c43c7d%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%20%20%3Cpath%20stroke-width%3D%223%22%20d%3D%22M96%2092C74%2077%2060%2064%2060%2049c0-10%207-17%2016-17%208%200%2014%205%2020%2012%206-7%2012-12%2020-12%209%200%2016%207%2016%2017%200%2015-14%2028-32%2043z%22%20fill%3D%22%23ffd3e6%22/%3E%20%20%20%3Cpath%20stroke-width%3D%222%22%20d%3D%22M96%2082C80%2071%2070%2061%2070%2050c0-6%204-10%209-10%206%200%2011%204%2017%2011%22/%3E%20%20%20%3Cpath%20stroke-width%3D%222.4%22%20d%3D%22M8%20104c10-20%2026-30%2044-31%2014-1%2024-9%2026-22%201-10-6-17-14-16-7%201-10%208-6%2013%203%204%209%202%209-2%22/%3E%20%20%20%3Cpath%20stroke-width%3D%222%22%20d%3D%22M24%2098c8-4%2018-6%2028-4%22/%3E%20%20%20%3Cpath%20stroke-width%3D%222%22%20d%3D%22M118%2034c6-10%204-22-6-26-7-3-14%202-13%209%201%205%207%206%209%202%22/%3E%20%20%20%3Cg%20fill%3D%22%23e2558f%22%20stroke%3D%22none%22%3E%20%20%20%20%20%3Cpath%20d%3D%22M30%2070c-5-3-8-6-8-9%200-2%202-4%204-4%202%200%203%201%204%203%201-2%202-3%204-3%202%200%204%202%204%204%200%203-3%206-8%209z%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M44%2052c-3-2-5-4-5-6%200-1.5%201-2.5%202.5-2.5%201.2%200%202%20.7%202.5%201.8.5-1.1%201.3-1.8%202.5-1.8%201.5%200%202.5%201%202.5%202.5%200%202-2%204-5%206z%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M128%2014c-3-2-5-4-5-6%200-1.5%201-2.5%202.5-2.5%201.2%200%202%20.7%202.5%201.8.5-1.1%201.3-1.8%202.5-1.8%201.5%200%202.5%201%202.5%202.5%200%202-2%204-5%206z%22/%3E%20%20%20%20%20%3Cpath%20d%3D%22M70%20104c-4-2.5-6.5-5-6.5-7.5%200-2%201.5-3.2%203.2-3.2%201.5%200%202.6.9%203.3%202.3.7-1.4%201.8-2.3%203.3-2.3%201.7%200%203.2%201.2%203.2%203.2%200%202.5-2.5%205-6.5%207.5z%22/%3E%20%20%20%3C/g%3E%20%3C/svg%3E%20") center/contain no-repeat;pointer-events:none;z-index:-1}
+.box::before{right:6px;top:4px}
+.box::after{left:4px;bottom:3px;transform:rotate(180deg);opacity:.45}
+.box .text{grid-column:1;padding-right:clamp(14px,2.4vw,34px)}
+.box .name{grid-column:1/-1;justify-self:start}
+.box .choices{grid-column:1/-1}
+.box .choices:empty{display:none}
+.box .next{grid-column:2;align-self:end;white-space:nowrap}
+.stage .box{position:absolute;left:50%;right:auto;bottom:4%;z-index:5;transform:translateX(-50%);width:max-content;min-width:min(380px,60%);max-width:94%}
+.name{font-family:var(--f-display);font-weight:800;font-size:1rem}
+.name.rachele{color:#a8235a} .name.henri{color:#7b3fc4} .name.narr{color:#7a4a68}
+/* étiquette florale du nom */
+.box .name:not(.narr):not([hidden]){align-self:flex-start;display:inline-flex;align-items:center;margin-top:calc(-1 * clamp(26px,3.4vw,36px));
+  font-family:"Fredoka",var(--f-body);font-weight:600;font-size:clamp(15px,1.9vw,21px);line-height:1;letter-spacing:.02em;
+  padding:.28em .9em .32em;border-radius:999px;background:linear-gradient(180deg,#fff,#fff3f8);border:2px solid currentColor;
+  box-shadow:0 3px 0 color-mix(in srgb,currentColor 35%,transparent),0 6px 14px #b8385c33}
+.box .name.rachele{color:#c2306e}
+.box .name.henri{color:#7b3fc4}
+.box .name.qcm{color:#7a4a68}
+.text{font-size:1.05rem;line-height:1.45;max-width:62ch;min-height:0}
+.choices{display:flex;flex-direction:column;gap:6px}
+button{font:inherit;cursor:pointer;border:0}
+.choice{text-align:left;background:#ffffffcc;border:2px solid #f7c3da;border-radius:10px;padding:8px 12px;font-weight:600;color:var(--ink)}
+.choice:hover,.choice:focus-visible{border-color:var(--rose);outline:none}
+.next{align-self:flex-end;background:transparent;color:#2d1a2b;border-radius:999px;padding:6px 12px;font-weight:800;font-size:1.05rem;transition:background .2s,transform .15s}
+.next:hover{background:#ffffff66;transform:translateX(3px)}
+.next:focus-visible,.opt:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+
+/* QCM : réponses en bas, dans la boîte de dialogue */
+.opt{text-align:left;background:#fff;border:2px solid var(--wall);border-radius:10px;padding:8px 12px;font-weight:600;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff} .opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.name.qcm{color:var(--blue)}
+.stage[data-scene="ecran"] .box{padding:10px 14px;gap:6px}
+.stage[data-scene="ecran"] .text{min-height:0}
+.stage[data-scene="ecran"] .choices{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stage[data-scene="ecran"] .opt{padding:6px 10px;font-size:.92rem}
+@media (max-width:640px){.stage[data-scene="ecran"] .choices{grid-template-columns:1fr}}
+
+.victory{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:radial-gradient(circle,#fff6d8 0,#2b234099 70%);animation:pop .4s ease-out}
+.victory img{height:100%;width:auto;max-width:none}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+/* fin triste */
+.sad{position:absolute;inset:0;z-index:8;background:#3a3550 url("decors/fin_triste.jpg") 0 0/100% 100% no-repeat;animation:fadein .8s ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.sad .poster{position:absolute;left:46.2%;top:35.5%;width:18.8%;height:42.5%;display:flex;flex-direction:column;justify-content:center;gap:6%;
+  padding:2% 1.6%;text-align:center;font-family:"Special Elite","Courier New",monospace;color:#3b2a1c;transform:rotate(-1deg);
+  text-shadow:0 0 1px #3b2a1c66;mix-blend-mode:multiply}
+.sad .poster .big{font-size:clamp(14px,2.6vw,30px);font-weight:700;color:#7a1d16;letter-spacing:.02em;line-height:1;transform:rotate(-2deg)}
+.sad .poster p{margin:0;font-size:clamp(7px,1.15vw,13.5px);line-height:1.35}
+.sad .hit{position:absolute;border-radius:999px;background:transparent;z-index:2}
+.sad .hit:hover{background:#ffffff22}
+.sad .hit:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.finale{position:absolute;inset:0;z-index:7;display:flex;align-items:flex-end;justify-content:flex-end;
+  background:linear-gradient(90deg,#2b2340e6 0,#2b2340b3 45%,#2b234033 100%),url("decors/decor_bureau.jpg") center/cover;animation:pop .6s ease-out}
+.finale img{height:100%;width:auto;max-width:none;margin-right:4%}
+.finale .card{position:absolute;left:5%;top:50%;transform:translateY(-50%);max-width:44%;color:#fff;display:flex;flex-direction:column;gap:12px}
+.finale .tag{font-family:var(--f-mono);font-size:clamp(10px,1.2vw,13px);letter-spacing:.12em;color:#ffc4d3}
+.finale h2{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,4.4vw,48px);margin:0;line-height:1.05;text-wrap:balance}
+.finale p{margin:0;font-size:clamp(12px,1.6vw,17px);line-height:1.5}
+.finale .score{font-family:var(--f-mono);font-size:clamp(11px,1.3vw,14px);color:#ffc4d3}
+.finale button{align-self:flex-start;background:var(--rose);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800}
+/* écran titre : ta page en fond, des morceaux découpés animés par-dessus */
+.title{position:absolute;inset:0;z-index:9;overflow:hidden;background:#f3e3d3 url("decors/titre.jpg") 0 0/100% 100% no-repeat}
+.patch{position:absolute;background-image:url("decors/titre.jpg");background-repeat:no-repeat;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.patch.hop{animation:hop 1.5s ease-in-out infinite;transform-origin:50% 100%}
+.patch.hop.late{animation-delay:.75s}
+@keyframes hop{0%,50%,100%{transform:translateY(0)}62%{transform:translateY(0) scaleY(.985)}76%{transform:translateY(-3.5%)}90%{transform:translateY(0) scaleY(.99)}}
+.patch.logo{animation:breathe 2.4s ease-in-out infinite;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 75%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 75%,transparent 100%)}
+@keyframes breathe{50%{transform:scale(1.045) rotate(-.6deg)}}
+.patch.bubble{animation:bubble 1.8s ease-in-out infinite;transform-origin:30% 100%}
+@keyframes bubble{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8%) scale(1.08)}}
+.hit{position:absolute;border-radius:999px;background:transparent;z-index:3;transition:transform .15s,box-shadow .2s,background .2s}
+.hit:hover{background:#ffffff22;transform:scale(1.04)}
+.hit:active{transform:scale(.97)}
+.hit:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 #e2557a00}50%{box-shadow:0 0 18px 6px #e2557a99}}
+.toast{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);z-index:4;background:var(--ink);color:#fff;font-weight:700;
+  padding:8px 14px;border-radius:999px;font-size:clamp(11px,1.4vw,14px);white-space:nowrap}
+.fheart{position:absolute;bottom:-40px;z-index:2;pointer-events:none;animation:floatup linear forwards;filter:drop-shadow(0 2px 3px #b8385c55)}
+@keyframes floatup{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.95}100%{transform:translate(var(--dx),-115vh) rotate(var(--rot));opacity:0}}
+.note{font-size:.85rem;color:var(--muted);line-height:1.5;max-width:75ch}
+.note code{font-family:var(--f-mono);font-size:.8rem;background:var(--paper);padding:1px 5px;border-radius:4px}
+
+/* prologue */
+.prologue{position:absolute;inset:0;z-index:4;overflow:hidden;background:#1e1a24}
+.prologue img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;animation:kb 9s ease-out forwards}
+.prologue img.in{animation:kbin 9s ease-out forwards}
+@keyframes kbin{0%{opacity:0;transform:scale(1)}8%{opacity:1}100%{opacity:1;transform:scale(1.06)}}
+.skip{white-space:nowrap;position:absolute;top:calc(2.5% + env(safe-area-inset-top,0px));left:1.6%;z-index:2;border-radius:99px;padding:6px 14px;font-weight:800;
+  font-size:clamp(11px,1.3vw,14px);background:#ffffffd9;color:#a8235a;border:2px solid #f7c3da;box-shadow:0 3px 10px #2b234033}
+.skip:hover{background:#fff}
+.skip:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.dots{position:absolute;top:calc(3.6% + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff80;box-shadow:0 1px 3px #0004;transition:background .3s,transform .3s}
+.dots i.on{background:#ff4f8b;transform:scale(1.3)}
+/* bouton "L'histoire" sous DÉMARRER */
+.story{position:absolute;z-index:3;border-radius:999px;display:grid;place-items:center;white-space:nowrap;
+  background:linear-gradient(180deg,#3d3556,#241e35);color:#fff;border:2px solid #f7c3da;font-family:"Fredoka",var(--f-body);font-weight:600;
+  font-size:clamp(10px,1.55vw,17px);letter-spacing:.05em;box-shadow:0 4px 0 #15111f,0 6px 16px #2b234066;transition:transform .15s}
+.story:hover{transform:translateY(-2px)}
+.story:active{transform:translateY(2px);box-shadow:0 1px 0 #15111f}
+.story:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pick{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#ffffffcc;border:2px solid #f7c3da;border-radius:14px;
+  padding:10px 14px;font-weight:800;font-size:clamp(13px,1.5vw,16px);color:#2d1a2b}
+.pick:hover{background:#fff;border-color:#e2366f}
+.pick:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pick small{display:block;font-weight:600;color:#7a4a68;font-size:.82em}
+/* écran final de la fin heureuse */
+.happy{position:absolute;inset:0;z-index:8;background:#f3c27a url("fin/08_final.jpg") center/cover no-repeat;animation:fadein .8s ease-out}
+.happy .hlogo{position:absolute;right:8%;top:1.5%;width:28%;height:auto;max-width:none;filter:drop-shadow(0 6px 14px #5a2a1a55);animation:logoin 1s .2s both cubic-bezier(.2,1.4,.4,1)}
+@keyframes logoin{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
+.happy .hbtns{position:absolute;right:4.5%;top:41%;display:flex;flex-direction:column;align-items:flex-end;gap:clamp(4px,.8vw,9px);animation:fadein .6s .9s both}
+.hbtn{border-radius:999px;font-family:"Fredoka",var(--f-body);font-weight:600;letter-spacing:.03em;white-space:nowrap;font-size:clamp(8px,1.3vw,15px);transition:transform .15s}
+.hbtn.again{padding:.75em 1.6em;color:#fff;background:linear-gradient(180deg,#9b8fc4,#6e63a0);border:2px solid #d9d0f5;box-shadow:0 4px 0 #4b4278,0 8px 18px #2b234055}
+.hbtn.menu{padding:.6em 1.4em;color:#fff;background:linear-gradient(180deg,#3d3556,#241e35);border:2px solid #7a6f9e;box-shadow:0 4px 0 #15111f,0 6px 14px #2b234055}
+.stage:has(#happy:not([hidden])) .gear{display:none}
+@media (max-width:640px){
+  .happy .hlogo{right:4%;width:34%}
+  .happy .hbtns{top:auto;bottom:3%;right:50%;transform:translateX(50%);flex-direction:row;align-items:center}
+  .hbtn{font-size:8.5px}
+}
+.hbtn:hover{transform:translateY(-2px)}
+.hbtn:active{transform:translateY(2px)}
+.hbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* mail d'avertissement (jaune) sur l'écran du PC */
+.warnmail{position:absolute;inset:6% 5%;z-index:3;display:flex;flex-direction:column;gap:5%;padding:5% 6%;border-radius:8px;
+  background:linear-gradient(180deg,#fff6c9,#ffe27a);border:3px solid #e8a800;color:#4a3500;font-family:var(--f-body);
+  box-shadow:0 0 0 0 #ffcc1a88;animation:warnin .45s cubic-bezier(.2,1.4,.4,1),warnpulse 1.4s .5s ease-in-out infinite}
+@keyframes warnin{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes warnpulse{50%{box-shadow:0 0 22px 6px #ffcc1aaa}}
+.wm-top{display:flex;justify-content:space-between;gap:6px;font-size:clamp(7px,1vw,12px);color:#7a5a00}
+.wm-subj{font-weight:800;font-size:clamp(8px,1.25vw,15px);color:#a06a00}
+.warnmail p{margin:0;font-size:clamp(7.5px,1.15vw,14px);line-height:1.35;font-weight:600}
+/* plein écran */
+.fsbtn{position:absolute;top:calc(2.5% + env(safe-area-inset-top,0px));left:1.6%;z-index:30;width:clamp(30px,4.4vw,46px);height:clamp(30px,4.4vw,46px);border-radius:50%;
+  display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffd3e6,#f27fb0 70%,#d2508c);border:clamp(2px,.3vw,3px) solid #fff;box-shadow:0 3px 10px #b8385c66;transition:transform .2s}
+.fsbtn svg{width:55%;height:55%;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fsbtn:hover{transform:scale(1.08)}
+.fsbtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{left:calc(1.6% + clamp(38px,5.4vw,56px))!important}
+body.fs{overflow:hidden}
+body.fs .stage{position:fixed;inset:0;z-index:1000;border-radius:0;max-width:none;background:#1e1a24;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+body.fs .scene{width:min(100%, calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 16 / 9));flex:none}
+/* plein écran sur grand écran : texte nettement plus grand */
+@media (min-height:501px){
+  body.fs .stage .box{bottom:2.5%;width:84%;min-width:0;max-width:84%;padding:clamp(18px,2.6vh,34px) clamp(26px,3.4vw,54px);row-gap:clamp(10px,1.4vh,16px)}
+  body.fs .text{font-size:clamp(20px,max(3.4vh,1.75vw),36px);line-height:1.45;max-width:none}
+  body.fs .choices{gap:clamp(8px,1.2vh,14px)}
+  body.fs .choice,body.fs .opt{font-size:clamp(18px,max(2.9vh,1.5vw),30px);padding:.6em 1em;border-radius:14px}
+  body.fs .next{font-size:clamp(19px,max(3vh,1.55vw),32px)}
+  body.fs .box .name:not(.narr):not([hidden]){font-size:clamp(20px,max(3.2vh,1.7vw),34px);margin-top:calc(-1 * clamp(34px,5vh,56px))}
+  body.fs .box::before,body.fs .box::after{width:clamp(50px,6vw,90px)}
+  /* QCM en plein écran : même taille que les dialogues */
+  body.fs .stage[data-scene="ecran"] .box{padding:clamp(18px,2.6vh,34px) clamp(26px,3.4vw,54px);row-gap:clamp(10px,1.4vh,16px)}
+  body.fs .stage[data-scene="ecran"] .text{font-size:clamp(20px,max(3.4vh,1.75vw),36px);font-weight:700}
+  body.fs .stage[data-scene="ecran"] .choices{gap:clamp(8px,1.2vh,14px)}
+  body.fs .stage[data-scene="ecran"] .opt{font-size:clamp(18px,max(2.9vh,1.5vw),30px);padding:.55em .9em}
+}
+@media (max-width:640px), (max-aspect-ratio:1/1){
+  body.fs .stage{justify-content:center}
+  body.fs .scene{width:100%}
+  body.fs .stage .box{position:relative;left:auto;right:auto;bottom:auto;transform:none;width:100%;min-width:0;max-width:none;border-radius:0}
+}
+/* téléphone à l'horizontale (peu de hauteur) : boîte de dialogue compacte */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+  body.fs .stage .box,.stage .box{padding:6px 14px;row-gap:4px;max-width:78%;min-width:0;bottom:2%}
+  .box .name:not(.narr):not([hidden]){font-size:13px;margin-top:-22px}
+  .text{font-size:12.5px;line-height:1.35}
+  .choices{gap:4px}
+  .choice,.opt{font-size:11.5px;padding:4px 10px;border-radius:8px}
+  .next{font-size:12px;padding:3px 8px}
+  .box::before,.box::after{width:26px}
+}
+/* Noah */
+#noah{right:-2%;animation:noahin .5s ease-out}
+@keyframes noahin{from{opacity:0;transform:translateX(12%)}to{opacity:1;transform:none}}
+.name.noah,.box .name.noah{color:#2e9e4f}
+/* notification de mise à jour (b2wise) sur l'écran du PC */
+.warnmail.upd{background:linear-gradient(180deg,#eef7ff,#cfe6ff);border-color:#3b82c4;color:#16324f;animation:warnin .45s cubic-bezier(.2,1.4,.4,1)}
+.warnmail.upd .wm-top{color:#2d5a85}
+.warnmail.upd .wm-subj{color:#1d5f9e}
+.updbar{height:7px;border-radius:9px;background:#ffffffaa;overflow:hidden;margin-top:auto}
+.updbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#3b82c4,#36b6c9)}
+.warnmail.upd.loading .updbar i{animation:updload 2.8s ease-in-out forwards}
+@keyframes updload{to{width:100%}}
+/* fiche de révision */
+.fiche{position:absolute;inset:0;z-index:35;display:grid;place-items:center;padding:3%;background:#1e2a3acc;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow:auto}
+.fcard{width:min(720px,100%);max-height:100%;overflow:auto;border-radius:16px;border:3px solid #3b82c4;box-shadow:0 14px 40px #0006;
+  padding:clamp(14px,2.4vw,28px);display:flex;flex-direction:column;gap:clamp(10px,1.6vw,16px);color:#16324f;
+  background:repeating-linear-gradient(180deg,#fff 0 31px,#dbe9f7 31px 32px)}
+.fhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid #3b82c4;padding-bottom:8px}
+.fhead h3{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(18px,2.4vw,28px);color:#1d5f9e}
+.fhead span{font-size:clamp(11px,1.2vw,13px);color:#2d5a85;font-weight:700}
+.fcard ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:clamp(10px,1.6vw,16px)}
+.fcard li{padding-left:.2em}
+.fcard p{margin:0 0 4px;line-height:1.45}
+.fq{font-weight:800;font-size:clamp(15px,1.7vw,19px)}
+.fa{font-weight:800;color:var(--ok);font-size:clamp(14px,1.55vw,17px)}
+.fx{font-size:clamp(14px,1.5vw,17px);background:#fff8d6;border-left:4px solid #ffcc1a;padding:6px 10px;border-radius:6px}
+.fcard .pinkbtn{align-self:center;flex:none;padding:10px 28px}
+body.fs .fq{font-size:clamp(18px,2.8vh,26px)} body.fs .fa,body.fs .fx{font-size:clamp(16px,2.5vh,23px)}
+/* paramètres */
+.gear{position:absolute;top:calc(2.5% + env(safe-area-inset-top,0px));right:1.6%;z-index:30;width:clamp(30px,4.4vw,46px);height:clamp(30px,4.4vw,46px);border-radius:50%;
+  display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffd3e6,#f27fb0 70%,#d2508c);border:clamp(2px,.3vw,3px) solid #fff;
+  box-shadow:0 3px 10px #b8385c66;transition:transform .3s}
+.gear svg{width:62%;height:62%;fill:#fff;filter:drop-shadow(0 1px 1px #8a1d4466)}
+.gear:hover{transform:rotate(60deg)}
+.gear:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.settings{position:absolute;inset:0;z-index:31;display:grid;place-items:center;background:#2b234066;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.panel{width:min(420px,90%);max-height:92%;overflow:auto;border-radius:20px;border:3px solid #d2508c;box-shadow:inset 0 0 0 2px #ffe3ef,0 14px 40px #2b234055;
+  padding:clamp(12px,2vw,22px);display:flex;flex-direction:column;gap:clamp(8px,1.4vw,14px);color:#2d1a2b;
+  background:repeating-linear-gradient(0deg,#ffffff38 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#ffffff38 0 1px,transparent 1px 22px),linear-gradient(135deg,#fbd0e4,#f4a6cb)}
+.panel h3{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(18px,2.6vw,26px);text-align:center;color:#a8235a}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffffffb3;border-radius:14px;padding:8px 12px;font-weight:800;font-size:clamp(13px,1.5vw,16px)}
+.row .lbl{display:flex;align-items:center;gap:8px}
+.switch{position:relative;width:50px;height:28px;border-radius:99px;background:#cdbfdc;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.switch[aria-checked="true"]{background:#e2366f}
+.switch[aria-checked="true"]::after{transform:translateX(22px)}
+.switch:focus-visible,.langs button:focus-visible,.setclose:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.langs{display:flex;gap:6px}
+.langs button{border-radius:99px;padding:5px 12px;font-weight:800;background:#fff;color:#a8235a;border:2px solid #f7c3da}
+.langs button[aria-pressed="true"]{background:#e2366f;color:#fff;border-color:#e2366f}
+.gamebtns{display:flex;gap:10px}
+.pinkbtn{flex:1;border-radius:999px;padding:10px 12px;font-weight:800;font-size:clamp(13px,1.5vw,16px);white-space:nowrap;color:#fff;
+  background:linear-gradient(180deg,#c43c7d,#a8235a);border:2px solid #fff;box-shadow:0 3px 0 #7d1842,0 6px 14px #a8235a44;transition:transform .15s}
+.pinkbtn:hover{transform:translateY(-2px)}
+.pinkbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #7d1842}
+.pinkbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.confirm{flex:none}
+.restart{white-space:nowrap;border-radius:99px;padding:5px 12px;font-weight:800;background:#fff;color:#a8235a;border:2px solid #f7c3da}
+.restart.yes{background:#e2366f;color:#fff;border-color:#e2366f}
+.restart:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.setclose{align-self:center;background:#2d1a2b;color:#fff;border-radius:99px;padding:8px 22px;font-weight:800}
+@media (max-width:640px){
+  .box{grid-template-columns:minmax(0,1fr)}
+  .box .next{grid-column:1;justify-self:end}
+  .box .text{padding-right:clamp(14px,6vw,34px)}
+  .stage .box{position:relative;left:auto;right:auto;bottom:auto;transform:none;width:auto;min-width:0;max-width:none;border-radius:0 0 18px 18px;border-width:3px 0 0}
+  .stage:has(#title:not([hidden])) .box,.stage:has(#finale:not([hidden])) .box,.stage:has(#sad:not([hidden])) .box,.stage:has(#happy:not([hidden])) .box{display:none}
+}
+/* ===== Carte de l'open space ===== */
+.mapwrap{position:absolute;inset:0;z-index:4;overflow:hidden;background:#f3d9bb}
+.mapwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;outline:none}
+.goal{position:absolute;top:calc(2.5% + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);max-width:calc(100% - 130px);width:max-content;background:#fff8fbf2;
+  border:2px solid #f7c3da;border-radius:16px;padding:6px 14px;font-weight:800;font-size:clamp(13px,1.6vw,17px);line-height:1.25;text-align:center;color:#a8235a;box-shadow:0 3px 10px #2b234033;pointer-events:none}
+.mface{position:absolute;left:4%;top:17%;width:clamp(96px,21%,230px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:clamp(3px,.5vw,6px) solid #fff;box-shadow:0 0 0 3px #d2508c,0 10px 26px #2b234055;background:#ffe3ef;animation:pop .3s ease-out}
+.mface img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.stage.walking .box{display:none!important}
+.mpad{display:none}
+.stage.walking .mpad{display:flex;position:absolute;left:0;right:0;bottom:3%;z-index:6;justify-content:space-between;align-items:flex-end;padding:0 2.5%;pointer-events:none;gap:12px}
+.joy{position:relative;width:112px;height:112px;flex:none;border-radius:50%;background:#ffffff8c;border:3px solid #fff;box-shadow:0 3px 12px #2b234033;touch-action:none;pointer-events:auto}
+.joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd3e6,#f27fb0 70%,#d2508c);border:3px solid #fff;box-shadow:0 3px 8px #b8385c66}
+.mbtns{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}
+.mbtns button{pointer-events:auto;min-height:44px;border-radius:999px;padding:10px 20px;font-weight:800;font-size:16px;white-space:nowrap;touch-action:manipulation}
+.mbtns button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#mAct{color:#fff;background:linear-gradient(180deg,#e2366f,#a8235a);border:2px solid #fff;box-shadow:0 3px 0 #7d1842,0 6px 14px #a8235a44}
+#mNotes{background:#fff;color:#a8235a;border:2px solid #f7c3da}
+@media (hover:hover) and (pointer:fine) and (min-width:641px){.joy{display:none}}
+@media (max-width:640px){
+  .stage.mapping .scene{aspect-ratio:1/1}
+  .stage.walking .mpad{position:static;padding:14px 16px;align-items:center;background:#f9c2dc}
+  .goal{font-size:13px;padding:5px 10px;border-radius:12px}
+  .mface{width:34%;top:20%}
+}
+@media (max-height:500px) and (min-aspect-ratio:1/1){.goal{font-size:12px;padding:4px 10px}.joy{width:96px;height:96px}.mface{width:15%}}
+.name.georges,.box .name.georges{color:#a4531d}.name.sarah,.box .name.sarah{color:#bf4632}.name.marc,.box .name.marc{color:#2f5580}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9cc0"/><stop offset=".6" stop-color="#ff4f8b"/><stop offset="1" stop-color="#e2366f"/></linearGradient></defs></svg>
+<div class="wrap">
+
+  <div class="stage" id="stage" data-scene="bureau">
+   <div class="scene">
+    <div class="pc" id="pc" role="button" tabindex="-1" aria-label="Ouvrir le mail">
+      <div class="warnmail" id="warnMail" hidden role="alert">
+        <div class="wm-top"><span>⚠️ <b id="wmFrom">Direction des Achats</b></span><span id="wmNow">maintenant</span></div>
+        <div class="wm-subj" id="wmSubj">Objet : Votre performance</div>
+        <p id="wmBody">Attention à votre performance : les erreurs d'inattention s'accumulent. Si cela continue, votre poste est en jeu.</p>
+      </div>
+      <div class="warnmail upd" id="updMail" hidden role="alert">
+        <div class="wm-top"><span>🔄 <b id="updFrom">b2wise</b></span><span id="updNow">maintenant</span></div>
+        <div class="wm-subj" id="updSubj"></div>
+        <p id="updBody"></p>
+        <div class="updbar"><i></i></div>
+      </div>
+      <div class="screenui" id="screenui" hidden>
+        <div class="mtop"><span>INNOVATECH</span><span id="qcountdown">20 s</span></div>
+        <div class="qnum" id="qnum">QCM</div>
+        <div class="qtime"><i id="qbar"></i></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </div>
+    <div class="char sprite" id="rachele">
+      <div class="perfbox">
+        <div class="lovetrack perftrack" role="meter" aria-label="Performance" aria-valuemin="0" aria-valuemax="100" id="perfMeter"><i id="perfBar"></i><b class="ltip" id="perfTip">🌟</b></div>
+        <img class="xp" id="xp" alt="" hidden>
+      </div>
+      <img src="rachele/rachele_neutre.png" alt="Rachel" class="art" id="racheleImg"><span class="face" id="racheleFace" hidden></span><span class="file" id="racheleFile">rachele_neutre.png</span></div>
+    <div class="char sprite" id="henri">
+      <div class="lovebox" id="lovebox">
+        <div class="lives" id="lives" role="img" aria-label="4 cœurs sur 4"></div>
+        <div class="lovetrack" role="meter" aria-label="Amour" aria-valuemin="0" aria-valuemax="100" id="loveMeter"><i id="loveBar"></i><b class="ltip" id="loveTip">💖</b></div>
+      </div>
+      <img src="henri/henri_charmeur.png" alt="Mickaël" class="art" id="henriImg"><span class="face" id="henriFace" hidden></span><span class="file" id="henriFile">henri_charmeur.png</span>
+    </div>
+    <div class="char sprite" id="noah" hidden>
+      <img src="noah/noah_bienveillant.png" alt="Noah" class="art" id="noahImg"><span class="face" id="noahFace" hidden></span><span class="file" id="noahFile"></span>
+    </div>
+
+    <div class="prologue" id="prologue" hidden aria-label="Prologue">
+      <img id="proImg" alt="">
+      <div class="dots" id="proDots" aria-hidden="true"></div>
+      <button class="skip" id="proSkip">Passer ⏭</button>
+    </div>
+    <div class="title" id="title" role="dialog" aria-label="Logistique &amp; Cœurs, écran titre">
+      <button class="hit" id="play" aria-label="Démarrer"></button>
+      <button class="story" id="story">🎬 PROLOGUE</button>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+    <div class="sad" id="sad" hidden role="dialog" aria-label="Fin triste : un cœur brisé">
+      <div class="poster">
+        <span class="big" id="posterBig">Vous êtes virée !</span>
+        <p id="posterP1">Et votre amant a trouvé quelqu'un d'autre avec qui passer du temps… 💔</p>
+        <p id="posterP2">Revenez quand vous maîtriserez mieux vos cours !</p>
+      </div>
+      <button class="hit" id="sadRestart" aria-label="Recommencer"></button>
+      <button class="hit" id="sadMenu" aria-label="Retour au menu"></button>
+    </div>
+    <div class="happy" id="happy" hidden role="dialog" aria-label="Fin heureuse : un cœur guéri">
+      <img class="hlogo" src="fin/logo_fin.png" alt="Logistique &amp; Cœurs – Fin heureuse : un cœur guéri">
+      <div class="hbtns">
+        <button class="hbtn again" id="happyAgain">VOULEZ-VOUS RECOMMENCER ?</button>
+        <button class="hbtn menu" id="happyMenu">RETOUR AU MENU</button>
+      </div>
+    </div>
+    <div class="finale" id="finale" hidden>
+      <img src="henri/henri_fin_parfaite.png" alt="Mickaël, chemise ouverte, souriant">
+      <div class="card">
+        <span class="tag" id="finTag">FIN PARFAITE · 100 / 100</span>
+        <h2>Love &amp; Colabs</h2>
+        <p id="finText">Zéro retard, zéro rupture, et un tiramisu pour deux le jeudi. Mickaël a desserré sa cravate… et son cœur.</p>
+        <span class="score" id="finScore">♥ Amour 100 · Performance 100</span>
+        <button id="replay">Rejouer ↺</button>
+      </div>
+    </div>
+    <div class="victory" id="victory" hidden><img src="rachele/rachele_victoire.png" alt="Rachel victorieuse"></div>
+    <div class="mapwrap" id="mapwrap" hidden>
+      <canvas id="map" tabindex="0" aria-label="Open space : flèches pour marcher, Entrée pour parler"></canvas>
+      <div class="goal" id="mGoal" aria-live="polite"></div>
+      <div class="mface" id="mFace" hidden><img id="mFaceImg" alt=""></div>
+    </div>
+    <div class="notifs" id="notifs" aria-live="polite"></div>
+    <button class="fsbtn" id="fsBtn" aria-label="Plein écran"><svg viewBox="0 0 24 24" aria-hidden="true" id="fsIco"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="gear" id="gear" aria-label="Paramètres" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button>
+    <div class="fiche" id="fiche" hidden role="dialog" aria-modal="true" aria-labelledby="ficheTitle">
+      <div class="fcard">
+        <div class="fhead"><h3 id="ficheTitle">Fiche de révision</h3><span id="ficheSub"></span></div>
+        <ol id="ficheList"></ol>
+        <button class="pinkbtn" id="ficheDone">J'ai compris</button>
+      </div>
+    </div>
+    <div class="settings" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="setTitle">
+      <div class="panel">
+        <h3 id="setTitle">Paramètres</h3>
+        <div class="row"><span class="lbl">🎵 <span id="lblMusic">Musique</span></span><button class="switch" id="swMusic" role="switch" aria-checked="true" aria-labelledby="lblMusic"></button></div>
+        <div class="row"><span class="lbl">🔊 <span id="lblSfx">Sons</span></span><button class="switch" id="swSfx" role="switch" aria-checked="true" aria-labelledby="lblSfx"></button></div>
+        <div class="row"><span class="lbl">🌍 <span id="lblLang">Langue</span></span><span class="langs"><button id="langFr" aria-pressed="true">FR</button><button id="langEn" aria-pressed="false">EN</button></span></div>
+        <div class="gamebtns" id="gameBtns" hidden>
+          <button class="pinkbtn" id="menuBtn">Menu</button>
+          <button class="pinkbtn" id="restartBtn">Recommencer</button>
+        </div>
+        <button class="setclose" id="setClose">Fermer</button>
+      </div>
+    </div>
+   </div>
+    <div class="box" id="box">
+      <div class="name" id="name"></div>
+      <div class="text" id="text"></div>
+      <div class="choices" id="choices"></div>
+      <button class="next" id="next">Suivant ▸</button>
+    </div>
+    <div class="mpad" id="mPad">
+      <div class="joy" id="mJoy" aria-hidden="true"><i></i></div>
+      <div class="mbtns"><button id="mAct" hidden></button><button id="mNotes"></button></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const QCM_EVERY = 2;   // un mail + QCM tous les 2 messages reçus par Rachel (répliques de Mickaël)
+const QCM_TIME = 20;
+const Q_PER_PAUSE = 3;   // 3 questions par pause QCM
+const ERRORS_PER_HEART = 3; // 3 erreurs = 1 cœur perdu
+const HEARTS = 5;          // 5 manches (1 par thème du cours), 5 cœurs
+
+/* ===== Langue ===== */
+let LANG = "fr";
+try{ LANG = localStorage.getItem("lc-lang") || "fr"; }catch(e){}
+/* deux liens : …#fr ouvre la version française, …#en la version anglaise */
+if (location.hash === "#en" || location.hash === "#fr") LANG = location.hash.slice(1);
+window.addEventListener("hashchange", ()=>{ if (location.hash === "#en" || location.hash === "#fr") setLang(location.hash.slice(1)); });
+const tr = x => (x && typeof x === "object" && !Array.isArray(x)) ? (x[LANG] ?? x.fr) : x;
+const UI = {
+  next:{fr:"Suivant ▸",en:"Next ▸"}, replay:{fr:"Rejouer ↺",en:"Play again ↺"},
+  mail:{fr:"Ding ! Un nouveau mail vient d'arriver sur ton PC. Clique sur l'écran pour l'ouvrir.",en:"Ding! A new email just landed on your computer. Click the screen to open it."},
+  round:{fr:"Manche",en:"Round"}, question:{fr:"Question",en:"Question"},
+  good:{fr:"✔ Bonne réponse",en:"✔ Correct"}, bad:{fr:"✘ Mauvaise réponse",en:"✘ Wrong answer"}, late:{fr:"⏱ Temps écoulé",en:"⏱ Time's up"},
+  now:{fr:"maintenant",en:"now"}, nosave:{fr:"Aucune partie sauvegardée pour l'instant",en:"No saved game yet"},
+  bye:{fr:"Je t'aimais bien, tu sais… mais un bon acheteur cherche partout, vérifie tout et ne choisit jamais seulement sur le prix. Reviens quand tu maîtriseras ton sourcing.",en:"I really liked you, you know… but a good buyer searches everywhere, checks everything and never chooses on price alone. Come back when you've mastered your sourcing."},
+  wmFrom:{fr:"Direction des Achats",en:"Purchasing Management"}, wmSubj:{fr:"Objet : Votre performance",en:"Subject: Your performance"},
+  wmBody:{fr:"Attention à votre performance : les erreurs d'inattention s'accumulent. Si cela continue, votre poste est en jeu.",en:"Watch your performance: careless mistakes are piling up. If this continues, your job is at risk."},
+  wmNarr:{fr:"Un nouveau mail s'affiche sur son écran… la direction n'a pas l'air contente.",en:"A new email pops up on her screen… management doesn't look happy."},
+  fsIn:{fr:"Plein écran",en:"Full screen"}, fsOut:{fr:"Quitter le plein écran",en:"Exit full screen"},
+  ouch:{fr:"(Aïe. Ça ne l'a pas mis de bonne humeur…)",en:"(Ouch. That didn't put him in a good mood…)"},
+  settings:{fr:"Paramètres",en:"Settings"}, restartRow:{fr:"Recommencer la partie",en:"Restart the game"}, restartBtn:{fr:"Recommencer",en:"Restart"}, restartYes:{fr:"Oui, recommencer",en:"Yes, restart"}, menuRow:{fr:"Retour au menu",en:"Back to menu"}, menuBtn:{fr:"Menu",en:"Menu"}, menuYes:{fr:"Oui, quitter",en:"Yes, quit"}, music:{fr:"Musique",en:"Music"}, sfx:{fr:"Sons",en:"Sound effects"}, lang:{fr:"Langue",en:"Language"}, close:{fr:"Fermer",en:"Close"},
+  finTag:{fr:"FIN PARFAITE · 100 / 100",en:"PERFECT ENDING · 100 / 100"},
+  finText:{fr:"Zéro retard, zéro rupture, et un tiramisu pour deux le jeudi. Mickaël a desserré sa cravate… et son cœur.",en:"Zero delays, zero stock-outs, and tiramisu for two on Thursday. Mickaël loosened his tie… and his heart."},
+  finScore:{fr:"♥ Amour 100 · Performance 100",en:"♥ Love 100 · Performance 100"},
+  posterBig:{fr:"Vous êtes virée !",en:"You're fired!"},
+  posterP1:{fr:"Et votre amant a trouvé quelqu'un d'autre avec qui passer du temps… 💔",en:"And your sweetheart found someone else to spend time with.... 💔"},
+  posterP2:{fr:"Revenez quand vous maîtriserez mieux vos cours !",en:"Come back when you've mastered your lessons!"},
+  lostHeart:{fr:n=>`💔 Vous avez perdu un cœur ! Il vous en reste ${n}… Il faut finir avec les ${HEARTS} pour gagner 😰`,en:n=>`💔 You lost a heart! ${n} left… You need all ${HEARTS} at the end to win 😰`},
+  allLost:{fr:"💔 Tous les cœurs sont perdus… Mickaël s'éloigne 😢",en:"💔 All hearts are lost… Mickaël is drifting away 😢"}
+};
+const t = k => tr(UI[k]);
+
+const CHARS = {
+  rachele:   {name:{fr:"Rachel · Achats",en:"Rachel · Purchasing"}, cls:"rachele"},
+  henri: {name:{fr:"Mickaël · Supply",en:"Mickaël · Supply Chain"}, cls:"henri"},
+  noah: {name:{fr:"Noah · IT Maintenance",en:"Noah · IT Maintenance"}, cls:"noah"},
+  narr:  {name:"", cls:"narr"}
+};
+const FACES = {neutre:"◡", sourire:"ᵔᴗᵔ", gene:"˘︹˘", rougit:"⁄ᴗ⁄", fache:"︶︿︶"};
+
+const SCRIPT = {
+  n1:{who:"narr", text:"Lundi, 9 h 02. Open space du 3e étage. Les Achats et la Supply partagent enfin le même plateau.", next:"f0"}
+};
+
+/* ===== Les 11 phrases de Mickaël : toutes dites, dans un ordre différent à chaque partie ===== */
+const FLIRTS = [
+  {exp:"sourire",  fr:"Alors, cette première semaine ? Si quelqu'un t'embête, tu peux venir te plaindre à la supply. Surtout à moi.",
+   en:"So, how's your first week? If anyone bothers you, you can come and complain to Supply. Especially to me."},
+  {exp:"sourire",  fr:"Tu t'adaptes vite, dis donc. Moi il m'a fallu trois mois pour comprendre le logiciel de stock, alors un peu d'aide de ta part ne serait pas de refus.",
+   en:"You're settling in fast! It took me three months to understand the stock software, so a little help from you wouldn't hurt."},
+  {exp:"charmeur", fr:"Ta présentation fournisseurs était vraiment claire. Tu pourrais me la refaire, mais autour d'un verre ?",
+   en:"Your supplier presentation was really clear. Could you give it to me again, over a drink?"},
+  {exp:"charmeur", fr:"Tu aimes le sourcing ? Parce que moi j'ai l'impression d'avoir trouvé une perle rare dans l'équipe.",
+   en:"Do you like sourcing? Because I feel like I've found a rare gem on the team."},
+  {exp:"sourire",  fr:"Si tu as des questions sur la boîte, n'hésite pas. Et si tu n'en as pas… n'hésite pas quand même.",
+   en:"If you have questions about the company, don't hesitate. And if you don't… don't hesitate anyway."},
+  {exp:"charmeur", fr:"On fait un point vendredi sur les livraisons ? Je pensais à 18 h, en terrasse. Pour la luminosité, évidemment.",
+   en:"Shall we review deliveries on Friday? I was thinking 6 p.m., on a terrace. For the lighting, obviously."},
+  {exp:"charmeur", fr:"Si je remplissais ton RFI, j'aurais combien de chances d'entrer dans ta short list ?",
+   en:"If I filled in your RFI, what are my chances of making your short list?"},
+  {exp:"charmeur", fr:"Je travaille en juste-à-temps, mais avec toi j'aimerais bien prendre mon temps. Un café ?",
+   en:"I work just-in-time, but with you I'd like to take my time. Coffee?"},
+  {exp:"charmeur", fr:"On dit que la supply et les achats doivent travailler main dans la main… on commence quand ?",
+   en:"They say Supply and Purchasing should work hand in hand… when do we start?"},
+  {exp:"charmeur", fr:"Sur ta grille multicritère, tu me mettrais combien en fiabilité ?",
+   en:"On your scoring grid, how much would you give me for reliability?"},
+  {exp:"charmeur", fr:"Tous mes flux passent par ton bureau… c'est peut-être un signe, non ?",
+   en:"All my flows go through your desk… maybe that's a sign, right?"}
+];
+/* réponses de Rachel écrites par l'illustratrice : froide (−5) / joueuse (+5) / corpo (+10) — même ordre que FLIRTS */
+const REPLIES = [
+  [{fr:"« Tout va bien, merci. Je saurai gérer seule. »",en:"“All good, thanks. I can handle it myself.”",love:-5},{fr:"« Et si c'est toi qui m'embêtes, je vais me plaindre à qui ? »",en:"“And if you're the one bothering me, who do I complain to?”",love:5},{fr:"« Très bonne semaine, merci ! C'est rassurant de savoir que la supply veille sur moi. »",en:"“A great week, thanks! It's reassuring to know Supply is looking out for me.”",love:10}],
+  [{fr:"« Il y a un tutoriel sur l'intranet. Il est très bien fait. »",en:"“There's a tutorial on the intranet. It's very well made.”",love:-5},{fr:"« Trois mois ? Je vais devoir te donner des cours particuliers, alors. »",en:"“Three months? I'll have to give you private lessons, then.”",love:5},{fr:"« Avec plaisir, je te montrerai mes astuces. Ça me fera une bonne excuse pour passer à la supply. »",en:"“With pleasure, I'll show you my tricks. It'll give me a good excuse to drop by Supply.”",love:10}],
+  [{fr:"« Je t'envoie le PowerPoint par mail, ce sera plus simple. »",en:"“I'll email you the PowerPoint, it'll be easier.”",love:-5},{fr:"« Seulement si c'est toi qui paies la tournée. Les achats, ça négocie toujours. »",en:"“Only if you buy the round. Purchasing always negotiates.”",love:5},{fr:"« Merci, ça me touche ! On peut en reparler, je suis sûre qu'on trouvera un moment. »",en:"“Thanks, that's sweet! Let's talk about it, I'm sure we'll find a moment.”",love:10}],
+  [{fr:"« Je préfère qu'on reste sur les fournisseurs, si ça ne te dérange pas. »",en:"“I'd rather we stick to suppliers, if you don't mind.”",love:-5},{fr:"« Attention, une perle rare, ça se mérite. Il faut passer la présélection. »",en:"“Careful, a rare gem has to be earned. You'll need to pass preselection.”",love:5},{fr:"« C'est gentil, ça fait plaisir pour une nouvelle. Et j'ai aussi l'impression d'être bien tombée. »",en:"“That's kind, it's nice to hear as a newcomer. And I feel I landed in the right place too.”",love:10}],
+  [{fr:"« Ma manager m'a déjà tout expliqué, merci. »",en:"“My manager already explained everything, thanks.”",love:-5},{fr:"« D'accord. Première question : tu fais toujours ce numéro aux nouvelles ? »",en:"“OK. First question: do you always pull this act on new people?”",love:5},{fr:"« C'est noté. J'ai déjà quelques questions… je viendrai te voir, alors. »",en:"“Noted. I already have a few questions… I'll come and see you, then.”",love:10}],
+  [{fr:"« Vendredi 10 h en salle de réunion, ça me va très bien. »",en:"“Friday 10 a.m. in the meeting room suits me fine.”",love:-5},{fr:"« Pour la luminosité, bien sûr. Je viendrai avec mes lunettes de soleil et mes dossiers. »",en:"“For the lighting, of course. I'll bring my sunglasses and my files.”",love:5},{fr:"« Vendredi, ça me va. Pour le lieu, je te laisse proposer, tu connais mieux le quartier que moi. »",en:"“Friday works. I'll let you choose the place, you know the area better than I do.”",love:10}],
+  [{fr:"« Aucune. Tu ne remplis pas les critères éliminatoires. »",en:"“None. You don't meet the elimination criteria.”",love:-5},{fr:"« Tout dépend de tes réponses. Pour l'instant, ton dossier est en cours d'étude. »",en:"“It all depends on your answers. For now, your file is under review.”",love:5},{fr:"« Disons que ta candidature est bien partie. Il me faudra juste quelques informations complémentaires. »",en:"“Let's say your application is off to a good start. I'll just need some additional information.”",love:10}],
+  [{fr:"« J'ai déjà pris le mien, merci. »",en:"“I've already had mine, thanks.”",love:-5},{fr:"« Un café, d'accord. Mais attention, je suis très exigeante sur les délais de livraison. »",en:"“A coffee, fine. But careful, I'm very strict about delivery times.”",love:5},{fr:"« Avec plaisir. On parlera des commandes… et peut-être d'autre chose. »",en:"“With pleasure. We'll talk about orders… and maybe something else.”",love:10}],
+  [{fr:"« On commence par tes prévisions de stock. Je les attends toujours. »",en:"“We start with your stock forecasts. I'm still waiting for them.”",love:-5},{fr:"« Doucement, on n'en est qu'à la phase de sourcing. »",en:"“Easy, we're only at the sourcing stage.”",love:5},{fr:"« Bonne idée. Je trouve qu'on forme déjà une bonne équipe, toi et moi. »",en:"“Good idea. I think we already make a good team, you and me.”",love:10}],
+  [{fr:"« Je note les fournisseurs, pas les collègues. »",en:"“I rate suppliers, not colleagues.”",love:-5},{fr:"« Pour l'instant 3 sur 5. Il va falloir faire tes preuves. »",en:"“For now, 3 out of 5. You'll have to prove yourself.”",love:5},{fr:"« Pour l'instant, tu es plutôt bien noté. Je te dirai le reste après évaluation. »",en:"“So far you're rated quite well. I'll tell you the rest after the evaluation.”",love:10}],
+  [{fr:"« C'est surtout le chemin le plus court vers l'imprimante. »",en:"“It's mostly the shortest way to the printer.”",love:-5},{fr:"« Un signe, peut-être. Ou alors tu as un vrai problème d'optimisation des flux. »",en:"“A sign, maybe. Or you have a real flow-optimisation problem.”",love:5},{fr:"« C'est pratique, ça me permet de te voir plus souvent. Pour le travail, bien sûr. »",en:"“It's handy, it lets me see you more often. For work, of course.”",love:10}],
+];
+/* versions de chaque phrase selon l'humeur de Mickaël : 1 = moins dragueur (après une réponse méchante), 2 = corpo (si on ne le drague toujours pas) */
+const FLIRT_MOODS = [
+  [{fr:"Alors, cette première semaine ? Si tu as le moindre souci, la supply est là pour t'aider.",en:"So, how's your first week? If you have any problem at all, Supply is here to help."},{fr:"Bonjour Rachel. Comment se passe ta première semaine ? N'hésite pas à remonter tes difficultés à la supply.",en:"Hello Rachel. How is your first week going? Feel free to report any difficulties to Supply."}],
+  [{fr:"Tu t'adaptes vite. Il m'a fallu trois mois pour maîtriser le logiciel de stock… si tu as des astuces, je suis preneur.",en:"You're settling in fast. It took me three months to master the stock software… if you have tips, I'm all ears."},{fr:"Tu prends vite tes marques. Si tu as des astuces sur le logiciel de stock, partage-les avec l'équipe.",en:"You're finding your feet quickly. If you have tips on the stock software, share them with the team."}],
+  [{fr:"Ta présentation fournisseurs était vraiment claire. Tu pourrais me la refaire, à l'occasion ?",en:"Your supplier presentation was really clear. Could you walk me through it again sometime?"},{fr:"Ta présentation fournisseurs était claire. Tu pourras l'envoyer à toute l'équipe supply ?",en:"Your supplier presentation was clear. Could you send it to the whole Supply team?"}],
+  [{fr:"Tu aimes le sourcing ? On voit que tu es passionnée, c'est agréable de travailler avec toi.",en:"Do you like sourcing? You can tell you're passionate, it's nice working with you."},{fr:"Tu aimes le sourcing ? Ton travail est apprécié par la supply, en tout cas.",en:"Do you like sourcing? Supply appreciates your work, anyway."}],
+  [{fr:"Si tu as des questions sur la boîte, n'hésite pas à venir me voir.",en:"If you have questions about the company, feel free to come and see me."},{fr:"Si tu as des questions sur nos process, tu peux me les envoyer par mail.",en:"If you have questions about our processes, you can email them to me."}],
+  [{fr:"On fait un point vendredi sur les livraisons ? En fin de journée, si ça t'arrange.",en:"Shall we review deliveries on Friday? At the end of the day, if that suits you."},{fr:"On fait un point vendredi sur les livraisons ? 10 h en salle de réunion, je t'envoie l'invitation.",en:"Shall we review deliveries on Friday? 10 a.m. in the meeting room, I'll send you the invite."}],
+  [{fr:"Si tu as besoin d'infos pour ton RFI, je peux t'aider à remplir la partie supply.",en:"If you need information for your RFI, I can help fill in the Supply part."},{fr:"Pour ton RFI, je t'envoie les données de capacité et de délais de la supply.",en:"For your RFI, I'll send you Supply's capacity and lead-time data."}],
+  [{fr:"Je travaille en juste-à-temps, alors une petite pause café me ferait du bien. Tu viens ?",en:"I work just-in-time, so a quick coffee break would do me good. Coming?"},{fr:"Je travaille en juste-à-temps : peux-tu me confirmer les dates de livraison de la semaine ?",en:"I work just-in-time: can you confirm this week's delivery dates?"}],
+  [{fr:"On dit que la supply et les achats doivent travailler main dans la main. On s'organise un point ?",en:"They say Supply and Purchasing should work hand in hand. Shall we set up a meeting?"},{fr:"La supply et les achats doivent travailler ensemble : je propose un point hebdomadaire.",en:"Supply and Purchasing must work together: I suggest a weekly meeting."}],
+  [{fr:"Sur ta grille multicritère, j'espère que la supply est bien notée en fiabilité.",en:"On your scoring grid, I hope Supply scores well on reliability."},{fr:"Sur ta grille multicritère, pense à intégrer nos indicateurs de fiabilité des livraisons.",en:"On your scoring grid, remember to include our delivery reliability indicators."}],
+  [{fr:"Tous mes flux passent par ton bureau… au moins, on se croise souvent.",en:"All my flows go through your desk… at least we run into each other a lot."},{fr:"Tous mes flux passent par ton bureau, je te mets en copie des suivis de livraison.",en:"All my flows go through your desk, I'll copy you on the delivery tracking."}]
+];
+const APOLOGY = [
+  null,
+  {fr:"Oups… pardon, je suis peut-être allé un peu trop loin. Je ne voulais pas te mettre mal à l'aise.", en:"Oops… sorry, maybe I went a bit too far. I didn't mean to make you uncomfortable.", exp:"gene"},
+  {fr:"D'accord, message reçu. Je reste professionnel, promis.", en:"Alright, message received. I'll keep it professional, I promise.", exp:"decu"},
+  {fr:"Bien noté.", en:"Duly noted.", exp:"neutre"}
+];
+function buildFlirts(){
+  for (const k in SCRIPT) if (k[0] === "f" || k[0] === "a") delete SCRIPT[k];
+  for (const k in SCRIPT_EN) if (k[0] === "f") delete SCRIPT_EN[k];
+  const order = shuffle(FLIRTS.map((_,i)=>i));
+  order.forEach((fi, k)=>{
+    const F = FLIRTS[fi], R = shuffle(REPLIES[fi]);   // ses 3 réponses, dans un ordre mélangé
+    const next = k === order.length-1 ? "fin" : "f"+(k+1);
+    SCRIPT["f"+k] = {who:"henri", fi, exp:{henri:F.exp, rachele: F.exp === "charmeur" ? "rougit" : "sourire"}, text:F.fr,
+      choices: R.map(r=>({t:r.fr, love:r.love, next: r.love < 0 ? "a"+k : next}))};
+    SCRIPT_EN["f"+k] = {text:F.en, choices: R.map(r=>r.en)};
+    SCRIPT["a"+k] = {who:"henri", apology:true, noCount:true, next};   // il s'excuse juste après une réponse méchante
+  });
+}
+
+const SCRIPT_EN = {
+  n1:{text:"Monday, 9:02 a.m. Third-floor open space. Purchasing and Supply Chain finally share the same floor."},
+  n2:{text:"Hi! Are you the new buyer? I'm Mickaël, from Supply Chain. I have a feeling we'll be talking a lot."},
+  n3:{text:"(He's kind of cute… What do I say?)", choices:["“Nice to meet you! I hope you're more patient than my suppliers.”","“If you're here to chase me about orders, this is off to a bad start.”","“Yeah, hi. Sorry, I've got 40 emails to deal with.”"]},
+  n4a:{text:"Patient, yes. Except when a container gets stuck in Rotterdam."},
+  n4b:{text:"Ah… okay. I'll come back with croissants, then."},
+  n4c:{text:"No worries, I'll let you work. Good luck!"},
+  n5:{text:"A little later. Mickaël comes back and perches on the corner of your desk."},
+  n6:{text:"What are you up to this weekend?", choices:["“Nothing planned… and you?”","“Revising my Incoterms. Living the dream.”","“Why, do you need my schedule for the S&OP?”"]},
+  n7a:{text:"Me neither. Funny, that."},
+  n7b:{text:"Ha! I knew you were my kind of person."},
+  n7c:{text:"Uh, no, it was… a real question."},
+  n8:{text:"There's a little Italian place downstairs. On Thursdays they make huge tiramisus.", choices:["“Is that an invitation?”","“Only if you sign off on my forecasts first.”","“I eat at my desk, too much work.”"]},
+  n9a:{text:"Maybe it is. Thursday, 12:30?"},
+  n9b:{text:"Deal. A negotiator, too."},
+  n9c:{text:"I understand. Another time, maybe."},
+  n10:{text:"By the way, the pallet supplier chased me again. Could you take a look at his order?"},
+  n11:{text:"Thanks. With you in Purchasing, it feels like Supply Chain can finally breathe."},
+  n12:{text:"So… Thursday, the tiramisu, is it still on?", choices:["“Only if you tell me how your planning works.”","“We'll see… if my suppliers deliver on time.”","“I have a supplier audit that day.”"]},
+  n13a:{text:"It's a date. I'll bring my best charts."},
+  n13b:{text:"Then I'll keep my fingers crossed for your suppliers."},
+  n13c:{text:"Oh… Another time, then."}
+};
+/* ===== QCM : cours « Sourcing et présélection des fournisseurs » =====
+   5 manches = 5 thèmes du cours. 5 questions par manche, 3 tirées au hasard.
+   a = index de la bonne réponse. c = plainte de Mickaël si la question est ratée. */
+const ROUNDS = [
+  /* Manche 1 : L'essentiel, le vocabulaire */
+  [
+    {q:"Comment appelle-t-on le service qui exprime le besoin d'achat ?",
+     o:["Le prescripteur", "Le panel fournisseurs", "L'acheteur", "Le fournisseur de secours"], a:0,
+     c:"Tu as commandé les PC sans demander au service informatique ce qu'il lui fallait vraiment. On a reçu 40 machines trop faibles pour leurs logiciels : tout repart chez le fournisseur !",
+     en:{q:"What do you call the department that expresses the purchasing need?", o:["The prescriber", "The supplier panel", "The buyer", "The backup supplier"], c:"You ordered the PCs without asking IT what they really needed. We got 40 machines too weak for their software: everything goes back to the supplier!"}},
+    {q:"La long list, c'est…",
+     o:["La liste de tous les fournisseurs trouvés lors du sourcing", "La liste des 3 à 5 fournisseurs retenus", "Les fournisseurs déjà référencés par l'entreprise", "La liste des critères éliminatoires"], a:0,
+     c:"Tu as envoyé l'appel d'offres aux 18 fournisseurs de cartons d'un coup ? Personne n'a eu le temps d'analyser les réponses, et mon stock de cartons est à zéro.",
+     en:{q:"The long list is…", o:["The list of all suppliers found during sourcing", "The list of the 3 to 5 suppliers kept", "The suppliers already approved by the company", "The list of elimination criteria"], c:"You sent the tender to all 18 box suppliers at once? Nobody had time to analyse the answers, and my box stock is at zero."}},
+    {q:"Le panel fournisseurs désigne…",
+     o:["Tous les fournisseurs trouvés lors du sourcing", "Les fournisseurs déjà référencés par l'entreprise", "Les fournisseurs écartés", "Un tableau de notes pondérées"], a:1,
+     c:"Tu as cherché un nouveau transporteur à l'autre bout du pays alors qu'on en avait déjà un, référencé et fiable, dans notre panel. Trois semaines perdues !",
+     en:{q:"The supplier panel means…", o:["All suppliers found during sourcing", "The suppliers already approved by the company", "The suppliers ruled out", "A table of weighted scores"], c:"You looked for a new carrier across the country when we already had a reliable, approved one in our panel. Three weeks lost!"}},
+    {q:"Quand envoie-t-on une RFP ou une RFQ (demande de proposition ou de devis) ?",
+     o:["Pendant le sourcing, pour trouver des fournisseurs", "Pendant la présélection, pour s'informer", "Lors de l'appel d'offres, après la présélection", "Après la signature du contrat"], a:2,
+     c:"Tu as demandé les prix aux fournisseurs avant même de savoir s'ils étaient capables de livrer. On a perdu un mois à comparer des devis de fournisseurs qui ne tenaient pas la route.",
+     en:{q:"When is an RFP or RFQ (request for proposal or quotation) sent?", o:["During sourcing, to find suppliers", "During preselection, to gather information", "During the tender, after preselection", "After the contract is signed"], c:"You asked suppliers for prices before even knowing if they could deliver. We lost a month comparing quotes from suppliers who couldn't keep up."}},
+    {q:"Un critère éliminatoire, c'est…",
+     o:["Un critère qui rapporte des points en plus", "Une condition obligatoire : non remplie, le fournisseur est écarté", "Le prix le plus bas", "Un critère qu'on fixe après avoir vu les offres"], a:1,
+     c:"Le fournisseur retenu n'avait pas la capacité de produire nos volumes : c'était éliminatoire, et tu l'as quand même gardé. On est en rupture sur la moitié des références !",
+     en:{q:"An elimination criterion is…", o:["A criterion that gives bonus points", "A mandatory condition: if it isn't met, the supplier is ruled out", "The lowest price", "A criterion set after seeing the offers"], c:"The chosen supplier couldn't produce our volumes: that was an elimination criterion, and you kept him anyway. Half our items are out of stock!"}}
+  ],
+  /* Manche 2 : Le sourcing */
+  [
+    {q:"Quelle est la toute première étape de la démarche de sourcing ?",
+     o:["Rechercher les fournisseurs", "Choisir la stratégie de sourcing", "Analyser le besoin : quoi, combien, quand, quel budget", "Analyser le marché"], a:2,
+     c:"Tu as cherché des fournisseurs avant de savoir combien il nous fallait de palettes. On en a reçu 500 au lieu de 5 000 : l'entrepôt est bloqué !",
+     en:{q:"What is the very first step of the sourcing process?", o:["Searching for suppliers", "Choosing the sourcing strategy", "Analysing the need: what, how many, when, what budget", "Analysing the market"], c:"You looked for suppliers before knowing how many pallets we needed. We got 500 instead of 5,000: the warehouse is stuck!"}},
+    {q:"Quel est le résultat du sourcing ?",
+     o:["Une short list", "Une long list", "Un contrat signé", "Une grille multicritère"], a:1,
+     c:"Tu as encore consulté les mêmes fournisseurs par habitude. Trois fabricants d'emballages moins chers étaient dans les annuaires : on a payé 20 % de trop !",
+     en:{q:"What is the outcome of sourcing?", o:["A short list", "A long list", "A signed contract", "A scoring grid"], c:"You consulted the same suppliers out of habit again. Three cheaper packaging makers were in the directories: we overpaid by 20%!"}},
+    {q:"Entre quelles étapes se placent le sourcing et la présélection ?",
+     o:["Entre l'expression du besoin et l'appel d'offres", "Entre l'appel d'offres et la signature", "Entre la livraison et le paiement", "Entre l'audit et la facturation"], a:0,
+     c:"La CCI organisait une rencontre avec les fournisseurs de la région, et personne n'y est allé. Un concurrent y a trouvé un super fournisseur de palettes… pas nous.",
+     en:{q:"Between which steps do sourcing and preselection take place?", o:["Between expressing the need and the tender", "Between the tender and signing", "Between delivery and payment", "Between the audit and invoicing"], c:"The Chamber of Commerce held a meeting with local suppliers and nobody went. A competitor found a great pallet supplier there… not us."}},
+    {q:"Lequel de ces éléments n'est PAS un objectif du sourcing ?",
+     o:["Faire jouer la concurrence", "Signer directement avec le premier fournisseur trouvé", "Réduire le risque de dépendre d'un seul fournisseur", "Connaître le marché : prix, acteurs, innovations"], a:1,
+     c:"+30 % sur la facture, et on ne peut rien dire : on n'a personne d'autre ! Sans concurrence, c'est le fournisseur qui fixe les règles.",
+     en:{q:"Which of these is NOT a goal of sourcing?", o:["Creating competition", "Signing straight away with the first supplier found", "Reducing the risk of depending on one supplier", "Knowing the market: prices, players, innovations"], c:"+30% on the invoice, and we can't say a thing: we have no one else! Without competition, the supplier makes the rules."}},
+    {q:"Dans les objectifs du sourcing, « intégrer des critères RSE » signifie…",
+     o:["Choisir toujours le moins cher", "Privilégier des fournisseurs locaux, écoresponsables ou des entreprises adaptées", "N'avoir qu'un seul fournisseur", "Automatiser tous les achats"], a:1,
+     c:"Le client nous a demandé notre politique RSE pour le renouvellement du contrat… et aucun de nos fournisseurs n'est local ni écoresponsable. On risque de perdre le marché !",
+     en:{q:"Among sourcing goals, “including CSR criteria” means…", o:["Always choosing the cheapest", "Favouring local, eco-friendly or disability-inclusive suppliers", "Having only one supplier", "Automating every purchase"], c:"The client asked for our CSR policy to renew the contract… and none of our suppliers is local or eco-friendly. We might lose the deal!"}}
+  ],
+  /* Manche 3 : Stratégies et matrice de Kraljic */
+  [
+    {q:"Quel est le principal inconvénient du single sourcing (un seul fournisseur) ?",
+     o:["Une gestion plus lourde", "La dépendance", "Des délais longs et la douane", "Des prix toujours plus élevés"], a:1,
+     c:"Notre seul fournisseur vient de fermer et on n'a aucune solution de secours. Tu as mis tous nos œufs dans le même panier… La prochaine fois, prévois toujours un plan B !",
+     en:{q:"What is the main drawback of single sourcing (one supplier)?", o:["Heavier management", "Dependence", "Long lead times and customs", "Always higher prices"], c:"Our only supplier just shut down and we have no backup. You put all our eggs in one basket… Next time, always have a plan B!"}},
+    {q:"Quels sont les inconvénients du sourcing international (global sourcing) ?",
+     o:["Des prix plus élevés", "Des délais longs, la douane, des risques qualité et éthique", "Une forte dépendance à un seul fournisseur", "Une gestion plus lourde de plusieurs fournisseurs"], a:1,
+     c:"Les pièces commandées à l'autre bout du monde sont bloquées en douane depuis trois semaines. Mes clients attendent et je n'ai rien à expédier.",
+     en:{q:"What are the drawbacks of international (global) sourcing?", o:["Higher prices", "Long lead times, customs, quality and ethical risks", "Heavy dependence on one supplier", "Heavier management of several suppliers"], c:"The parts ordered from the other side of the world have been stuck in customs for three weeks. Customers are waiting and I have nothing to ship."}},
+    {q:"Selon quels deux critères la matrice de Kraljic classe-t-elle les achats ?",
+     o:["Le prix et la qualité", "L'impact financier et le risque d'approvisionnement", "Le délai et la localisation", "Le nombre de fournisseurs et la taille de l'entreprise"], a:1,
+     c:"Tu as passé deux semaines à négocier des stylos et des post-it… Pendant ce temps, personne n'a relancé la commande de pièces urgentes pour mes machines !",
+     en:{q:"Which two criteria does the Kraljic matrix use to classify purchases?", o:["Price and quality", "Financial impact and supply risk", "Lead time and location", "Number of suppliers and company size"], c:"You spent two weeks negotiating pens and sticky notes… Meanwhile nobody chased the urgent parts for my machines!"}},
+    {q:"Pour un achat « critique » (faible impact, fort risque), quelle stratégie adopter ?",
+     o:["Faire jouer la concurrence", "Simplifier et automatiser", "Sécuriser : stock et fournisseur de secours", "Créer un partenariat durable"], a:2,
+     c:"Notre seul fournisseur vient de fermer et on n'a aucune solution de secours. Tu as mis tous nos œufs dans le même panier… La prochaine fois, prévois toujours un plan B !",
+     en:{q:"For a “bottleneck” purchase (low impact, high risk), which strategy?", o:["Create competition", "Simplify and automate", "Secure supply: stock and a backup supplier", "Build a lasting partnership"], c:"Our only supplier just shut down and we have no backup. You put all our eggs in one basket… Next time, always have a plan B!"}},
+    {q:"Pour un achat « levier » (fort impact, faible risque), quelle stratégie adopter ?",
+     o:["Faire jouer la concurrence", "Garder un seul fournisseur", "Sécuriser avec du stock", "Simplifier et automatiser"], a:0,
+     c:"Tu as acheté tout le mobilier chez un seul vendeur sans comparer. Le service d'à côté a eu les mêmes chaises 25 % moins cher ailleurs…",
+     en:{q:"For a “leverage” purchase (high impact, low risk), which strategy?", o:["Create competition", "Keep a single supplier", "Secure supply with stock", "Simplify and automate"], c:"You bought all the furniture from one seller without comparing. The team next door got the same chairs 25% cheaper elsewhere…"}}
+  ],
+  /* Manche 4 : La présélection */
+  [
+    {q:"Combien de fournisseurs garde-t-on en général dans la short list ?",
+     o:["Un seul", "3 à 5", "10 à 15", "Tous ceux de la long list"], a:1,
+     c:"+30 % sur la facture, et on ne peut rien dire : on n'a personne d'autre ! Sans concurrence, c'est le fournisseur qui fixe les règles.",
+     en:{q:"How many suppliers are usually kept in the short list?", o:["Only one", "3 to 5", "10 to 15", "All of the long list"], c:"+30% on the invoice, and we can't say a thing: we have no one else! Without competition, the supplier makes the rules."}},
+    {q:"Une santé financière fragile (redressement judiciaire, pertes) est…",
+     o:["Un critère comparatif", "Un critère éliminatoire", "Un bonus dans la grille", "Sans importance si le prix est bas"], a:1,
+     c:"Le fournisseur de cartons était en redressement judiciaire… Il a fermé, et on a perdu l'acompte qu'on lui avait versé !",
+     en:{q:"Weak financial health (receivership, losses) is…", o:["A comparison criterion", "An elimination criterion", "A bonus in the grid", "Unimportant if the price is low"], c:"The box supplier was in receivership… He closed down, and we lost the deposit we paid him!"}},
+    {q:"Quel outil de présélection sert à vérifier la solidité d'un fournisseur ?",
+     o:["L'analyse financière", "La matrice de Kraljic", "La long list", "Le salon professionnel"], a:0,
+     c:"Personne n'a vérifié les comptes du transporteur sur Infogreffe. Il a déposé le bilan, et toutes nos livraisons de la semaine sont perdues.",
+     en:{q:"Which preselection tool is used to check a supplier's soundness?", o:["Financial analysis", "The Kraljic matrix", "The long list", "The trade show"], c:"Nobody checked the carrier's accounts on Infogreffe. He filed for bankruptcy, and this week's deliveries are all lost."}},
+    {q:"À quoi sert une RFI (Request for Information) ?",
+     o:["Demander un devis chiffré", "S'informer sur un fournisseur : taille, capacité, clients, certifications", "Signer le contrat", "Noter les offres finales"], a:1,
+     c:"Les clients nous renvoient tout ! Tu n'as demandé ni échantillon ni certification ? Un fournisseur, ça se teste avant de lui faire confiance.",
+     en:{q:"What is an RFI (Request for Information) for?", o:["Asking for a priced quote", "Learning about a supplier: size, capacity, clients, certifications", "Signing the contract", "Scoring the final offers"], c:"Customers are sending everything back! You asked for no samples and no certification? A supplier has to be tested before you trust them."}},
+    {q:"Comment obtient-on le score d'un fournisseur dans une grille multicritère ?",
+     o:["En gardant sa meilleure note", "En faisant la somme des notes multipliées par leur coefficient", "En comptant le nombre de critères remplis", "En prenant seulement la note du prix"], a:1,
+     c:"Tu as choisi « au feeling », sans grille de notation. Le fournisseur retenu était le pire en qualité : la moitié des étiquettes se décollent dans mes cartons.",
+     en:{q:"How is a supplier's score obtained in a scoring grid?", o:["By keeping their best mark", "By adding up the marks multiplied by their weight", "By counting how many criteria are met", "By taking only the price mark"], c:"You chose on gut feeling, without a scoring grid. The supplier picked was the worst on quality: half the labels peel off in my boxes."}}
+  ],
+  /* Manche 5 : Les impacts d'un mauvais sourcing */
+  [
+    {q:"Que prend en compte le TCO (Total Cost of Ownership) ?",
+     o:["Seulement le prix d'achat", "Le prix et la marge du fournisseur", "Le prix, le transport, l'entretien et le remplacement", "Uniquement le transport"], a:2,
+     c:"Ton fournisseur nous a vendu des produits bon marché à remplacer au bout de deux ans : au final, ils coûtent plus cher, et ils ont bousillé mes machines !",
+     en:{q:"What does TCO (Total Cost of Ownership) include?", o:["Only the purchase price", "The price and the supplier's margin", "Price, transport, maintenance and replacement", "Transport only"], c:"Your supplier sold us cheap products that need replacing after two years: in the end they cost more, and they wrecked my machines!"}},
+    {q:"Responsabilité de l'entreprise engagée, sanctions, litiges : de quel impact s'agit-il ?",
+     o:["Juridique", "Financier", "Opérationnel", "Qualité"], a:0,
+     c:"Le prestataire employait des salariés non déclarés… et c'est nous qui pouvons être tenus responsables ! Vérifier les documents légaux, ce n'est pas une option.",
+     en:{q:"Company liability, penalties, lawsuits: which impact is this?", o:["Legal", "Financial", "Operational", "Quality"], c:"The contractor employed undeclared workers… and we can be held responsible! Checking legal documents is not optional."}},
+    {q:"Scandale médiatique, perte de confiance des clients et des salariés : de quel impact s'agit-il ?",
+     o:["Image et RSE", "Financier", "Opérationnel", "Dépendance"], a:0,
+     c:"On fait la une des journaux, et pas pour de bonnes raisons… Notre sous-traitant exploitait ses ouvriers. L'éthique d'un fournisseur, ça se vérifie dès la présélection.",
+     en:{q:"Media scandal, loss of trust from customers and employees: which impact is this?", o:["Image and CSR", "Financial", "Operational", "Dependence"], c:"We're in the headlines, and not for good reasons… Our subcontractor was exploiting its workers. A supplier's ethics must be checked from preselection."}},
+    {q:"Produits défectueux, non conformes, réclamations, rappels : de quel impact s'agit-il ?",
+     o:["Juridique", "Qualité", "Humain et interne", "Dépendance"], a:1,
+     c:"Les clients nous renvoient tout ! Tu n'as demandé ni échantillon ni certification ? Un fournisseur, ça se teste avant de lui faire confiance.",
+     en:{q:"Defective or non-compliant products, complaints, recalls: which impact is this?", o:["Legal", "Quality", "Human and internal", "Dependence"], c:"Customers are sending everything back! You asked for no samples and no certification? A supplier has to be tested before you trust them."}},
+    {q:"Salariés mécontents, temps perdu, crédibilité de l'acheteur atteinte : de quel impact s'agit-il ?",
+     o:["Humain et interne", "Juridique", "Dépendance", "Image et RSE"], a:0,
+     c:"Toute l'équipe a mal au dos et ma boîte mail déborde de plaintes. Un achat raté, ce sont des collègues qui en souffrent tous les jours.",
+     en:{q:"Unhappy staff, wasted time, damaged buyer credibility: which impact is this?", o:["Human and internal", "Legal", "Dependence", "Image and CSR"], c:"The whole team has back pain and my inbox is overflowing with complaints. A bad purchase means colleagues suffer every single day."}},
+    {q:"Laquelle de ces pratiques est une erreur à éviter ?",
+     o:["Diversifier les sources", "Prévoir un fournisseur de secours", "Fixer les critères après avoir vu les offres", "Raisonner en coût global"], a:2,
+     c:"Tu as changé les critères après avoir vu les offres pour faire gagner ton fournisseur préféré. La direction s'en est rendu compte, et c'est la Supply qui doit tout justifier !",
+     en:{q:"Which of these practices is a mistake to avoid?", o:["Diversifying sources", "Planning a backup supplier", "Setting the criteria after seeing the offers", "Thinking in total cost"], c:"You changed the criteria after seeing the offers so your favourite supplier would win. Management noticed, and now Supply has to justify everything!"}}
+  ]
+];
+const qText = Q => LANG==="en" && Q.en ? Q.en.q : Q.q;
+const qOpts = Q => LANG==="en" && Q.en ? Q.en.o : Q.o;
+const qComplaint = Q => LANG==="en" && Q.en ? Q.en.c : Q.c;
+const shuffle = arr => { const r = arr.slice(); for (let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return r; };
+const nodeText = id => {
+  const n = SCRIPT[id];
+  if (n && n.apology){ const A = APOLOGY[Math.min(S.apol || 1, 3)]; return tr(A); }
+  if (n && n.fi != null && S.mood > 0) return tr(FLIRT_MOODS[n.fi][S.mood - 1]);
+  return LANG==="en" && SCRIPT_EN[id] ? SCRIPT_EN[id].text : n.text;
+};
+const choiceText = (id,i) => LANG==="en" && SCRIPT_EN[id] && SCRIPT_EN[id].choices ? SCRIPT_EN[id].choices[i] : SCRIPT[id].choices[i].t;
+
+const $ = id => document.getElementById(id);
+let S;
+
+function reset(){
+  MAP.leave();
+  $("prologue").hidden = true;
+  buildFlirts(); ["warnMail","updMail","fiche","noah"].forEach(id=>$(id).hidden = true); $("henri").hidden = false;
+  S = {mood:0, apol:0, lastMood:0, pro:null, love:50, perf:70, errors:0, lives:HEARTS, node:"n1", recv:0, counted:{}, pendingMail:false, scene:"bureau", inQcm:false, ended:false, interrupt:null, qIndex:0, qTimer:null};
+  setScene("bureau");
+  QUIET = true; setExp("rachele","neutre"); setExp("henri","neutre"); QUIET = false;
+  $("henri").classList.remove("close");
+  $("next").textContent = t("next"); $("notifs").innerHTML = "";
+  updateHud(); render();
+}
+
+const clamp = v => Math.max(0, Math.min(100, v));
+function updateHud(){
+  $("perfBar").style.width = S.perf+"%"; $("perfTip").style.left = S.perf+"%";
+  $("loveBar").style.width = S.love+"%"; $("loveTip").style.left = S.love+"%";
+  $("perfMeter").setAttribute("aria-valuenow", S.perf); $("loveMeter").setAttribute("aria-valuenow", S.love);
+  const L = $("lives");
+  if (L.children.length !== HEARTS) L.innerHTML = HEART.repeat(HEARTS);
+  [...L.children].forEach((h,i)=>h.classList.toggle("lost", i >= S.lives));
+  L.setAttribute("aria-label", `${S.lives} cœur${S.lives>1?"s":""} sur ${HEARTS}`);
+}
+
+const MSG_ALL = {
+  perfUp:   {fr:"📈 Votre performance augmente, bravo ! 🎉 Continuez comme ça, un rendez-vous vous attend à la clé 💕",en:"📈 Your performance is going up, well done! 🎉 Keep it up, there's a date waiting for you 💕"},
+  perfDown: {fr:"📉 Votre performance baisse ! Choisissez mieux vos fournisseurs, sinon vous risquez de perdre votre amant 💔",en:"📉 Your performance is dropping! Choose your suppliers better, or you might lose your sweetheart 💔"},
+  loveUp:   {fr:"💖 Mickaël craque un peu plus pour vous ! Continuez à le faire sourire 😊",en:"💖 Mickaël is falling for you a little more! Keep making him smile 😊"},
+  loveDown: {fr:"💔 L'amour de Mickaël baisse… Faites attention à vos réponses 😕",en:"💔 Mickaël's love is dropping… Watch your answers 😕"},
+  loveLow:  {fr:"⚠️ Attention ! L'amour de votre collègue passe sous les 30 % 😰 Vous risquez de perdre cette romance 💔",en:"⚠️ Careful! Your colleague's love is below 30% 😰 You could lose this romance 💔"}
+};
+const MSG = new Proxy({}, {get:(o,k)=>tr(MSG_ALL[k])});
+function notify(kind, text){
+  const box = $("notifs");
+  while (box.children.length >= 2) box.firstChild.remove();
+  const n = document.createElement("div");
+  n.className = "notif " + kind;
+  n.innerHTML = `<span class="ico">${kind==="perf" ? "📊" : "💖"}</span><div class="body"><div class="meta"><span>LOVE &amp; COLABS</span><span>${t("now")}</span></div><p></p></div>`;
+  n.querySelector("p").textContent = text;
+  box.appendChild(n); playFile("notif", .7);
+  setTimeout(()=>{ n.classList.add("out"); setTimeout(()=>n.remove(), 1450); }, 5600);
+}
+function sparkle(tipId="loveTip", trackId="loveMeter"){
+  const tip = $(tipId), track = $(trackId);
+  for (let i=0;i<8;i++){
+    const sp = document.createElement("span"); sp.className = "spark"; sp.textContent = i%2 ? "✦" : "✧";
+    sp.style.left = tip.style.left;
+    const a = Math.random()*Math.PI*2, r = 22 + Math.random()*26;
+    sp.style.setProperty("--x", Math.cos(a)*r+"px"); sp.style.setProperty("--y", Math.sin(a)*r+"px");
+    sp.style.animationDelay = (i*30)+"ms";
+    track.appendChild(sp); setTimeout(()=>sp.remove(), 1200);
+  }
+}
+function xpPop(up){
+  const x = $("xp"); x.hidden = true; void x.offsetWidth;
+  x.src = up ? "ui/xp_plus.png" : "ui/xp_moins.png"; x.alt = up ? "+XP" : "−XP"; x.hidden = false;
+  clearTimeout(xpPop.t); xpPop.t = setTimeout(()=>x.hidden = true, 1500);
+}
+function bump(id){ const t=$(id); t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump"); }
+function addError(){
+  S.errors++;
+  if (S.errors % ERRORS_PER_HEART === 0 && S.lives > 0){
+    S.lives--;
+    const h = $("lives").children[S.lives];
+    updateHud(); h.classList.add("breaking"); setTimeout(()=>h.classList.remove("breaking"), 900);
+    notify("love", S.lives > 0 ? tr(UI.lostHeart)(S.lives) : t("allLost")); sfx("lose");
+  }
+}
+function changePerf(d){
+  if (!d) return;
+  S.perf = clamp(S.perf + d); updateHud(); bump("perfTip"); sparkle("perfTip","perfMeter"); xpPop(d > 0);
+  notify("perf", d > 0 ? MSG.perfUp : MSG.perfDown);
+}
+
+function changeLove(d){
+  if (!d) return;
+  const before = S.love;
+  S.love = clamp(S.love + d); updateHud(); bump("loveTip"); sparkle();
+  const msg = (before >= 30 && S.love < 30) ? MSG.loveLow
+            : d < 0 ? MSG.loveDown
+            : S.love > 70 ? MSG.loveUp   // seulement quand l'amour dépasse 70 %
+            : null;
+  if (msg) notify("love", msg);
+  if (before <= 70 && S.love > 70){ duckBackground(2.8); playFile("coeur", 1.4); }   // battement quand l'amour passe le cap des 70 %
+  const f = document.createElement("span");
+  f.className = "float"; f.textContent = (d>0?"+":"") + d + (d<0?" 💔":" ♥");
+  f.style.color = d>0 ? "var(--rose)" : "var(--bad)";
+  $("henri").appendChild(f); setTimeout(()=>f.remove(), 1700);
+}
+
+const FALLBACK = {rachele:{triste:"stresse"}, henri:{rougit:"gene"}};   // en attendant le dessin
+const DRAWN = {rachele:["neutre","sourire","rougit","stresse","fiere"], henri:["neutre","sourire","charmeur","decu","agace","gene","surpris","fier"],
+  noah:["bienveillant","sourire","propose","sourire_pc","concentre","triste_tablette","triste"]};   // expressions déjà dessinées
+const LAST_EXP = {}; let QUIET = false;
+function setExp(who, exp){
+  if (!QUIET && LAST_EXP[who] !== exp) emote(who, exp);
+  LAST_EXP[who] = exp;
+  $(who+"Face").textContent = FACES[exp] || FACES.neutre;
+  const done = !DRAWN[who] || DRAWN[who].includes(exp);
+  $(who+"File").textContent = `${who}_${exp}.png` + (done ? "" : " · à dessiner");
+  $(who+"File").classList.toggle("todo", !done);
+  const img = done ? exp : (FALLBACK[who] && FALLBACK[who][exp]);
+  if (img && $(who+"Img")) $(who+"Img").src = `${who}/${who}_${img}.png`;
+}
+
+function show(who, text){
+  const c = CHARS[who];
+  $("name").className = "name " + c.cls;
+  $("name").textContent = tr(c.name);
+  $("name").hidden = !tr(c.name);
+  $("text").textContent = text;
+  $("rachele").classList.toggle("dim", who === "henri" || who === "noah");
+  $("henri").classList.toggle("dim", who === "rachele");
+  $("noah").classList.toggle("dim", who === "rachele");
+}
+
+function render(){
+  $("choices").innerHTML = "";
+  if (S.map) return MAP.refresh();
+  if (S.brk) return showBreak();
+  if (S.interrupt){
+    const step = S.interrupt.steps[S.interrupt.i];
+    if (step.exp) for (const k in step.exp) setExp(k, step.exp[k]);
+    show(step.who, tr(step.text));
+    $("next").hidden = false;
+    return;
+  }
+  if (S.node === "fin"){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} return ending(); }
+  const n = SCRIPT[S.node];
+  if (n.apology) n.exp = {henri: APOLOGY[Math.min(S.apol || 1, 3)].exp, rachele:"neutre"};
+  else if (n.fi != null && S.mood > 0) n.exp = {henri: S.mood === 1 ? "sourire" : "neutre", rachele:"neutre"};
+  else if (n.fi != null) n.exp = {henri: FLIRTS[n.fi].exp, rachele: FLIRTS[n.fi].exp === "charmeur" ? "rougit" : "sourire"};
+  if (n.who === "henri" && !n.noCount && !S.counted[S.node]){
+    S.counted[S.node] = true; S.recv++;
+    if (S.recv % QCM_EVERY === 0) S.pendingMail = true;
+    updateHud();
+  }
+  if (n.exp) for (const k in n.exp) setExp(k, n.exp[k]);
+  show(n.who, nodeText(S.node));
+  if (n.choices){
+    $("next").hidden = true;
+    n.choices.forEach((ch,ci)=>{
+      const b = document.createElement("button");
+      b.className = "choice"; b.textContent = choiceText(S.node, ci);
+      b.onclick = ()=>{
+        if (S.inQcm) return;
+        if (ch.love <= 0) coldHum();   // réponse froide : "hum ?" de Mickaël
+        changeLove(ch.love); S.node = ch.next;
+        // humeur : méchante → il se calme (1) puis devient corpo (2) ; on le drague → il redevient charmeur
+        if (ch.love < 0){ S.mood = Math.min(2, (S.mood||0) + 1); S.apol = S.mood === 2 && S.lastMood === 2 ? 3 : S.mood; }
+        else if (ch.love > 0) S.mood = Math.max(0, (S.mood||0) - 1);
+        S.lastMood = S.mood;
+        if (SCRIPT[S.node] && SCRIPT[S.node].apology) return render();   // l'excuse tout de suite, avant un éventuel mail
+        advance();
+      };
+      $("choices").appendChild(b);
+    });
+  } else $("next").hidden = false;
+  save();
+}
+
+/* boutons dessinés sur la fin triste (image 1375 × 768) */
+[["sadRestart",[557,629,262,60]],["sadMenu",[570,705,230,48]]].forEach(([id,[x,y,w,h]])=>{
+  const e=$(id); e.style.left=(x/1375*100)+"%"; e.style.top=(y/768*100)+"%"; e.style.width=(w/1375*100)+"%"; e.style.height=(h/768*100)+"%";
+});
+$("sadRestart").onclick = ()=>{ stopLoops(); if (VIEW) return backToTitle(); $("sad").hidden = true; newGame(); };
+$("sadMenu").onclick = ()=>backToTitle();
+$("replay").onclick = ()=>backToTitle();
+$("happyAgain").onclick = ()=>{ stopLoops(); if (VIEW) return backToTitle(); $("happy").hidden = true; newGame(); };
+$("happyMenu").onclick = ()=>backToTitle();
+$("next").onclick = ()=>{
+  if (S.pro != null){ if (S.pro < SEQ.list.length-1){ S.pro++; showSlide(); } else SEQ.done(); return; }
+  if (S.map) return MAP.next();
+  if (S.inQcm) return;
+  if (S.ended){ $("title").hidden = false; return reset(); }
+  if (S.interrupt){
+    S.interrupt.i++;
+    if (S.interrupt.i >= S.interrupt.steps.length){
+      const warn = S.interrupt.warn, helper = S.interrupt.helper;
+      S.interrupt = null; $("henri").classList.remove("close");
+      if (warn) return showWarning();
+      if (helper) return offerUpdate();   // Noah propose la mise à jour   // 7 s : mail d'avertissement avant que Mickaël revienne
+    }
+    return render();
+  }
+  S.node = SCRIPT[S.node].next; advance();
+};
+
+function advance(){
+  if (S.pendingMail){ S.pendingMail = false; return openMail(); }
+  render();
+}
+
+function setScene(sc){
+  S.scene = sc; $("stage").dataset.scene = sc;
+  $("pc").tabIndex = sc==="mail" ? 0 : -1;
+  $("screenui").hidden = sc!=="ecran";
+}
+
+/* ---- Mail puis QCM ---- */
+function clearNotifs(){
+  [...$("notifs").children].forEach(n=>{ n.classList.add("out"); setTimeout(()=>n.remove(), 1450); });
+}
+function openMail(){
+  clearNotifs();   // le mail du QCM chasse toutes les notifications
+  S.inQcm = true;
+  setScene("mail"); updateHud();
+  show("narr", t("mail")); playFile("mail", .85);
+  $("choices").innerHTML = ""; $("next").hidden = true;
+  $("pc").focus();
+}
+$("pc").onclick = ()=>{ if (S.scene==="mail") startQcm(); };
+$("pc").onkeydown = e=>{ if (S.scene==="mail" && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); startQcm(); } };
+
+function ending(){
+  S.ended = true; updateHud();
+  let title, txt;
+  if (S.fired || S.lives < HEARTS){
+    try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+    if (!S.byeSaid){   // Mickaël dit au revoir avant l'écran « Vous êtes virée ! »
+      S.byeSaid = true; S.ended = false; S.node = "fin";
+      $("henri").classList.add("close");
+      S.interrupt = {i:0, steps:[{who:"henri", exp:{henri:"decu", rachele:"triste"}, text:UI.bye}]};
+      return render();
+    }
+    $("sad").hidden = false; $("sadRestart").focus(); startSadLoops(); return;
+  }
+  if (S.errors === 0){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} startHappyEnding(); return; }   // tous les QCM réussis → fin heureuse
+  const L = S.love >= 70, P = S.perf >= 60;
+  const E = LANG==="en";
+  if (L && P){ title=E?"Ideal ending":"Fin idéale"; txt=E?"Thursday, 12:30, tiramisu for two. And your manager praises you for placing orders on time.":"Jeudi, 12h30, tiramisu pour deux. Et ta responsable te félicite pour tes commandes passées à l'heure."; setExp("rachele","rougit"); setExp("henri","gene"); }
+  else if (L){ setExp("rachele","stresse"); title=E?"Heart yes, work meh":"Cœur oui, boulot bof"; txt=E?"Mickaël really likes you, but the late orders made his week harder. He suggests lunch… to “talk about the delays”.":"Mickaël t'apprécie vraiment, mais les retards de commande lui ont compliqué la semaine. Il propose un déjeuner… pour « parler des retards »."; setExp("henri","decu"); }
+  else if (P){ setExp("rachele","fiere"); title=E?"Career on top":"Carrière au top"; txt=E?"Your KPIs are perfect. Mickaël just says a polite hello at the coffee machine.":"Tes indicateurs sont parfaits. Mickaël, lui, te dit juste bonjour poliment à la machine à café."; setExp("henri","neutre"); }
+  else { setExp("rachele","triste"); title=E?"A week to forget":"Semaine à oublier"; txt=E?"Late orders and failed conversations. Mickaël asked to change desks.":"Commandes en retard et conversations ratées. Mickaël a demandé à changer de bureau."; setExp("henri","agace"); }
+  show("narr", `${title}. ${txt}  (${E?"Love":"Amour"} ${S.love} · Performance ${S.perf})`);
+  $("next").textContent = t("replay"); $("next").hidden = false;
+}
+
+/* ---- QCM ---- */
+function startQcm(){
+  setScene("ecran"); updateHud(); setExp("rachele","stresse");
+  S.qDone = (S.qDone||0) + 1;
+  // 3 questions tirées au hasard dans la partie du cours de cette manche
+  S.pause = {n:0, err:0, missed:[], qs:shuffle(ROUNDS[(S.qDone-1) % ROUNDS.length]).slice(0, Q_PER_PAUSE)};
+  askQuestion();
+}
+function askQuestion(){
+  const P = S.pause; P.n++;
+  const Q = P.qs[P.n-1]; S.curQ = Q;
+  const order = shuffle([0,1,2,3]);   // réponses mélangées à chaque fois
+  $("qnum").textContent = `${t("round")} ${S.qDone} / ${HEARTS}`;
+  $("verdict").textContent = "";
+  $("name").className = "name qcm"; $("name").hidden = false; $("name").textContent = `${LANG==="en"?"Quiz":"QCM"} · ${t("question")} ${P.n}/${Q_PER_PAUSE}`;
+  $("text").textContent = qText(Q); $("next").hidden = true;
+  const box = $("choices"); box.innerHTML = "";
+  let left = QCM_TIME, done = false;
+  const finish = (ok, btn)=>{
+    if (done) return; done = true; clearInterval(S.qTimer);
+    [...box.children].forEach((b,i)=>{ b.disabled = true; if (order[i]===Q.a) b.classList.add("right"); });
+    if (!ok && btn) btn.classList.add("wrong");
+    $("verdict").textContent = ok ? t("good") : (btn ? t("bad") : t("late")); sfx(ok ? "good" : "bad");
+    $("verdict").style.color = ok ? "var(--ok)" : "var(--bad)";
+    changePerf(ok ? 10 : -15);
+    if (!ok){ P.err++; P.missed.push(Q); addError(); }
+    setTimeout(()=>{
+      if (S.perf <= 0){   // performance à zéro : Rachel est virée tout de suite, même si les manches ne sont pas finies
+        setScene("bureau"); S.inQcm = false; S.fired = true; updateHud();
+        setExp("rachele","triste"); return ending();
+      }
+      if (P.n < Q_PER_PAUSE) return askQuestion();
+      setScene("bureau"); S.inQcm = false; updateHud();
+      if (P.err === 0){
+        $("victory").hidden = false; sfx("win"); playFile("yeah", .9, AC ? AC.currentTime + .35 : 0);
+        setTimeout(()=>{ $("victory").hidden = true; setExp("rachele","fiere"); setExp("henri","fier"); changeLove(10); afterRound(true); }, 1800);
+      } else { setExp("rachele","triste"); henriComes(P.missed); }
+    }, 1600);
+  };
+  const opts = qOpts(Q);
+  order.forEach((oi,i)=>{
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = String.fromCharCode(65+i)+") "+opts[oi];
+    b.onclick = ()=>finish(oi===Q.a, b);
+    box.appendChild(b);
+  });
+  $("qbar").style.transition = "none"; $("qbar").style.width = "100%"; void $("qbar").offsetWidth; $("qbar").style.transition = "";
+  $("qcountdown").textContent = left+" s";
+  box.firstChild.focus();
+  S.qTimer = setInterval(()=>{
+    left--; $("qcountdown").textContent = left+" s";
+    $("qbar").style.width = (left/QCM_TIME*100)+"%";
+    if (left <= 0) finish(false, null);
+  }, 1000);
+}
+
+const COMPLAINTS = [
+  {fr:"Dis… la commande du fournisseur de cartons n'est pas partie. On va être en rupture jeudi.",en:"Hey… the box supplier's order never went out. We'll be out of stock on Thursday."},
+  {fr:"Le PO pour les palettes a une erreur de quantité. J'ai dû tout replanifier.",en:"The pallet PO has the wrong quantity. I had to replan everything."},
+  {fr:"Le transporteur m'appelle, il n'a pas de bon de commande. Tu peux regarder ?",en:"The carrier is calling me, he has no purchase order. Can you take a look?"}
+];
+/* toutes les remarques possibles (une par question du cours), mélangées à chaque partie */
+const REMARKS = (()=>{ const seen = new Set(), out = [];
+  ROUNDS.flat().forEach(Q=>{ if (!seen.has(Q.c)){ seen.add(Q.c); out.push({fr:Q.c, en:Q.en.c}); } }); return out; })();
+function nextRemark(){
+  if (!S.remarks || !S.remarks.length) S.remarks = shuffle(REMARKS);
+  return S.remarks.pop();
+}
+/* Mickaël vient rapporter les conséquences de chaque question ratée (un cas de mauvais sourcing) */
+/* après les remarques : mail jaune de la direction pendant 11 secondes, puis Mickaël revient */
+function showWarning(){
+  S.inQcm = true;   // bloque les clics pendant l'attente
+  $("wmFrom").textContent = t("wmFrom"); $("wmNow").textContent = t("now"); $("wmSubj").textContent = t("wmSubj"); $("wmBody").textContent = t("wmBody");
+  $("warnMail").hidden = false; playFile("mail", .85);
+  setExp("rachele","stresse");
+  show("narr", t("wmNarr")); $("choices").innerHTML = ""; $("next").hidden = true;
+  setTimeout(()=>{
+    $("warnMail").hidden = true; S.inQcm = false;
+    if (S.ended) return;
+    if (S.lastMissed) return startHelper();   // Noah vient réconforter Rachel
+    render();
+  }, 11000);   // le mail reste 11 secondes
+}
+function henriComes(missed){
+  if (S.ended) return;
+  $("henri").classList.add("close");
+  grunt();   // le seul grognement : à la fin d'un quiz raté
+  // une remarque tirée au hasard pour chaque question ratée, jamais deux fois la même dans une partie
+  const steps = (missed && missed.length ? missed : [null]).map(()=>({who:"henri", exp:{henri:"agace", rachele:"triste"}, text: nextRemark()}));
+  steps.push({who:"rachele", exp:{rachele:"triste"}, text:UI.ouch});
+  S.lastMissed = missed && missed.length ? missed : null;
+  S.interrupt = {i:0, steps, warn:true};
+  render();
+  changeLove(-10);
+}
+
+
+for (const w in DRAWN) DRAWN[w].forEach(e=>{const i=new Image(); i.src=`${w}/${w}_${e}.png`;});
+["rachele/rachele_victoire.png","henri/henri_fin_parfaite.png","decors/decor_bureau_mail.jpg","decors/decor_bureau_ecran.jpg","decors/fin_triste.jpg","ui/xp_plus.png","ui/xp_moins.png"].forEach(u=>{ new Image().src=u; });
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.9 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function spawnHeart(){
+  const t = $("title"); if (t.hidden || reduce) return;
+  const h = document.createElement("span"); h.className = "fheart"; h.innerHTML = HEART;
+  const size = 12 + Math.random()*24;
+  h.style.width = h.style.height = size+"px";
+  h.style.left = (Math.random()*100)+"%";
+  h.style.opacity = .5 + Math.random()*.5;
+  h.style.setProperty("--dx", (Math.random()*80-40)+"px");
+  h.style.setProperty("--rot", (Math.random()*90-45)+"deg");
+  h.style.animationDuration = (5 + Math.random()*5)+"s";
+  h.firstChild.style.fill = ["#e2557a","#f27fa0","#a66be0","#ff5d8f"][Math.floor(Math.random()*4)];
+  t.appendChild(h); setTimeout(()=>h.remove(), 10500);
+}
+setInterval(spawnHeart, 380);
+for (let i=0;i<10;i++) setTimeout(spawnHeart, i*120);
+applyLang();
+/* zones de l'image titre (en pixels sur 1024 × 572) */
+const TW=1024, TH=572;
+function place(el,[x,y,w,h]){
+  el.style.left=(x/TW*100)+"%"; el.style.top=(y/TH*100)+"%"; el.style.width=(w/TW*100)+"%"; el.style.height=(h/TH*100)+"%";
+}
+function patch(cls,box){
+  const [x,y,w,h]=box, d=document.createElement("div");
+  d.className="patch "+cls; place(d,box);
+  d.style.backgroundSize=`${TW/w*100}% ${TH/h*100}%`;
+  d.style.backgroundPosition=`${x/(TW-w)*100}% ${y/(TH-h)*100}%`;
+  $("title").insertBefore(d,$("play"));
+}
+place($("play"),[414,467,196,46]);
+place($("story"),[424,524,176,38]);
+
+const SAVE_KEY="love-colabs-save";
+function save(){
+  if (!S || S.inQcm || S.interrupt || S.ended) return;
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify({node:S.node,love:S.love,perf:S.perf,recv:S.recv,counted:S.counted,pendingMail:S.pendingMail,errors:S.errors,lives:S.lives,qIndex:S.qIndex,qDone:S.qDone||0})); }catch(e){}
+}
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,2200); }
+/* ===== Son & musique (générés, aucun fichier) ===== */
+const PREF = {music:true, sfx:true};
+try{ Object.assign(PREF, JSON.parse(localStorage.getItem("lc-audio2")||"{}")); }catch(e){}
+let AC = null, musicGain = null, musicTimer = null;
+function audio(){
+  if (!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } }
+  if (AC.state === "suspended") AC.resume();
+  return AC;
+}
+function tone(f, start, dur, type="sine", vol=.15, dest){
+  const a = AC, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, start); g.gain.linearRampToValueAtTime(vol, start+.02); g.gain.exponentialRampToValueAtTime(.0005, start+dur);
+  o.connect(g); g.connect(dest || a.destination); o.start(start); o.stop(start+dur+.05);
+}
+function sfx(kind){
+  if (!PREF.sfx || !audio()) return;
+  const n = AC.currentTime;
+  const seq = {
+    click:[[880,0,.08,"triangle",.08]],
+    good:[[784,0,.14,"triangle"],[1047,.1,.22,"triangle"]],
+    bad:[[220,0,.22,"square",.06],[180,.12,.28,"square",.05]],
+    mail:[[1319,0,.18,"sine",.12],[1760,.14,.3,"sine",.1]],
+    win:[[523,0,.16,"triangle"],[659,.12,.16,"triangle"],[784,.24,.16,"triangle"],[1047,.36,.4,"triangle"]],
+    lose:[[392,0,.3,"sine",.12],[330,.25,.3,"sine",.12],[262,.5,.6,"sine",.12]],
+    buzz:[[150,0,.09,"square",.05],[150,.13,.09,"square",.05]]
+  }[kind] || [];
+  seq.forEach(([f,d,len,ty,v])=>tone(f, n+d, len, ty, v ?? .14));
+}
+/* ===== Voix d'émotion (sons de dessin animé synthétisés) ===== */
+/* voice : une "syllabe" = onde en dents de scie filtrée par 2 formants (voyelle) */
+function voice(f0, start, dur, {f1=700,f2=1200,glide=1,vol=.12,wobble=0}={}){
+  const a = AC, o = a.createOscillator(), g = a.createGain(), b1 = a.createBiquadFilter(), b2 = a.createBiquadFilter(), mix = a.createGain();
+  o.type = "sawtooth"; o.frequency.setValueAtTime(f0, start); o.frequency.exponentialRampToValueAtTime(f0*glide, start+dur);
+  if (wobble){ const l = a.createOscillator(), lg = a.createGain(); l.frequency.value = 9; lg.gain.value = wobble; l.connect(lg); lg.connect(o.frequency); l.start(start); l.stop(start+dur+.05); }
+  b1.type = b2.type = "bandpass"; b1.frequency.value = f1; b2.frequency.value = f2; b1.Q.value = 6; b2.Q.value = 8;
+  o.connect(b1); o.connect(b2); b1.connect(mix); b2.connect(mix); mix.connect(g); g.connect(a.destination);
+  g.gain.setValueAtTime(0, start); g.gain.linearRampToValueAtTime(vol, start+.015); g.gain.setValueAtTime(vol, start+dur*.6); g.gain.exponentialRampToValueAtTime(.0005, start+dur);
+  o.start(start); o.stop(start+dur+.05);
+}
+function breath(start, dur, vol=.05, freq=900){
+  const a = AC, len = Math.floor(a.sampleRate*dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+  for (let i=0;i<len;i++) d[i] = (Math.random()*2-1) * Math.sin(Math.PI*i/len);
+  const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  src.buffer = buf; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = 1.2; g.gain.value = vol;
+  src.connect(f); f.connect(g); g.connect(a.destination); src.start(start);
+}
+/* ===== Vrais sons (fichiers) ===== */
+const FILES = {talons:"sons/talons.mp3", rachele_rire:"sons/rachele_rire.mp3", coeur:"sons/coeur.mp3", notif:"sons/notif.mp3", mail:"sons/mail.mp3",
+  mickeal_rire:"sons/mickeal_rire.mp3", mickeal_surpris1:"sons/mickeal_surpris1.mp3", mickeal_surpris2:"sons/mickeal_surpris2.mp3", mickeal_surpris3:"sons/mickeal_surpris3.mp3",
+  yeah:"sons/yeah.mp3", fin_triste_musique:"sons/fin_triste_musique.mp3", pleurs:"sons/pleurs.mp3", fin_heureuse_hey:"sons/fin_heureuse_hey.mp3", fin_heureuse_musique:"sons/fin_heureuse_musique.mp3", ambiance_bureau:"sons/ambiance_bureau.mp3", angoisse:"sons/angoisse.mp3", musique_fond:"sons/musique_fond.mp3", musique_jeu:"sons/musique_jeu.mp3", rires_groupe:"sons/rires_groupe.mp3"};
+for (let i=1;i<=5;i++) FILES["mickeal_grogne"+i] = `sons/mickeal_grogne${i}.mp3`;
+const BUF = {};
+function loadFile(k){
+  if (BUF[k] || !AC) return BUF[k];
+  BUF[k] = fetch(FILES[k]).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).catch(()=>null);
+  return BUF[k];
+}
+function playFile(k, vol=.9, when=0, rate=1){
+  if (!PREF.sfx || !audio()) return;
+  Promise.resolve(loadFile(k)).then(buf=>{
+    if (!buf) return;
+    const src = AC.createBufferSource(), g = AC.createGain();
+    src.buffer = buf; src.playbackRate.value = rate; g.gain.value = vol; src.connect(g); g.connect(AC.destination);
+    src.start(Math.max(AC.currentTime, when));
+  });
+}
+/* sons en boucle (fin triste) : tournent jusqu'à ce qu'on quitte l'écran */
+const LOOPS = [];
+/* fin heureuse : "hey hey hey yeah" une fois, puis la musique en boucle juste après */
+function startHappyAudio(){
+  stopLoops();
+  if (!PREF.sfx || !audio()) return;
+  Promise.all([loadFile("fin_heureuse_hey"), loadFile("fin_heureuse_musique")]).then(([hey, mus])=>{
+    if (!hey || !mus || $("happy").hidden) return;
+    const t0 = AC.currentTime + .05;
+    const a = AC.createBufferSource(), ga = AC.createGain();
+    a.buffer = hey; ga.gain.value = .9; a.connect(ga); ga.connect(AC.destination); a.start(t0);
+    LOOPS.push({src:a, g:ga});
+    const m = AC.createBufferSource(), gm = AC.createGain();
+    m.buffer = mus; m.loop = true; m.connect(gm); gm.connect(AC.destination);
+    gm.gain.setValueAtTime(0, t0 + hey.duration); gm.gain.linearRampToValueAtTime(.75, t0 + hey.duration + 1.5);
+    m.start(t0 + hey.duration);
+    LOOPS.push({src:m, g:gm});
+  });
+}
+/* ambiance de bureau pendant le prologue (de la sortie d'ascenseur à la rêverie) */
+let AMB = null;
+function startAmbience(){
+  if (AMB || !PREF.sfx || !audio()) return;
+  AMB = {pending:true};
+  Promise.resolve(loadFile("ambiance_bureau")).then(buf=>{
+    if (!buf || !AMB || !AMB.pending) return;
+    const src = AC.createBufferSource(), g = AC.createGain();
+    src.buffer = buf; src.loop = true; g.gain.setValueAtTime(0, AC.currentTime); g.gain.linearRampToValueAtTime(.55, AC.currentTime + 1.5);
+    src.connect(g); g.connect(AC.destination); src.start();
+    AMB = {src, g};
+  });
+}
+function stopAmbience(){
+  if (!AMB) return;
+  const a = AMB; AMB = null;
+  if (a.src){ const n = AC.currentTime; a.g.gain.cancelScheduledValues(n); a.g.gain.setValueAtTime(a.g.gain.value, n); a.g.gain.linearRampToValueAtTime(0, n + 1.2); a.src.stop(n + 1.3); }
+}
+/* baisse la musique et l'ambiance pendant quelques secondes (pour bien entendre le cœur) */
+function duckBackground(sec){
+  if (!AC) return;
+  const n = AC.currentTime;
+  const gs = Object.values(BG).filter(T=>T.g && T.on).map(T=>[T.g, BG_VOL[Object.keys(BG).find(k=>BG[k]===T)]]);
+  if (AMB && AMB.g) gs.push([AMB.g, .55]);
+  if (LAUGH) gs.push([LAUGH.g, .55]);
+  gs.forEach(([g, v])=>{ g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n); g.gain.linearRampToValueAtTime(v*.25, n + .25); g.gain.setValueAtTime(v*.25, n + sec); g.gain.linearRampToValueAtTime(v, n + sec + .8); });
+}
+/* rires des collègues, relancés plusieurs fois tant qu'on est sur une image de groupe */
+let LAUGH = null;
+function startGroupLaugh(){
+  if (LAUGH || !PREF.sfx || !audio()) return;
+  LAUGH = {g:AC.createGain(), timer:null};
+  LAUGH.g.gain.value = .55; LAUGH.g.connect(AC.destination);
+  const L = LAUGH;
+  const once = ()=>{
+    if (LAUGH !== L) return;
+    Promise.resolve(loadFile("rires_groupe")).then(buf=>{
+      if (!buf || LAUGH !== L) return;
+      const src = AC.createBufferSource(); src.buffer = buf;
+      src.playbackRate.value = .94 + Math.random()*.12;      // jamais tout à fait le même rire
+      src.connect(L.g); src.start();
+      L.timer = setTimeout(once, (buf.duration/src.playbackRate.value)*1000 + 600 + Math.random()*1800);
+    });
+  };
+  once();
+}
+function stopGroupLaugh(){
+  if (!LAUGH) return;
+  const L = LAUGH; LAUGH = null; clearTimeout(L.timer);
+  const n = AC.currentTime; L.g.gain.cancelScheduledValues(n); L.g.gain.setValueAtTime(L.g.gain.value, n); L.g.gain.linearRampToValueAtTime(0, n + .6);
+  setTimeout(()=>L.g.disconnect(), 800);
+}
+function startSadLoops(){ stopLoops(); startLoop("fin_triste_musique", .7); startLoop("pleurs", .8); }
+function startLoop(k, vol){
+  if (!PREF.sfx || !audio()) return;
+  Promise.resolve(loadFile(k)).then(buf=>{
+    if (!buf) return;
+    const src = AC.createBufferSource(), g = AC.createGain();
+    src.buffer = buf; src.loop = true; g.gain.setValueAtTime(0, AC.currentTime); g.gain.linearRampToValueAtTime(vol, AC.currentTime + 1.2);
+    src.connect(g); g.connect(AC.destination); src.start();
+    LOOPS.push({src, g});
+  });
+}
+function stopLoops(){
+  while (LOOPS.length){
+    const {src, g} = LOOPS.pop(), n = AC.currentTime;
+    g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n); g.gain.linearRampToValueAtTime(0, n + .5);
+    src.stop(n + .55);
+  }
+}
+/* battement fort de la fin : plus fort, plus grave, un peu plus rapide, répété 3 fois */
+function strongHeart(){
+  if (!PREF.sfx || !audio()) return;
+  Promise.resolve(loadFile("coeur")).then(buf=>{
+    if (!buf) return;
+    const comp = AC.createDynamicsCompressor(), low = AC.createBiquadFilter(), g = AC.createGain();
+    comp.threshold.value = -14; comp.ratio.value = 4;
+    low.type = "lowshelf"; low.frequency.value = 160; low.gain.value = 9;   // plus de grave = plus puissant
+    g.gain.value = 1.7; low.connect(g); g.connect(comp); comp.connect(AC.destination);
+    const rate = 1.18, len = buf.duration / rate;
+    for (let i=0;i<3;i++){
+      const src = AC.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate;
+      src.connect(low); src.start(AC.currentTime + .25 + i*len);
+    }
+  });
+}
+function preloadFiles(){ if (audio()) Object.keys(FILES).forEach(loadFile); }
+
+let emoteAt = 0, SKIP_HENRI = 0;   // heure limite (ms) du "pas de son" après un hum
+/* "hum ?" surpris de Mickaël après une réponse froide de Rachel (une des 3 prises au hasard) */
+function coldHum(){
+  SKIP_HENRI = performance.now() + 1200;   // sa réponse juste après ne refait pas de son par-dessus
+  if (!PREF.sfx || !audio()) return;
+  const n = Math.max(AC.currentTime, emoteAt);
+  playFile("mickeal_surpris" + (1 + Math.floor(Math.random()*3)), .85, n);
+  emoteAt = n + .7;
+}
+function grunt(){
+  if (!PREF.sfx || !audio()) return;
+  const n = Math.max(AC.currentTime + .35, emoteAt);
+  playFile("mickeal_grogne" + (1 + Math.floor(Math.random()*5)), .9, n); emoteAt = n + 1.1;
+}
+function emote(who, exp){
+  if (who === "noah") return;
+  if (who === "henri" && performance.now() < SKIP_HENRI && exp !== "agace"){ SKIP_HENRI = 0; return; }   // un grognement n'est jamais sauté
+  if (!PREF.sfx || !audio()) return;
+  const now = AC.currentTime, n = Math.max(now, emoteAt);   // les sons ne se marchent pas dessus
+  const F = who === "rachele";                               // voix féminine plus aiguë
+  if (F && (exp === "rougit" || exp === "gene")){ playFile("rachele_rire", .8, n); emoteAt = n + 2; return; }
+  /* Mickaël : vrai rire quand il est gêné / rougit / taquin, vrai "hein ?" quand il est surpris (3 prises au hasard) */
+  if (!F && (exp === "rougit" || exp === "gene" || exp === "charmeur")){ playFile("mickeal_rire", .8, n); emoteAt = n + 1.1; return; }
+  /* sourire ou fierté de Mickaël : un petit rire ou un "yeah", au hasard */
+  /* Mickaël déçu ou agacé : pas de son ici, il grogne une seule fois quand il vient après un quiz raté */
+  if (!F && (exp === "decu" || exp === "agace")) return;
+  if (!F && (exp === "sourire" || exp === "fier")){ const k = Math.random() < .5 ? "mickeal_rire" : "yeah"; playFile(k, .75, n); emoteAt = n + (k === "yeah" ? .7 : 1.1); return; }
+  if (!F && exp === "surpris"){ playFile("mickeal_surpris" + (1 + Math.floor(Math.random()*3)), .85, n); emoteAt = n + .7; return; }
+  /* plus aucune voix fabriquée : seulement les vrais sons ci-dessus */
+}
+
+/* ===== Musiques et ambiances de fond =====
+   - jazz : accueil + images calmes du prologue
+   - musique Wii : conversations du jeu
+   - bruit de bureau très discret : tout le jeu (conversations, mail, QCM)
+   Rien pendant les fins ni sur l'ascenseur / l'ambiance bureau du prologue. */
+const BG = {};   // piste -> {src, g, on}
+const BG_VOL = {musique_fond:.5, musique_jeu:.18, bureau_jeu:.12};
+const BG_FILE = {musique_fond:"musique_fond", musique_jeu:"musique_jeu", bureau_jeu:"ambiance_bureau"};
+function inGame(){
+  return S && $("title").hidden && $("prologue").hidden &&
+    $("sad").hidden && $("happy").hidden && $("finale").hidden && $("victory").hidden;
+}
+function wanted(){
+  const w = {musique_fond:false, musique_jeu:false, bureau_jeu:false};
+  if (!S) return w;
+  if (!$("title").hidden){ w.musique_fond = PREF.music; return w; }
+  if (!$("prologue").hidden){
+    const P = SEQ && SEQ.list[S.pro];
+    if (P && !(P.amb || P.sound === "angoisse")) w.musique_fond = PREF.music;
+    return w;
+  }
+  if (inGame()){
+    w.musique_jeu = PREF.music && S.scene === "bureau" && !S.inQcm;   // musique pendant les dialogues
+    w.bureau_jeu = PREF.sfx;                                           // bruit de bureau sur toute la partie jeu
+  }
+  return w;
+}
+function fadeTrack(k, on){
+  const T = BG[k] || (BG[k] = {on:false});
+  if (T.on === on || !audio()) return;
+  T.on = on;
+  if (on){
+    Promise.resolve(loadFile(BG_FILE[k])).then(buf=>{
+      if (!buf || !T.on) return;
+      if (!T.src){
+        const src = AC.createBufferSource(), g = AC.createGain();
+        src.buffer = buf; src.loop = true; g.gain.value = 0; src.connect(g); g.connect(AC.destination); src.start();
+        T.src = src; T.g = g;
+      }
+      const t = AC.currentTime; T.g.gain.cancelScheduledValues(t); T.g.gain.setValueAtTime(T.g.gain.value, t); T.g.gain.linearRampToValueAtTime(BG_VOL[k], t + 1.5);
+    });
+  } else if (T.g){
+    const t = AC.currentTime; T.g.gain.cancelScheduledValues(t); T.g.gain.setValueAtTime(T.g.gain.value, t); T.g.gain.linearRampToValueAtTime(0, t + .8);
+  }
+}
+let bgmOn = false;
+function syncMusic(){
+  if (!AC || AC.state !== "running") return;
+  if (!$("settings").hidden) return;           // ouvrir les paramètres ne change rien
+  const w = wanted();
+  for (const k in w) fadeTrack(k, w[k]);
+  bgmOn = w.musique_fond || w.musique_jeu;
+}
+setInterval(syncMusic, 250);
+function startMusic(){ audio(); syncMusic(); }
+function stopMusic(){ fadeTrack("musique_fond", false); fadeTrack("musique_jeu", false); }
+function savePrefs(){ try{ localStorage.setItem("lc-audio2", JSON.stringify(PREF)); }catch(e){} }
+
+/* ===== Panneau paramètres ===== */
+function applyLang(){
+  document.documentElement.lang = LANG;
+  ["finTag","finText","finScore","posterBig","posterP1","posterP2"].forEach(id=>{ $(id).textContent = t(id); });
+  $("replay").textContent = t("replay");
+  $("setTitle").textContent = t("settings"); $("lblMusic").textContent = t("music"); $("lblSfx").textContent = t("sfx");
+  $("lblLang").textContent = t("lang"); $("setClose").textContent = t("close");
+  $("menuBtn").textContent = t("menuBtn"); $("restartBtn").textContent = t("restartBtn");
+  $("gear").setAttribute("aria-label", t("settings"));
+  $("langFr").setAttribute("aria-pressed", LANG==="fr"); $("langEn").setAttribute("aria-pressed", LANG==="en");
+  $("proSkip").textContent = t("skip");
+  if (UI.story) $("story").textContent = t("story");
+  if (S && S.pro != null){ showSlide(); return; }
+  if (S && !S.ended && !S.inQcm){ if ($("next").textContent !== t("replay")) $("next").textContent = t("next"); render(); }
+}
+function syncSwitches(){ $("swMusic").setAttribute("aria-checked", PREF.music); $("swSfx").setAttribute("aria-checked", PREF.sfx); }
+/* plein écran : vrai plein écran quand le navigateur le permet, sinon la scène remplit la fenêtre */
+function setFs(on){
+  document.body.classList.toggle("fs", on);
+  $("fsIco").innerHTML = on ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';
+  $("fsBtn").setAttribute("aria-label", on ? t("fsOut") : t("fsIn"));
+}
+$("fsBtn").onclick = ()=>{
+  const on = !document.body.classList.contains("fs");
+  setFs(on);
+  try{
+    if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+    if (!on && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  }catch(e){}
+  if (on && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(()=>{});
+};
+document.addEventListener("fullscreenchange", ()=>{ if (!document.fullscreenElement && document.body.classList.contains("fs")) setFs(false); });
+$("gear").onclick = ()=>{
+  $("settings").hidden = false; syncSwitches();
+  $("gameBtns").hidden = !$("title").hidden;   // seulement une fois la partie commencée
+  $("setClose").focus();
+};
+$("restartBtn").onclick = ()=>{
+  clearInterval(S && S.qTimer);
+  ["settings","sad","finale","victory"].forEach(id=>$(id).hidden = true);
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  newGame();
+};
+$("menuBtn").onclick = ()=>{
+  clearInterval(S && S.qTimer);
+  ["settings","victory"].forEach(id=>$(id).hidden = true);
+  backToTitle();
+};
+$("setClose").onclick = ()=>{ $("settings").hidden = true; $("gear").focus(); };
+$("settings").onclick = e=>{ if (e.target === $("settings")) $("setClose").click(); };
+document.addEventListener("keydown", e=>{ if (e.key === "Escape" && !$("settings").hidden) $("setClose").click(); });
+$("swMusic").onclick = ()=>{ PREF.music = !PREF.music; savePrefs(); syncSwitches(); if (!PREF.music) stopMusic(); };
+$("swSfx").onclick = ()=>{ PREF.sfx = !PREF.sfx; savePrefs(); syncSwitches(); if (!PREF.sfx){ stopLoops(); fadeTrack("bureau_jeu", false); } else if (!$("sad").hidden) startSadLoops(); else if (!$("happy").hidden) startHappyAudio(); };
+function setLang(l){ LANG = l; try{ localStorage.setItem("lc-lang", l); }catch(e){} try{ history.replaceState(null, "", "#"+l); }catch(e){} applyLang(); sfx("click"); }
+$("langFr").onclick = ()=>setLang("fr");
+$("langEn").onclick = ()=>setLang("en");
+/* la musique démarre au premier clic du joueur (règle des navigateurs) */
+/* les navigateurs n'autorisent le son qu'après un premier clic ou une touche */
+const unlock = ()=>{ audio(); preloadFiles(); loadFile("musique_fond"); syncMusic(); };
+document.addEventListener("pointerdown", unlock, {once:true});
+document.addEventListener("keydown", unlock, {once:true});
+
+/* ===== Prologue (joué avant chaque partie) ===== */
+const PROLOGUE = [
+  {img:"01_entree", sound:"talons", fr:"Innovatech Solutions – Le grand départ. Premier jour pour Rachel, la nouvelle acheteuse du service Achats.", en:"Innovatech Solutions – The big start. First day for Rachel, the new buyer in Purchasing."},
+  {img:"02_hall", fr:"Un hall immense, des badges, des pas pressés… Rachel inspire un grand coup.", en:"A huge lobby, badges, hurried footsteps… Rachel takes a deep breath."},
+  {img:"03_ascenseur", sound:"angoisse", fr:"Rachel, seule avec ses doutes… Chaque étage est une épreuve.", en:"Rachel, alone with her doubts… Every floor feels like a test."},
+  {img:"04_accueil", group:true, amb:true, fr:"Le hall des collègues – un accueil chaleureux qui dissipe le stress. Bienvenue Rachel !", en:"The team's floor – a warm welcome that melts the stress away. Welcome, Rachel!"},
+  {img:"05_sourire", group:true, amb:true, fr:"Le soulagement étincelant – chaque sourire, un pas vers chez soi.", en:"Sparkling relief – every smile, a step closer to feeling at home."},
+  {img:"06_declic", group:true, amb:true, sound:"coeur", fr:"Et soudain, une présence, un déclic… juste un regard qui s'attarde.", en:"And suddenly, a presence, a spark… just a glance that lingers."},
+  {img:"07_lui", group:true, amb:true, sound:"coeur", fr:"Près de la machine à café, un sourire. Lui.", en:"By the coffee machine, a smile. Him."},
+  {img:"08_poignee", amb:true, fr:"« Mickaël, service Supply. Ravi de te rencontrer. » Une poignée de main qui dure une seconde de trop…", en:"“Mickaël, Supply Chain. Nice to meet you.” A handshake that lasts one second too long…"},
+  {img:"09_cafe", amb:true, fr:"Les cafés s'enchaînent, les rires aussi. Rachel ne le quitte presque pas des yeux.", en:"Coffees come and go, and so do the laughs. Rachel can barely take her eyes off him."},
+  {img:"10_reverie", amb:true, fr:"De retour à son bureau… impossible de se concentrer. Il est partout.", en:"Back at her desk… impossible to focus. He's everywhere."},
+  {img:"11_determinee", fr:"Non ! Elle va assurer. Pas question de décevoir Mickaël. Que la première journée commence !", en:"No! She's going to nail this. No way she'll let Mickaël down. Let the first day begin!"}
+];
+UI.prologue = {fr:"Prologue", en:"Prologue"}; UI.skip = {fr:"Passer ⏭", en:"Skip ⏭"}; UI.start = {fr:"Commencer ▸", en:"Start ▸"};
+Object.assign(UI, {story:{fr:"🎬 PROLOGUE",en:"🎬 PROLOGUE"}, end:{fr:"Retour à l'accueil ▸",en:"Back to menu ▸"}});
+$("story").textContent = t("story");
+PROLOGUE.forEach(p=>{ new Image().src = `prologue/${p.img}.jpg`; });
+let SEQ = null;   // diaporama en cours : prologue ou fin heureuse
+function showSlide(){
+  const L = SEQ.list, i = S.pro, P = L[i], img = $("proImg");
+  img.classList.remove("in"); void img.offsetWidth; img.src = `${SEQ.dir}/${P.img}.jpg`; img.classList.add("in");
+  $("proDots").innerHTML = L.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("");
+  if (P.who){ $("name").className = "name " + CHARS[P.who].cls; $("name").textContent = tr(CHARS[P.who].name); }
+  else { $("name").className = "name narr"; $("name").textContent = ""; }   // plus d'étiquette « Prologue · x/11 » : les petits points suffisent
+  $("name").hidden = !P.who;
+  $("text").textContent = tr(P); $("choices").innerHTML = "";
+  $("next").hidden = false; $("next").textContent = i === L.length-1 ? tr(SEQ.lastBtn()) : t("next");
+  if (P.sound === "coeur"){ duckBackground(2.8); playFile("coeur", 1.4); }   // battement bien audible : on baisse le fond un instant
+  else if (P.sound) playFile(P.sound, .85);
+  if (SEQ.dir === "prologue"){ P.amb ? startAmbience() : stopAmbience(); P.group ? startGroupLaugh() : stopGroupLaugh(); }
+  if (P.emote) emote(P.emote[0], P.emote[1]);
+}
+function startPrologue(){
+  SEQ = {list:PROLOGUE, dir:"prologue", label:"prologue", lastBtn:()=>VIEW ? UI.end : UI.start, done:endPrologue};
+  S.pro = 0; $("prologue").hidden = false; $("proSkip").textContent = t("skip");
+  showSlide(); $("next").focus();
+}
+let VIEW = false;   // on regarde le prologue ou une fin depuis le menu, sans jouer
+function backToTitle(){
+  stopLoops(); stopAmbience(); stopGroupLaugh(); VIEW = false; ["prologue","finale","sad","happy"].forEach(id=>$(id).hidden = true);
+  if (S) S.pro = null; reset(); $("title").hidden = false; $("story").focus();
+}
+/* bouton sous DÉMARRER : regarder le prologue, puis retour à l'accueil */
+$("story").onclick = ()=>{ preloadFiles(); $("title").hidden = true; reset(); VIEW = true; startPrologue(); };
+function endPrologue(){
+  stopAmbience(); stopGroupLaugh();
+  if (VIEW) return backToTitle();
+  S.pro = null; $("prologue").hidden = true;
+  $("next").textContent = t("next"); render(); $("next").focus();
+}
+$("proSkip").onclick = ()=>SEQ.done();
+/* ===== Fin heureuse : tous les QCM réussis ===== */
+const ENDING = [
+  {img:"01_toc", fr:"Fin de journée. On frappe doucement à la porte de Rachel… C'est Mickaël, une enveloppe cachée dans le dos.", en:"End of the day. A soft knock on Rachel's door… It's Mickaël, an envelope hidden behind his back."},
+  {img:"02_declaration", who:"henri", emote:["henri","gene"], fr:"Rachel… Depuis ton premier jour, je ne pense qu'à toi. Cette lettre… elle est pour toi.", en:"Rachel… Since your very first day, I can't stop thinking about you. This letter… it's for you."},
+  {img:"03_surprise", who:"rachele", fr:"(Une déclaration ? Maintenant ?… Intéressant. Mais j'ai d'autres projets.)", en:"(A confession? Now?… Interesting. But I have other plans.)"},
+  {img:"04_choc", who:"henri", emote:["henri","surpris"], fr:"Attends… Ce carton… Cette valise… Tu t'en vas ?!", en:"Wait… That box… That suitcase… You're leaving?!"},
+  {img:"05_depart", who:"rachele", fr:"Avec toutes les compétences que j'ai acquises ici, j'ai accepté un poste qui vaut bien mieux… qu'un coureur de jupons !", en:"With all the skills I've gained here, I've accepted a job that's worth far more… than a womanizer!"},
+  {img:"06_ascenseur", sound:"talons", fr:"Les portes de l'ascenseur se referment. Mickaël reste à genoux, sa lettre d'amour à la main…", en:"The elevator doors slide shut. Mickaël stays on his knees, love letter in hand…"},
+  {img:"07_triomphe", fr:"Rachel – Experte Achats. Nouvelle mission : débloquée !", en:"Rachel – Purchasing Expert. New mission: unlocked!"}
+];
+UI.epilogue = {fr:"Épilogue", en:"Epilogue"};
+UI.happyEnd = {fr:"Voir la fin ▸", en:"See the ending ▸"};
+UI.again = {fr:"VOULEZ-VOUS RECOMMENCER ?", en:"PLAY AGAIN?"}; UI.menu = {fr:"RETOUR AU MENU", en:"BACK TO MENU"};
+ENDING.forEach(p=>{ new Image().src = `fin/${p.img}.jpg`; });
+/* ===== Noah, technicien de maintenance IT : réconforte Rachel après une manche ratée ===== */
+const SOFT = "b2wise";   // nom du logiciel (modifiable ici)
+/* explication de chaque question, dans l'ordre de ROUNDS, pour la fiche de révision */
+const EXPLAIN = [
+  [ ["Le prescripteur est le service qui exprime le besoin (ex. : le service informatique). L'acheteur, lui, cherche le fournisseur.","The prescriber is the department that expresses the need (e.g. IT). The buyer then looks for the supplier."],
+    ["Long list = tous les fournisseurs trouvés pendant le sourcing. La short list (3 à 5) vient après la présélection.","Long list = all the suppliers found during sourcing. The short list (3 to 5) comes after preselection."],
+    ["Le panel fournisseurs regroupe les fournisseurs déjà référencés par l'entreprise : c'est une source interne.","The supplier panel groups the suppliers the company has already approved: it's an internal source."],
+    ["RFP / RFQ = demande de proposition ou de devis, envoyée lors de l'appel d'offres. La RFI, elle, sert à la présélection.","RFP / RFQ = request for proposal or quotation, sent during the tender. The RFI is used for preselection."],
+    ["Un critère éliminatoire est une condition obligatoire : s'il n'est pas rempli, le fournisseur est écarté, quel que soit son prix.","An elimination criterion is mandatory: if it isn't met, the supplier is ruled out, whatever the price."] ],
+  [ ["La démarche : 1. analyser le besoin, 2. analyser le marché, 3. choisir la stratégie, 4. rechercher les fournisseurs.","The process: 1. analyse the need, 2. analyse the market, 3. choose the strategy, 4. search for suppliers."],
+    ["Le sourcing trouve les fournisseurs possibles : son résultat est la long list.","Sourcing finds the possible suppliers: its outcome is the long list."],
+    ["Sourcing et présélection se placent entre l'expression du besoin et l'appel d'offres.","Sourcing and preselection sit between expressing the need and the tender."],
+    ["Objectifs du sourcing : faire jouer la concurrence, réduire les risques, connaître le marché, intégrer la RSE. Signer avec le premier venu va contre tout ça.","Sourcing goals: create competition, reduce risk, know the market, include CSR. Signing with the first supplier goes against all of that."],
+    ["Intégrer la RSE = privilégier des fournisseurs locaux, écoresponsables ou des entreprises adaptées.","Including CSR = favouring local, eco-friendly or disability-inclusive suppliers."] ],
+  [ ["Single sourcing : relation forte et meilleur prix sur volume, mais dépendance envers un seul fournisseur.","Single sourcing: strong relationship and better volume prices, but dependence on one supplier."],
+    ["Global sourcing : prix bas, mais délais longs, douane, risques qualité et éthique.","Global sourcing: low prices, but long lead times, customs, quality and ethical risks."],
+    ["La matrice de Kraljic croise l'impact financier de l'achat et le risque d'approvisionnement.","The Kraljic matrix crosses a purchase's financial impact with its supply risk."],
+    ["Achat critique (impact faible, risque fort, ex. : pièce détachée rare) : on sécurise avec du stock et un fournisseur de secours.","Bottleneck purchase (low impact, high risk, e.g. a rare spare part): secure it with stock and a backup supplier."],
+    ["Achat levier (impact fort, risque faible, ex. : mobilier de bureau) : on fait jouer la concurrence.","Leverage purchase (high impact, low risk, e.g. office furniture): create competition."] ],
+  [ ["La short list garde 3 à 5 fournisseurs : assez pour la concurrence, pas trop pour analyser les offres.","The short list keeps 3 to 5 suppliers: enough for competition, not too many to analyse."],
+    ["Une santé financière fragile (redressement judiciaire, pertes) est un critère éliminatoire.","Weak financial health (receivership, losses) is an elimination criterion."],
+    ["L'analyse financière (Societe.com, Infogreffe) vérifie la solidité du fournisseur.","Financial analysis (Societe.com, Infogreffe) checks the supplier's soundness."],
+    ["La RFI est un questionnaire pour s'informer sur un fournisseur : taille, capacité, clients, certifications.","The RFI is a questionnaire to learn about a supplier: size, capacity, clients, certifications."],
+    ["Score = somme des (note × coefficient). Les coefficients traduisent les priorités de l'entreprise.","Score = sum of (mark × weight). The weights reflect the company's priorities."] ],
+  [ ["TCO = coût global : prix + transport + entretien + remplacement. Un produit pas cher peut coûter plus cher au final.","TCO = total cost: price + transport + maintenance + replacement. A cheap product can end up costing more."],
+    ["Impact juridique : responsabilité de l'entreprise engagée, sanctions, litiges (ex. : prestataire sans attestation URSSAF).","Legal impact: company liability, penalties, lawsuits (e.g. a contractor with no URSSAF certificate)."],
+    ["Impact image et RSE : scandale médiatique, perte de confiance des clients et des salariés.","Image and CSR impact: media scandal, loss of trust from customers and employees."],
+    ["Impact qualité : produits défectueux ou non conformes, réclamations, rappels de produits.","Quality impact: defective or non-compliant products, complaints, recalls."],
+    ["Impact humain et interne : salariés mécontents, temps perdu, crédibilité de l'acheteur atteinte.","Human and internal impact: unhappy staff, wasted time, damaged buyer credibility."],
+    ["Les critères se fixent AVANT de voir les offres, sinon le choix devient subjectif.","Criteria must be set BEFORE seeing the offers, otherwise the choice becomes subjective."] ]
+];
+ROUNDS.forEach((r,ri)=>r.forEach((q,qi)=>{ const e = EXPLAIN[ri] && EXPLAIN[ri][qi]; if (e) q.x = {fr:e[0], en:e[1]}; }));
+
+const NOAH = {
+  comfort:[
+    {fr:"Hé, ça arrive à tout le monde. Même les meilleurs acheteurs se trompent au début.", en:"Hey, it happens to everyone. Even the best buyers make mistakes at first."},
+    {fr:"Ne t'inquiète pas : Mickaël râle, mais il ne pense pas la moitié de ce qu'il dit.", en:"Don't worry: Mickaël grumbles, but he doesn't mean half of what he says."},
+    {fr:"Une erreur, c'est juste une info de plus pour progresser. Respire un coup.", en:"A mistake is just one more piece of info to improve. Take a breath."},
+    {fr:"Courage, tu es là depuis une semaine et tu te débrouilles déjà très bien.", en:"Hang in there, you've been here a week and you're already doing great."}
+  ],
+  offer:{fr:`Je passais justement pour la maintenance : je peux lancer la mise à jour de tes données sur ${SOFT}. Elle te prépare une fiche sur ce que tu viens de rater.`,
+         en:`I was just doing IT maintenance: I can run the update of your data on ${SOFT}. It'll prepare a sheet on what you just missed.`},
+  hesit:{fr:"(Si je lance la mise à jour maintenant, j'ai peur de prendre du retard sur mon travail…)", en:"(If I start the update now, I'm afraid I'll fall behind on my work…)"},
+  yesBtn:{fr:"Lancer la mise à jour", en:"Start the update"},
+  noBtn:{fr:"Plus tard, je n'ai pas le temps", en:"Later, I don't have time"},
+  yes:{fr:"Parfait ! La synchronisation ne prend qu'un instant…", en:"Perfect! The sync only takes a moment…"},
+  no:{fr:"D'accord… Mais pense à réviser, hein. Je ne veux pas te voir dans le bureau de la direction.", en:"Alright… But do revise, OK? I don't want to see you in management's office."},
+  mailFrom:{fr:SOFT, en:SOFT}, mailSubj:{fr:"Mise à jour de vos données disponible", en:"Data update available"},
+  mailBody:{fr:"Synchronisez votre planning : planification, prévisions et exécution. Inclut une fiche de révision personnalisée.", en:"Sync your planning: planning, forecasting and execution. Includes a personalised revision sheet."},
+  loading:{fr:"Mise à jour en cours…", en:"Updating…"},
+  ficheTitle:{fr:"Fiche de révision", en:"Revision sheet"}, ficheSub:{fr:`Générée par ${SOFT}`, en:`Generated by ${SOFT}`},
+  good:{fr:"Bonne réponse", en:"Correct answer"}, done:{fr:"J'ai compris", en:"Got it"}
+};
+
+function startHelper(){
+  $("henri").hidden = true; $("noah").hidden = false;
+  const c = NOAH.comfort[Math.floor(Math.random()*NOAH.comfort.length)];
+  S.interrupt = {i:0, helper:true, steps:[
+    {who:"noah", exp:{noah:"bienveillant", rachele:"triste"}, text:c},
+    {who:"noah", exp:{noah:"propose", rachele:"neutre"}, text:NOAH.offer}
+  ]};
+  render();
+}
+function offerUpdate(){
+  S.inQcm = true;
+  $("updFrom").textContent = tr(NOAH.mailFrom); $("updNow").textContent = t("now");
+  $("updSubj").textContent = tr(NOAH.mailSubj); $("updBody").textContent = tr(NOAH.mailBody);
+  $("updMail").classList.remove("loading"); $("updMail").hidden = false; playFile("notif", .8);
+  setExp("rachele","stresse"); setExp("noah","propose");
+  show("rachele", tr(NOAH.hesit)); $("next").hidden = true;
+  const box = $("choices"); box.innerHTML = "";
+  [[NOAH.yesBtn, acceptUpdate],[NOAH.noBtn, refuseUpdate]].forEach(([lbl, fn])=>{
+    const b = document.createElement("button"); b.className = "choice"; b.textContent = tr(lbl);
+    b.onclick = ()=>{ box.innerHTML = ""; fn(); }; box.appendChild(b);
+  });
+  box.firstChild.focus();
+}
+function acceptUpdate(){
+  setExp("noah","sourire_pc"); setExp("rachele","sourire");
+  show("noah", tr(NOAH.yes));
+  $("updBody").textContent = tr(NOAH.loading); $("updMail").classList.add("loading");
+  setTimeout(()=>{ setExp("noah","concentre"); }, 1200);
+  setTimeout(()=>{ $("updMail").hidden = true; openFiche(); }, 3000);
+}
+function openFiche(){
+  const missed = S.lastMissed || [];
+  $("ficheTitle").textContent = `${tr(NOAH.ficheTitle)} · ${t("round")} ${S.qDone}`;
+  $("ficheSub").textContent = tr(NOAH.ficheSub);
+  $("ficheDone").textContent = tr(NOAH.done);
+  $("ficheList").innerHTML = "";
+  missed.forEach(Q=>{
+    const li = document.createElement("li");
+    const q = document.createElement("p"); q.className = "fq"; q.textContent = qText(Q);
+    const a = document.createElement("p"); a.className = "fa"; a.textContent = `✔ ${tr(NOAH.good)} : ${qOpts(Q)[Q.a]}`;
+    li.append(q, a);
+    if (Q.x){ const x = document.createElement("p"); x.className = "fx"; x.textContent = tr(Q.x); li.append(x); }
+    $("ficheList").appendChild(li);
+  });
+  $("fiche").hidden = false; topFiche();
+}
+$("ficheDone").onclick = ()=>{ $("fiche").hidden = true; if (ficheCb){ const f = ficheCb; ficheCb = null; return f(); } endHelper(); };
+function refuseUpdate(){
+  $("updMail").hidden = true;
+  setExp("noah","triste_tablette"); setExp("rachele","neutre");
+  show("noah", tr(NOAH.no)); $("next").hidden = true;
+  setTimeout(endHelper, 5000);   // 5 secondes, puis Mickaël revient
+}
+function endHelper(){
+  if (!S || S.ended || S.map) return;
+  $("noah").hidden = true; $("henri").hidden = false;
+  S.lastMissed = null; S.inQcm = false;
+  afterRound(false);
+}
+
+function startHappyEnding(){
+  SEQ = {list:ENDING, dir:"fin", label:"epilogue", lastBtn:()=>UI.happyEnd, done:showHappyScreen};
+  S.pro = 0; $("prologue").hidden = false; $("proSkip").textContent = t("skip");
+  showSlide(); $("next").focus();
+}
+function showHappyScreen(){
+  S.pro = null; $("prologue").hidden = true;
+  $("happyAgain").textContent = t("again"); $("happyMenu").textContent = t("menu");
+  $("happy").hidden = false; $("happyAgain").focus(); startHappyAudio();
+}
+/* =====================================================================
+   OPEN SPACE : Rachel se déplace, écoute ses collègues, puis va à son bureau
+   ===================================================================== */
+Object.assign(CHARS, {
+  georges:{name:{fr:"Georges · Acheteur senior",en:"Georges · Senior Buyer"}, cls:"georges", face:"ui/georges.jpg"},
+  sarah:  {name:{fr:"Sarah · Acheteuse",en:"Sarah · Buyer"}, cls:"sarah", face:"ui/sarah.jpg"},
+  marc:   {name:{fr:"Marc · Acheteur",en:"Marc · Buyer"}, cls:"marc", face:"ui/marc.jpg"}
+});
+CHARS.henri.face = "henri/henri_sourire.png"; CHARS.noah.face = "noah/noah_bienveillant.png";
+const TEAM = ["georges","sarah","marc"];
+/* questions du QCM préparées par chaque collègue (numéros dans ROUNDS) */
+const COVER = {georges:[0,1], sarah:[2,3], marc:[4,5]};
+/* conseils : TIPS[manche][collègue] = [[français, anglais], …] */
+const TIPS = [
+ {georges:[["Première règle, Rachel : avant d'acheter, écoute le prescripteur. C'est le service qui exprime le besoin. Si l'informatique veut des PC, c'est elle qui te dit lesquels.","First rule, Rachel: before buying, listen to the prescriber. That's the department expressing the need. If IT wants PCs, IT tells you which ones."],
+           ["Ensuite, cherche large : tous les fournisseurs que tu trouves vont dans la long list. Après la présélection, il n'en reste que 3 à 5. Ça, c'est la short list.","Then search widely: every supplier you find goes into the long list. After preselection, only 3 to 5 remain. That's the short list."]],
+  sarah:[["Avant de chercher dehors, regarde chez nous ! Le panel fournisseurs, ce sont ceux que l'entreprise a déjà référencés.","Before looking outside, look in-house! The supplier panel is made of those the company has already approved."],
+         ["Et n'envoie pas tes demandes de devis trop tôt. La RFI sert à s'informer pendant la présélection. La RFP et la RFQ partent après, avec l'appel d'offres.","And don't ask for quotes too early. The RFI gathers information during preselection. The RFP and RFQ come later, with the tender."]],
+  marc:[["Moi, je commence toujours par les critères éliminatoires. Ce sont des conditions obligatoires : s'il en manque une, le fournisseur sort. Même s'il est le moins cher !","I always start with elimination criteria. They're mandatory conditions: miss one and the supplier is out. Even if he's the cheapest!"]]},
+ {georges:[["Un bon sourcing, c'est quatre étapes dans l'ordre : analyser le besoin, analyser le marché, choisir la stratégie, puis chercher les fournisseurs.","Good sourcing is four steps in order: analyse the need, analyse the market, choose the strategy, then search for suppliers."],
+           ["À la fin, tu obtiens ta long list. Pas un contrat, pas une short list : juste tous les candidats possibles.","At the end you get your long list. Not a contract, not a short list: just every possible candidate."]],
+  sarah:[["Repère-toi bien : d'abord le besoin, ensuite le sourcing et la présélection, et seulement après, l'appel d'offres.","Know where you are: first the need, then sourcing and preselection, and only after that, the tender."],
+         ["Et pourquoi on source ? Pour avoir de la concurrence, moins de risques et bien connaître le marché. Donc on ne signe jamais avec le premier venu !","And why do we source? To get competition, lower risk and know the market. So we never sign with the first one who shows up!"]],
+  marc:[["Pense à la RSE : privilégie des fournisseurs locaux, écoresponsables, ou des entreprises adaptées. Nos clients nous posent la question à chaque contrat.","Think CSR: favour local, eco-friendly or disability-inclusive suppliers. Our clients ask about it with every contract."]]},
+ {georges:[["Un seul fournisseur, c'est le single sourcing : une relation forte, de bons prix… mais s'il ferme, tu es coincée. Son défaut, c'est la dépendance.","A single supplier is single sourcing: strong relationship, good prices… but if he closes, you're stuck. Its flaw is dependence."],
+           ["Le global sourcing, c'est acheter à l'autre bout du monde. Moins cher, oui. Mais des délais longs, la douane, et des risques sur la qualité et l'éthique.","Global sourcing is buying from the other side of the world. Cheaper, yes. But long lead times, customs, and quality and ethical risks."]],
+  sarah:[["La matrice de Kraljic, c'est deux questions : quel est l'impact financier ? Et quel est le risque d'approvisionnement ?","The Kraljic matrix is two questions: what's the financial impact? And what's the supply risk?"],
+         ["Une petite pièce pas chère mais introuvable ? Achat critique. Tu sécurises : du stock et un fournisseur de secours.","A cheap little part that's impossible to find? Bottleneck purchase. Secure it: stock and a backup supplier."]],
+  marc:[["Le mobilier de bureau, c'est l'inverse : gros budget, plein de vendeurs, peu de risque. C'est un achat levier, alors fais jouer la concurrence !","Office furniture is the opposite: big budget, lots of sellers, low risk. It's a leverage purchase, so create competition!"]]},
+ {georges:[["Dans ta short list, garde 3 à 5 fournisseurs. Assez pour les mettre en concurrence, pas trop pour analyser sérieusement les offres.","Keep 3 to 5 suppliers in your short list. Enough for competition, not too many to analyse the offers properly."],
+           ["Et regarde leur santé financière. Des pertes, un redressement judiciaire ? C'est éliminatoire, même avec un prix imbattable.","And check their financial health. Losses, receivership? That's an elimination criterion, even with an unbeatable price."]],
+  sarah:[["Pour vérifier si un fournisseur est solide, je fais une analyse financière. Je regarde ses comptes sur Societe.com ou Infogreffe.","To check whether a supplier is sound, I do a financial analysis. I look up the accounts on Societe.com or Infogreffe."],
+         ["Ensuite, je lui envoie une RFI : un questionnaire sur sa taille, sa capacité, ses clients et ses certifications.","Then I send an RFI: a questionnaire about size, capacity, clients and certifications."]],
+  marc:[["Jamais au feeling ! Grille multicritère : tu multiplies chaque note par son coefficient, puis tu additionnes tout. Le coefficient, c'est ce qui compte le plus pour nous.","Never on gut feeling! Scoring grid: multiply each mark by its weight, then add everything up. The weight shows what matters most to us."]]},
+ {georges:[["Le prix d'achat, c'est la partie visible. Le TCO, c'est le coût global : prix, transport, entretien et remplacement.","The purchase price is only the visible part. TCO is the total cost: price, transport, maintenance and replacement."],
+           ["Et vérifie les documents légaux du prestataire. Sinon, la responsabilité de l'entreprise est engagée : sanctions, litiges… C'est l'impact juridique.","And check the contractor's legal documents. Otherwise the company is liable: penalties, lawsuits… That's the legal impact."]],
+  sarah:[["Un fournisseur qui maltraite ses salariés, et c'est nous dans les journaux. Scandale, perte de confiance : c'est l'impact sur l'image et la RSE.","A supplier mistreats its workers, and we end up in the papers. Scandal, loss of trust: that's the image and CSR impact."],
+         ["Produits défectueux, réclamations, rappels ? Là, c'est l'impact qualité.","Defective products, complaints, recalls? That's the quality impact."]],
+  marc:[["Un mauvais achat, ce sont aussi des collègues mécontents, du temps perdu et ta crédibilité qui baisse. C'est l'impact humain et interne.","A bad purchase also means unhappy colleagues, wasted time and lost credibility. That's the human and internal impact."],
+        ["Dernier conseil : fixe tes critères AVANT de voir les offres. Après, ton choix n'est plus objectif.","Last tip: set your criteria BEFORE seeing the offers. After that, your choice isn't objective any more."]]}
+];
+Object.assign(UI, {
+  mIntro:{fr:"Lundi, 9 h 02. Open space du 3e étage. Mickaël t'attend à ton bureau… mais tes trois collègues acheteurs ont des conseils pour toi. Fais d'abord le tour !",en:"Monday, 9:02 a.m. Third-floor open space. Mickaël is waiting at your desk… but your three fellow buyers have advice for you. Go round to see them first!"},
+  mPause:{fr:n=>`Petite pause dans l'open space. Tes collègues peuvent te préparer à la manche ${n}. Noah a aussi une fiche pour toi, au coin IT.`,en:n=>`A short break in the open space. Your colleagues can prepare you for round ${n}. Noah also has a sheet for you, in the IT corner.`},
+  mGoal:{fr:n=>`Parle à tes collègues acheteurs : ${n}/3`,en:n=>`Talk to your fellow buyers: ${n}/3`},
+  mGoalOpt:{fr:n=>`Conseils : ${n}/3 · Reviens à ton bureau quand tu veux`,en:n=>`Tips: ${n}/3 · Go back to your desk anytime`},
+  mGoalDesk:{fr:"Retourne à ton bureau voir Mickaël",en:"Go back to your desk to see Mickaël"},
+  mTalk:{fr:"Parler",en:"Talk"}, mSit:{fr:"S'asseoir",en:"Sit down"}, mNotes:{fr:"Carnet",en:"Notebook"},
+  mNotYet:{fr:"(Pas tout de suite… Je vais d'abord écouter mes collègues acheteurs.)",en:"(Not yet… I'll listen to my fellow buyers first.)"},
+  mHenri:{fr:"Prends le temps de faire le tour de l'équipe. Je t'attends à ton bureau, je ne bouge pas.",en:"Take your time meeting the team. I'll wait at your desk, I'm not going anywhere."},
+  mNoah1:{fr:"Salut Rachel ! Moi c'est Noah, de l'IT. Passe me voir après ta première manche, je te préparerai des fiches de révision.",en:"Hi Rachel! I'm Noah, from IT. Come and see me after your first round, I'll prepare revision sheets for you."},
+  mNoah:{fr:n=>`Tu tombes bien ! J'ai préparé ta fiche pour la manche ${n}. Lis-la tranquillement.`,en:n=>`Perfect timing! I've prepared your sheet for round ${n}. Take your time reading it.`},
+  mNotesSub:{fr:"Ce que tes collègues t'ont appris",en:"What your colleagues taught you"},
+  mNoNotes:{fr:"Rien pour l'instant. Va parler à tes collègues !",en:"Nothing yet. Go and talk to your colleagues!"},
+  bWin:{fr:n=>`Manche ${n} réussie ! Qu'est-ce que tu fais avant la suite ?`,en:n=>`Round ${n} passed! What do you do before the next one?`},
+  bLose:{fr:n=>`Manche ${n} terminée, avec quelques erreurs. Qu'est-ce que tu fais avant la suite ?`,en:n=>`Round ${n} is over, with a few mistakes. What do you do before the next one?`},
+  bStay:{fr:"Continuer à parler avec Mickaël",en:"Keep talking with Mickaël"},
+  bTour:{fr:"Faire une pause et un tour dans l'open space",en:"Take a break and walk around the open space"},
+  bNoah:{fr:"Prendre la fiche de révision de Noah",en:"Get Noah's revision sheet"}
+});
+
+/* ---- choix entre deux manches ---- */
+function afterRound(ok){
+  if (S.node === "fin" || (S.qDone||0) >= ROUNDS.length) return render();   // plus de manche à préparer
+  S.brk = {ok, sheet:false}; clearNotifs(); render();
+}
+function showBreak(){
+  show("narr", tr(S.brk.ok ? UI.bWin : UI.bLose)(S.qDone)); $("next").hidden = true;
+  const list = [[UI.bStay, ()=>{ S.brk = null; render(); }], [UI.bTour, ()=>{ S.brk = null; MAP.enter(); }]];
+  if (!S.brk.sheet) list.push([UI.bNoah, ()=>{
+    S.brk.sheet = true; $("henri").hidden = true; $("noah").hidden = false; setExp("noah","propose");
+    openSheet(S.qDone, ()=>{ $("noah").hidden = true; $("henri").hidden = false; render(); });
+  }]);
+  list.forEach(([l,fn])=>{ const b = document.createElement("button"); b.className = "choice"; b.textContent = tr(l); b.onclick = fn; $("choices").appendChild(b); });
+}
+/* fiche : notions de la manche r, ou carnet des conseils déjà reçus */
+let ficheCb = null;
+function fillFiche(title, sub, items, cb){
+  $("ficheTitle").textContent = title; $("ficheSub").textContent = sub; $("ficheDone").textContent = tr(NOAH.done);
+  $("ficheList").innerHTML = "";
+  items.forEach(x=>{ const li = document.createElement("li"), p = document.createElement("p"); p.className = "fx"; p.textContent = tr(x); li.append(p); $("ficheList").appendChild(li); });
+  ficheCb = cb; $("fiche").hidden = false; topFiche();
+}
+function topFiche(){ $("ficheDone").focus({preventScroll:true}); $("fiche").scrollTop = 0; $("fiche").firstElementChild.scrollTop = 0; }
+const openSheet = (r, cb)=>fillFiche(`${tr(NOAH.ficheTitle)} · ${t("round")} ${r+1}`, tr(NOAH.ficheSub), ROUNDS[r].map(q=>q.x), cb);
+
+const MAP = (()=>{
+  const W = 1280, H = 860, WALL = 124, cv = $("map"), g = cv.getContext("2d");
+  const INK = "#5d3b33";
+  const round = () => S.qDone || 0;
+  /* ---- apparence des personnages ---- */
+  const LOOK = {
+    rachel:{skin:"#f0bd9c",hair:"#5b3424",style:"bob",top:"#2a2730",inner:"#17151b",pants:"#33303a",shoes:"#1b191f",glasses:true,gold:true},
+    henri:{skin:"#c98a5c",hair:"#6b5138",style:"tail",top:"#ffffff",inner:"#c98a5c",pants:"#33415e",shoes:"#5a3a28"},
+    noah:{skin:"#70442f",hair:"#241d1d",style:"afro",top:"#3d3d42",inner:"#70442f",pants:"#35507a",shoes:"#2a2320",laptop:true},
+    georges:{skin:"#efc09d",hair:"#e6e2dc",style:"short",beard:"#f3f0ea",top:"#b5622b",inner:"#f6efe6",pants:"#6d5a48",shoes:"#3c2b23"},
+    sarah:{skin:"#f2c39c",hair:"#23222c",style:"long",top:"#d9705a",inner:"#f2c39c",pants:"#5d83ab",shoes:"#2a2430"},
+    marc:{skin:"#7b4a30",hair:"#231a18",style:"short",top:"#3f6288",inner:"#ffffff",pants:"#b78f62",shoes:"#4a3023"}
+  };
+  const NPC = [
+    {id:"georges",x:236,y:326,dir:"down"}, {id:"sarah",x:1010,y:204,dir:"down"}, {id:"marc",x:322,y:664,dir:"right"},
+    {id:"henri",x:752,y:512,dir:"left"}, {id:"noah",x:1006,y:772,dir:"left"}
+  ];
+  const DESK = {x:618, y:520};              // place de Rachel
+  const me = {x:618, y:560, dir:"down", ph:0, moving:false};
+  /* ---- meubles : b = emprise au sol [x,y,l,h] ---- */
+  const desk = (x,y,o={})=>({k:"desk", b:[x,y,150,44], ...o});
+  const plant = (x,y,s=1)=>({k:"plant", b:[x-12*s,y-10,24*s,14], s});
+  const ITEMS = [
+    desk(160,236,{stuff:"files",mon:1}), desk(350,236,{mon:1}),
+    desk(543,440,{mine:1,mon:1}),
+    desk(930,410,{mon:1}), desk(1090,410,{mon:1,stuff:"files"}),
+    desk(1070,700,{mon:2,it:1}),
+    {k:"counter", b:[880,124,250,34]}, {k:"shelf", b:[40,124,90,26]}, {k:"shelf", b:[460,124,90,26]},
+    {k:"table", b:[130,640,130,64]}, {k:"printer", b:[640,724,64,36]},
+    {k:"rack", b:[1180,590,60,40]}, {k:"rack", b:[1112,590,60,40]},
+    {k:"boxes", b:[1180,290,64,44]}, {k:"boxes", b:[1096,296,50,34], small:1},
+    {k:"board", b:[40,560,16,120]},
+    {k:"sofa", b:[440,770,150,40]},
+    plant(800,150,1.2), plant(30,420,1.2), plant(850,800,1.2), plant(330,440), plant(1255,160,1.1), plant(90,800,1.2), plant(890,640), plant(430,600)
+  ];
+  const free = (x,y)=>{
+    if (x < 22 || x > W-22 || y < WALL+16 || y > H-14) return false;
+    for (const {b} of ITEMS) if (x > b[0]-13 && x < b[0]+b[2]+13 && y > b[1]-5 && y < b[1]+b[3]+9) return false;
+    for (const n of NPC) if (Math.abs(x-n.x) < 23 && Math.abs(y-n.y) < 14) return false;
+    return true;
+  };
+  /* ---- état ---- */
+  let raf = 0, last = 0, cw = 0, ch = 0, VW = 780, VH = 440, cam = {x:0,y:0}, keys = {}, joy = null, path = null, goalNpc = null, near = null, talk = null, seen = {}, stepT = 0;
+  const done3 = ()=>TEAM.every(k=>seen[k]);
+  const mustTour = ()=>round() === 0 && !done3();
+
+  /* ---- dessin : outils ---- */
+  function rr(c,x,y,w,h,r,fill,lw=2,st=INK){ c.beginPath(); c.roundRect(x,y,w,h,r); if (fill){ c.fillStyle = fill; c.fill(); } if (lw){ c.lineWidth = lw; c.strokeStyle = st; c.stroke(); } }
+  function el(c,x,y,rx,ry,fill,lw=0,st=INK){ c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); if (fill){ c.fillStyle = fill; c.fill(); } if (lw){ c.lineWidth = lw; c.strokeStyle = st; c.stroke(); } }
+  function heart(c,x,y,s,fill){ c.beginPath(); c.moveTo(x,y+s*.9); c.bezierCurveTo(x-s*1.5,y-s*.1,x-s*.8,y-s*1.1,x,y-s*.35); c.bezierCurveTo(x+s*.8,y-s*1.1,x+s*1.5,y-s*.1,x,y+s*.9); c.fillStyle = fill; c.fill(); }
+
+  /* ---- personnage vu de 3/4 haut ---- */
+  function person(c, L, x, y, dir, ph, moving, tm){
+    const sw = moving ? Math.sin(ph) : 0, bob = moving ? Math.abs(Math.cos(ph))*1.8 : Math.sin(tm/520+x)*.7;
+    el(c,x,y,17,6,"#7a4a3033");
+    c.save(); c.translate(x,y); if (dir === "left") c.scale(-1,1);
+    const side = dir === "left" || dir === "right", up = dir === "up";
+    c.lineJoin = c.lineCap = "round";
+    /* jambes */
+    const leg = (dx,off)=>{ const lift = Math.max(0,off)*3.5, fx = side ? off*5 : 0;
+      c.save(); c.translate(dx+fx,-lift); rr(c,-4.5,-20,9,18,3,L.pants,1.8); rr(c,side?-4:-5,-5,side?12:10,6,3,L.shoes,1.6); c.restore(); };
+    if (side){ leg(-1,-sw); leg(1,sw); } else { leg(-5.5,sw); leg(5.5,-sw); }
+    c.translate(0,-bob);
+    /* bras arrière, buste, bras */
+    const arm = (ax,rot)=>{ c.save(); c.translate(ax,-38); c.rotate(rot); rr(c,-3.8,0,7.6,17,3.8,L.top,1.8); el(c,0,18,3.4,3.4,L.skin,1.5); c.restore(); };
+    if (side) arm(0,-sw*.6);
+    if (!side){ arm(-13,.14+sw*.25); arm(13,-.14+sw*.25); }
+    if (side) rr(c,-9,-42,18,26,7,L.top); else rr(c,-13,-42,26,26,8,L.top);
+    if (!up){
+      const k = side ? 4 : 0;
+      c.beginPath(); c.moveTo(k-5,-42); c.lineTo(k+5,-42); c.lineTo(k,-29); c.closePath(); c.fillStyle = L.inner; c.fill(); c.lineWidth = 1.2; c.strokeStyle = INK; c.stroke();
+      if (L.gold){ c.beginPath(); c.arc(k,-41,4.6,.2,2.9); c.lineWidth = 1.6; c.strokeStyle = "#e9b949"; c.stroke(); el(c,k,-34.5,1.8,2.2,"#e9b949"); }
+    }
+    if (side) arm(0,sw*.6);
+    if (L.laptop && !up) rr(c,side?2:-13,-34,15,11,2,"#c9cbd3",1.5);
+    /* tête */
+    const hy = -57, H1 = L.hair;
+    if (L.style === "long") rr(c,up||!side?-17:-18,hy-13,up||!side?34:25,38,14,H1);
+    if (L.style === "bob") rr(c,up||!side?-18:-18,hy-14,up||!side?36:28,30,13,H1);
+    if (L.style === "afro"){ c.beginPath(); for (let i=0;i<11;i++){ const a = i/11*6.283, r = 18; c.moveTo(Math.cos(a)*r*.8+8,hy-4+Math.sin(a)*r*.75); c.arc(Math.cos(a)*r*.8,hy-4+Math.sin(a)*r*.75,8,0,7); } c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); c.fillStyle = H1; c.fill(); el(c,0,hy-4,16,15,H1); }
+    if (L.style === "tail"){ el(c,side?-17:12,hy-9,6.5,6.5,H1,1.8); if (side) el(c,-19,hy-1,3.5,6,H1,1.5); }
+    el(c,side?1:0,hy,15,14.5,up?H1:L.skin,2);
+    if (!up){
+      /* cheveux devant */
+      c.fillStyle = H1; c.strokeStyle = INK; c.lineWidth = 1.6; c.beginPath();
+      const k = side ? 1 : 0;
+      if (L.style === "bob"){ c.moveTo(k-15.5,hy+1); c.bezierCurveTo(k-17,hy-20,k+17,hy-20,k+15.5,hy-2); c.quadraticCurveTo(k,hy-7,k-15.5,hy+1); if (side){ c.lineTo(-15,hy+12); c.lineTo(-5,hy+12); c.lineTo(-5,hy-5); } }
+      else if (L.style === "long"){ c.moveTo(k-15.5,hy+7); c.bezierCurveTo(k-18,hy-20,k+18,hy-20,k+15.5,hy+6); c.quadraticCurveTo(k+13,hy-6,k+2,hy-11); c.quadraticCurveTo(k-11,hy-6,k-15.5,hy+7); }
+      else { c.moveTo(k-15.5,hy-1); c.bezierCurveTo(k-17,hy-20,k+17,hy-20,k+15.5,hy-2); c.quadraticCurveTo(k+11,hy-9,k,hy-9); c.quadraticCurveTo(k-11,hy-9,k-15.5,hy-1); if (side){ c.lineTo(-13,hy+7); c.lineTo(-7,hy+2); c.lineTo(-6,hy-7); } }
+      c.closePath(); c.fill(); c.stroke();
+      if (L.beard){ c.beginPath(); c.moveTo(k-13,hy+3); c.quadraticCurveTo(k-12,hy+17,k+1,hy+17); c.quadraticCurveTo(k+13,hy+16,k+13.5,hy+3); c.quadraticCurveTo(k+7,hy+6,k+(side?3:0),hy+5); c.quadraticCurveTo(k-7,hy+6,k-13,hy+3); c.fillStyle = L.beard; c.fill(); c.stroke(); }
+      /* visage */
+      const ex = side ? [4,11] : [-5.5,5.5], blink = (tm+x*37)%3600 < 130;
+      ex.forEach(e=>{ if (blink){ c.beginPath(); c.moveTo(e-2,hy+1); c.lineTo(e+2,hy+1); c.lineWidth = 1.6; c.stroke(); } else { el(c,e,hy+1,1.9,2.7,"#2d1d1d"); el(c,e+.6,hy,.7,.8,"#fff"); } });
+      if (L.glasses) ex.forEach(e=>rr(c,e-4.6,hy-3.6,9.2,8.6,2.6,"#ffffff55",2,"#17151b"));
+      c.globalAlpha = .45; ex.forEach((e,i)=>el(c,e+(i?3:-3),hy+6.3,2.6,1.6,"#f08a86")); c.globalAlpha = 1;
+      c.beginPath(); c.arc(side?7.5:0,hy+6,3,.35,2.8); c.lineWidth = 1.5; c.strokeStyle = "#7c3b34"; c.stroke();
+    } else if (L.style !== "bob" && L.style !== "long" && L.style !== "afro") rr(c,-7,hy+10,14,5,2,L.skin,0);
+    c.restore();
+  }
+
+  /* ---- meubles ---- */
+  function item(c, o, tm){
+    const [x,y,w,h] = o.b;
+    if (o.k !== "board") { c.fillStyle = "#8a523022"; c.beginPath(); c.roundRect(x-3,y+h-12,w+14,18,8); c.fill(); }
+    if (o.k === "desk"){
+      const z = 30, t0 = y-z;
+      /* fauteuil derrière le bureau */
+      rr(c,x+w/2-19,t0-24,38,34,12,o.mine?"#f08fb5":"#f0a878"); 
+      rr(c,x+4,y+h-z,w-8,z,3,"#a9cdb3"); rr(c,x+10,y+h-z+6,34,9,2,"#bfdcc6",1.4); rr(c,x+10,y+h-z+17,34,9,2,"#bfdcc6",1.4);
+      rr(c,x+w-44,y+h-z+6,34,9,2,"#bfdcc6",1.4); rr(c,x+w-44,y+h-z+17,34,9,2,"#bfdcc6",1.4);
+      rr(c,x-2,t0,w+4,h,6,o.mine?"#fff1f6":"#fff7ec");
+      const n = o.mon || 0;
+      for (let i=0;i<n;i++){ const mx = x+w/2+(n===2?(i?32:-32):0);
+        rr(c,mx-8,t0+12,16,12,3,"#d9c9bd",1.6); rr(c,mx-26,t0-20,52,35,5,"#fff9f2"); rr(c,mx-21,t0-15,42,24,2,o.it?"#253148":"#bfe0f5",1.2);
+        if (o.it){ c.fillStyle = "#7fe0b0"; for (let k=0;k<4;k++) c.fillRect(mx-17,t0-11+k*5,10+((k*13+(tm/400|0)*7)%20),2); }
+        else { c.fillStyle = "#6fa8d6"; [7,11,9,15].forEach((v,k)=>c.fillRect(mx-14+k*7,t0+6-v,4.5,v)); } }
+      rr(c,x+w/2-20,t0+28,40,9,3,"#f5e6da",1.4);
+      if (o.stuff){ ["#e58a7b","#f2c069","#7fb59a"].forEach((q,i)=>rr(c,x+9+i*8,t0-10,8,24,1.5,q,1.4)); }
+      if (o.mine){ rr(c,x+10,t0+12,15,14,3,"#fff",1.6); heart(c,x+17.5,t0+18,3.6,"#e2557a"); rr(c,x+w-30,t0+10,18,16,1,"#ffe58f",1.3); rr(c,x+w-24,t0+16,18,16,1,"#ffc1d8",1.3); }
+    } else if (o.k === "plant"){
+      const s = o.s, cx = x+w/2, by = y+h;
+      [[-13,-38,-.5],[13,-38,.5],[-7,-48,-.2],[8,-48,.25],[0,-40,0],[-16,-27,-.9],[16,-27,.9]].forEach(([dx,dy,a],i)=>{ c.save(); c.translate(cx+dx*s,by+dy*s); c.rotate(a+Math.sin(tm/1400+i)*.03); el(c,0,0,6.5*s,15*s,i%2?"#7fb08a":"#95c49b",1.6); c.restore(); });
+      c.beginPath(); c.moveTo(cx-12*s,by-21*s); c.lineTo(cx+12*s,by-21*s); c.lineTo(cx+9*s,by); c.lineTo(cx-9*s,by); c.closePath(); c.fillStyle = "#e39471"; c.fill(); c.lineWidth = 2; c.strokeStyle = INK; c.stroke(); rr(c,cx-13*s,by-25*s,26*s,6*s,2,"#f0aa88",1.8);
+    } else if (o.k === "shelf"){
+      rr(c,x,y-82,w,h+82,4,"#c98e62"); for (let r=0;r<3;r++){ rr(c,x+6,y-75+r*32,w-12,27,2,"#8f5f43",1.4);
+        ["#7fb59a","#e58a7b","#f2c069","#8fb6dc","#e7a3bd","#7fb59a"].forEach((q,i)=>{ const bh = 17+((i*7+r*5)%8); rr(c,x+9+i*12,y-49+r*32-bh,10,bh,1.5,q,1.2); }); }
+    } else if (o.k === "counter"){
+      rr(c,x,y-82,104,34,3,"#e8b98c"); rr(c,x+w-74,y-82,74,34,3,"#e8b98c"); c.beginPath(); c.moveTo(x+52,y-82); c.lineTo(x+52,y-48); c.moveTo(x+w-37,y-82); c.lineTo(x+w-37,y-48); c.lineWidth = 1.5; c.stroke();
+      rr(c,x,y-14,w,h+14,4,"#e8b98c"); for (let i=1;i<5;i++){ c.beginPath(); c.moveTo(x+i*50,y); c.lineTo(x+i*50,y+h); c.stroke(); } rr(c,x-4,y-24,w+8,17,4,"#fff7ec");
+      rr(c,x+70,y-60,36,42,5,"#4b4450"); rr(c,x+77,y-54,22,10,2,"#e2557a",1.2); rr(c,x+81,y-32,14,12,2,"#fff",1.4);
+      c.strokeStyle = "#ffffffaa"; c.lineWidth = 2; for (let i=0;i<2;i++){ const p = (tm/1300+i*.5)%1; c.globalAlpha = 1-p; c.beginPath(); c.moveTo(x+85+i*6,y-34-p*14); c.quadraticCurveTo(x+90+i*6,y-40-p*14,x+85+i*6,y-46-p*14); c.stroke(); } c.globalAlpha = 1; c.strokeStyle = INK;
+      ["#f27fb0","#8fb6dc","#f2c069"].forEach((q,i)=>rr(c,x+126+i*17,y-30,12,12,3,q,1.5));
+    } else if (o.k === "table"){
+      [[-18,24],[w+18,24]].forEach(([dx,dy])=>rr(c,x+dx-13,y+dy-30,26,32,10,"#a9cdb3"));
+      rr(c,x+w/2-9,y+10,18,h-12,4,"#c98e62"); el(c,x+w/2,y+14,w/2+4,34,"#fff7ec",2.2); rr(c,x+26,y+4,30,20,2,"#fff",1.4); rr(c,x+74,y-2,34,22,3,"#c9cbd3",1.6); el(c,x+64,y+32,6,5,"#f2c069",1.5);
+    } else if (o.k === "printer"){
+      rr(c,x,y-22,w,h+22,5,"#e9e3ea"); rr(c,x-2,y-38,w+4,22,5,"#fbf7fb"); rr(c,x+10,y-8,w-20,9,2,"#fff",1.3); rr(c,x+w-20,y-33,13,7,2,"#8fd0b0",1.2);
+    } else if (o.k === "rack"){
+      rr(c,x,y-76,w,h+76,4,"#3e4256"); for (let r=0;r<6;r++){ rr(c,x+6,y-68+r*17,w-12,12,2,"#565b74",1.2); for (let k=0;k<3;k++) el(c,x+13+k*8,y-62+r*17,2,2,((tm/350|0)+r*3+k)%4?"#7fe0b0":"#f2c069"); }
+    } else if (o.k === "boxes"){
+      const b = (bx,by,s)=>{ rr(c,bx,by-s,s,s,2,"#dca772"); rr(c,bx+s*.4,by-s,s*.2,s,0,"#f0cfa0",0); };
+      if (o.small) b(x+6,y+h,38); else { b(x,y+h,34); b(x+33,y+h,31); b(x+14,y+h-34,32); }
+    } else if (o.k === "board"){
+      rr(c,x-6,y-60,20,h+50,4,"#fff"); c.fillStyle = "#e2557a"; c.fillRect(x,y-44,8,20); c.fillStyle = "#3b82c4"; c.fillRect(x,y-14,8,34);
+    } else if (o.k === "sofa"){
+      rr(c,x,y-32,w,h+20,12,"#ee9bb9"); rr(c,x+14,y-8,w/2-16,h-2,8,"#f9c2dc"); rr(c,x+w/2+2,y-8,w/2-16,h-2,8,"#f9c2dc"); rr(c,x-6,y-14,20,h+14,9,"#e985aa"); rr(c,x+w-14,y-14,20,h+14,9,"#e985aa");
+    }
+  }
+
+  /* ---- sol et murs : dessinés une seule fois ---- */
+  let base = null, baseLang = "";
+  function floor(){
+    const c0 = document.createElement("canvas"); c0.width = W*2; c0.height = H*2; const c = c0.getContext("2d"); c.scale(2,2);
+    c.fillStyle = "#f5dcbf"; c.fillRect(0,0,W,H);
+    c.strokeStyle = "#e9c8a2"; c.lineWidth = 1.5;
+    for (let y=WALL;y<H;y+=32){ c.beginPath(); c.moveTo(0,y); c.lineTo(W,y); c.stroke(); for (let x=((y/32|0)%2)*70;x<W;x+=140){ c.beginPath(); c.moveTo(x,y); c.lineTo(x,y+32); c.stroke(); } }
+    /* tapis */
+    el(c,618,500,170,76,"#f9c2dc",4,"#f2a3c5"); el(c,618,500,146,60,null,2,"#ffffffaa");
+    rr(c,80,590,290,170,22,"#cfe3d3",4,"#a9cdb3"); rr(c,900,600,350,220,18,"#d5e2f2",4,"#afc7e2"); rr(c,890,346,360,150,18,"#f9e3b4",4,"#eecb83"); rr(c,130,196,400,160,18,"#fbe9ee",4,"#f4c8d6");
+    /* lumière des fenêtres */
+    c.fillStyle = "#fff6d05e"; [170,290].forEach(x=>{ c.beginPath(); c.moveTo(x,WALL); c.lineTo(x+86,WALL); c.lineTo(x+190,WALL+250); c.lineTo(x+80,WALL+250); c.fill(); });
+    /* mur */
+    c.fillStyle = "#fdebd3"; c.fillRect(0,0,W,WALL); c.fillStyle = "#c98f6f"; c.fillRect(0,WALL-9,W,9); c.fillStyle = "#f6d9b6"; c.fillRect(0,0,W,8);
+    [170,290].forEach(x=>{ rr(c,x,20,90,80,4,"#bfe3f3",5,"#c98f6f"); c.fillStyle = "#e6f5fb"; c.beginPath(); c.moveTo(x+12,97); c.lineTo(x+40,23); c.lineTo(x+56,23); c.lineTo(x+28,97); c.fill(); c.fillStyle = "#9fcbe0"; c.fillRect(x+8,74,16,24); c.fillRect(x+28,62,14,36); c.fillRect(x+60,70,20,28); c.fillStyle = "#c98f6f"; c.fillRect(x+43,20,5,80); });
+    /* ascenseur */
+    rr(c,604,24,104,WALL-24,4,"#b9b5bf"); rr(c,612,34,44,WALL-34,2,"#dedbe3",1.6); rr(c,656,34,44,WALL-34,2,"#dedbe3",1.6); rr(c,640,11,32,12,3,"#3d3556",1.5); c.fillStyle = "#ff8ab3"; c.font = "800 10px Nunito,sans-serif"; c.textAlign = "center"; c.fillText("3",656,21);
+    /* banderole */
+    c.save(); c.translate(1194,58); c.rotate(-.03); rr(c,-52,-24,104,46,4,"#fff"); c.font = "800 15px Grandstander,cursive"; c.fillStyle = "#e2557a"; c.fillText(LANG==="en"?"Welcome":"Bienvenue",0,-5); c.fillStyle = "#3b82c4"; c.fillText("Rachel !",0,14); c.restore();
+    /* noms des zones */
+    c.font = "800 19px Grandstander,cursive"; c.textAlign = "center";
+    [[LANG==="en"?"Purchasing":"Achats",330,346,"#d56c92"],["Supply",1070,486,"#b98320"],["IT",1100,808,"#4d7db3"],[LANG==="en"?"Meetings":"Réunion",225,750,"#5c9270"]].forEach(([s,x,y,q])=>{ c.fillStyle = q; c.fillText(s,x,y); });
+    baseLang = LANG; return c0;
+  }
+
+  /* ---- boucle ---- */
+  function size(){
+    const r = cv.getBoundingClientRect(); if (!r.width) return;
+    const d = Math.min(2, window.devicePixelRatio || 1); cw = r.width; ch = r.height; cv.width = Math.round(cw*d); cv.height = Math.round(ch*d);
+    VW = cw < 560 && ch > cw*.8 ? 450 : 780; VH = VW*ch/cw;
+  }
+  function targets(){
+    const a = [];
+    NPC.forEach(n=>{ if (TEAM.includes(n.id) && !seen[n.id]) a.push({x:n.x,y:n.y-92,c:"#e2557a",s:"!"}); if (n.id === "noah" && round() > 0 && !seen.noah) a.push({x:n.x,y:n.y-96,c:"#2e9e4f",s:"?"}); });
+    if (!mustTour()) a.push({x:DESK.x,y:DESK.y-118,c:"#d2508c",s:"♥"});
+    return a;
+  }
+  function draw(tm){
+    const k = cv.width/VW, ty = talk && cw > 640 ? VH*.16 : 0;
+    const cx = Math.max(0,Math.min(W-VW,me.x-VW/2)), cy = Math.max(0,Math.min(H-VH+ty*1.6,me.y-30-VH/2+ty));
+    cam.x += (cx-cam.x)*.14; cam.y += (cy-cam.y)*.14;
+    g.setTransform(k,0,0,k,-cam.x*k,-cam.y*k);
+    g.fillStyle = "#e9c8a2"; g.fillRect(cam.x,cam.y,VW,VH);
+    if (!base || baseLang !== LANG) base = floor();
+    g.drawImage(base,0,0,W,H);
+    if (path && path.length){ const p = path[path.length-1]; el(g,p.x,p.y,10+Math.sin(tm/160)*2,5,null,2.5,"#e2557a"); }
+    const L = [];
+    ITEMS.forEach(o=>{ const b = o.b; if (b[0]+b[2]+40 > cam.x && b[0]-40 < cam.x+VW && b[1]+b[3]+20 > cam.y && b[1]-100 < cam.y+VH) L.push([b[1]+b[3],()=>item(g,o,tm)]); });
+    NPC.forEach(n=>{ let d = n.dir; if (near && near.id === n.id) d = Math.abs(me.x-n.x) > Math.abs(me.y-n.y) ? (me.x > n.x ? "right":"left") : (me.y > n.y ? "down":"up"); L.push([n.y,()=>person(g,LOOK[n.id],n.x,n.y,d,0,false,tm)]); });
+    L.push([me.y,()=>person(g,LOOK.rachel,me.x,me.y,me.dir,me.ph,me.moving,tm)]);
+    L.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
+    /* prénoms et repères */
+    g.textAlign = "center"; g.lineJoin = "round";
+    NPC.forEach(n=>{ g.font = "800 12.5px Nunito,sans-serif"; g.lineWidth = 4; g.strokeStyle = "#fffaf3"; const s = tr(CHARS[n.id].name).split(" ·")[0]+(seen[n.id] && TEAM.includes(n.id) ? " ✓":""); g.strokeText(s,n.x,n.y+18); g.fillStyle = INK; g.fillText(s,n.x,n.y+18); });
+    if (!talk) targets().forEach(p=>{
+      const m = 26, x = Math.max(cam.x+m,Math.min(cam.x+VW-m,p.x)), y = Math.max(cam.y+(cw < 560 ? 96 : 78),Math.min(cam.y+VH-m,p.y)), out = Math.abs(x-p.x)+Math.abs(y-p.y) > 30;
+      if (out){ const a = Math.atan2(p.y-y,p.x-x); g.save(); g.translate(x,y); g.rotate(a); g.beginPath(); g.moveTo(25,0); g.lineTo(12,-10); g.lineTo(12,10); g.closePath(); g.fillStyle = p.c; g.fill(); g.restore(); }
+      const yy = y+(out?0:Math.sin(tm/260)*4); el(g,x,yy,13,13,"#fff",3,p.c); g.fillStyle = p.c; if (p.s === "♥") heart(g,x,yy,6.5,p.c); else { g.font = "800 18px Nunito,sans-serif"; g.fillText(p.s,x,yy+6.5); }
+    });
+  }
+  function tick(tm){
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(.05,(tm-last)/1000 || 0); last = tm;
+    if (document.hidden) return;
+    const busy = talk || !$("settings").hidden || !$("fiche").hidden;
+    let dx = 0, dy = 0;
+    if (!busy){
+      dx = (keys.r?1:0)-(keys.l?1:0); dy = (keys.d?1:0)-(keys.u?1:0);
+      if (joy){ dx = joy.x; dy = joy.y; }
+      if (dx || dy){ path = null; goalNpc = null; }
+      else if (path){ while (path.length && Math.hypot(path[0].x-me.x,path[0].y-me.y) < 5) path.shift(); if (path.length){ dx = path[0].x-me.x; dy = path[0].y-me.y; } else { path = null; } }
+    }
+    const len = Math.hypot(dx,dy); me.moving = false;
+    if (len > .15){
+      const sp = 190*dt*(joy ? Math.min(1,len) : 1), nx = dx/len*sp, ny = dy/len*sp, ox = me.x, oy = me.y;
+      if (free(me.x+nx,me.y)) me.x += nx; if (free(me.x,me.y+ny)) me.y += ny;
+      const mv = Math.hypot(me.x-ox,me.y-oy);
+      me.dir = Math.abs(dx) > Math.abs(dy)*1.05 ? (dx>0?"right":"left") : (dy>0?"down":"up");
+      if (mv > .2){ me.moving = true; me.ph += dt*11; } else if (path) path = null;
+    }
+    /* qui est à côté ? */
+    let best = null, bd = 64;
+    NPC.forEach(n=>{ const d = Math.hypot(n.x-me.x,(n.y-me.y)*1.15); if (d < bd){ bd = d; best = n; } });
+    const dd = Math.hypot(DESK.x-me.x,DESK.y-me.y); if (dd < 44 && dd < bd) best = {id:"desk"};
+    if ((best && best.id) !== (near && near.id)){ near = best; btn(); }
+    if (goalNpc && !path && !busy){ const w = goalNpc; goalNpc = null; if (near && near.id === w) act(); }
+    draw(tm);
+  }
+  function btn(){ const b = $("mAct"); b.hidden = !near; if (near) b.textContent = near.id === "desk" ? t("mSit") : `${t("mTalk")} · ${tr(CHARS[near.id].name).split(" ·")[0]}`; }
+
+  /* ---- trajet au doigt ou à la souris ---- */
+  function route(tx,ty,ok){
+    const C = 16, nx = W/C|0, ny = H/C|0, id = (a,b)=>b*nx+a, P = (a,b)=>[a*C+8,b*C+8], prev = new Int32Array(nx*ny).fill(-2), D = new Float32Array(nx*ny).fill(1e9);
+    const F = new Uint8Array(nx*ny); for (let b=0;b<ny;b++) for (let a=0;a<nx;a++) F[id(a,b)] = free(...P(a,b)) ? 1 : 0;
+    let s = -1, sb = 1e9; for (let i=0;i<F.length;i++) if (F[i]){ const p = P(i%nx,i/nx|0), d = Math.hypot(p[0]-me.x,p[1]-me.y); if (d < sb){ sb = d; s = i; } }
+    if (s < 0) return null;
+    const q = [s]; prev[s] = -1; D[s] = 0; let hit = s, hd = 1e9;
+    for (let h=0;h<q.length;h++){ const i = q[h], a = i%nx, b = i/nx|0;
+      for (let u=-1;u<2;u++) for (let v=-1;v<2;v++){ const A = a+u, B = b+v; if ((!u&&!v)||A<0||B<0||A>=nx||B>=ny) continue; const j = id(A,B); if (!F[j] || !F[id(A,b)] || !F[id(a,B)]) continue; const d = D[i]+(u&&v?1.414:1); if (d < D[j]-.01){ D[j] = d; prev[j] = i; q.push(j); } } }
+    for (let i=0;i<F.length;i++) if (prev[i] !== -2){ const p = P(i%nx,i/nx|0), d = Math.hypot(p[0]-tx,(p[1]-ty)*1.15), sc = ok ? (d < ok ? D[i]*.01 : 1000+d) : d*100+D[i]*.01; if (sc < hd){ hd = sc; hit = i; } }
+    const r = []; for (let i=hit;i>=0;i=prev[i]){ const p = P(i%nx,i/nx|0); r.unshift({x:p[0],y:p[1]}); }
+    /* on lisse le trajet en ligne droite quand c'est possible */
+    const see = (A,B)=>{ const n = Math.ceil(Math.hypot(A.x-B.x,A.y-B.y)/5); for (let i=1;i<=n;i++) if (!free(A.x+(B.x-A.x)*i/n,A.y+(B.y-A.y)*i/n)) return false; return true; };
+    const out = []; let cur = {x:me.x,y:me.y}, i = 0; while (i < r.length){ let j = r.length-1; while (j > i && !see(cur,r[j])) j--; out.push(r[j]); cur = r[j]; i = j+1; }
+    return out;
+  }
+  cv.addEventListener("pointerdown", e=>{
+    if (talk) return; cv.focus({preventScroll:true});
+    const r = cv.getBoundingClientRect(), x = cam.x+(e.clientX-r.left)/r.width*VW, y = cam.y+(e.clientY-r.top)/r.height*VH;
+    const n = NPC.find(n=>Math.abs(x-n.x) < 28 && y > n.y-86 && y < n.y+22);
+    goalNpc = n ? n.id : null;
+    if (n) path = route(n.x,n.y,54);
+    else if (x > 535 && x < 700 && y > 385 && y < 535){ goalNpc = "desk"; path = route(DESK.x,DESK.y); }
+    else path = route(x,y);
+  });
+  const J = $("mJoy"), jk = J.firstElementChild;
+  const jm = e=>{ const r = J.getBoundingClientRect(); let x = (e.clientX-r.left-r.width/2)/(r.width/2), y = (e.clientY-r.top-r.height/2)/(r.height/2); const l = Math.hypot(x,y); if (l > 1){ x /= l; y /= l; } joy = l > .18 ? {x,y} : null; jk.style.transform = `translate(${x*32}px,${y*32}px)`; };
+  J.addEventListener("pointerdown", e=>{ J.setPointerCapture(e.pointerId); jm(e); });
+  J.addEventListener("pointermove", e=>{ if (J.hasPointerCapture(e.pointerId)) jm(e); });
+  const ju = ()=>{ joy = null; jk.style.transform = ""; }; J.addEventListener("pointerup", ju); J.addEventListener("pointercancel", ju);
+  const KEY = {ArrowUp:"u",KeyW:"u",ArrowDown:"d",KeyS:"d",ArrowLeft:"l",KeyA:"l",ArrowRight:"r",KeyD:"r"};
+  addEventListener("keydown", e=>{
+    if (!S || !S.map || talk || !$("settings").hidden || !$("fiche").hidden) return;
+    if (KEY[e.code]){ keys[KEY[e.code]] = 1; e.preventDefault(); }
+    else if ((e.code === "Space" || e.code === "Enter" || e.code === "KeyE") && !e.repeat && (document.activeElement === cv || document.activeElement === document.body)){ e.preventDefault(); if (near) act(); }
+  });
+  addEventListener("keyup", e=>{ if (KEY[e.code]) keys[KEY[e.code]] = 0; });
+  addEventListener("blur", ()=>{ keys = {}; ju(); });
+
+  /* ---- dialogues ---- */
+  function say(lines, end){ talk = {lines, i:0, end}; keys = {}; ju(); path = null; $("stage").classList.remove("walking"); refresh(); $("next").focus({preventScroll:true}); }
+  function refresh(){
+    $("mNotes").textContent = `${t("mNotes")} (${(S.notes||[]).length})`; btn();
+    const n = TEAM.filter(k=>seen[k]).length;
+    $("mGoal").textContent = done3() ? t("mGoalDesk") : tr(round() ? UI.mGoalOpt : UI.mGoal)(n);
+    $("choices").innerHTML = "";
+    const L = talk && talk.lines[talk.i], f = L && CHARS[L[0]].face;
+    $("mFace").hidden = !f; if (f && $("mFaceImg").getAttribute("src") !== f) $("mFaceImg").src = f;
+    if (!L) return;
+    show(L[0], typeof L[1] === "function" ? L[1]() : tr(L[1])); $("next").textContent = t("next"); $("next").hidden = false;
+  }
+  function next(){
+    if (!talk) return;
+    if (++talk.i < talk.lines.length) return refresh();
+    const end = talk.end; talk = null; $("stage").classList.add("walking"); cv.focus({preventScroll:true}); refresh(); if (end) end();
+  }
+  function act(){
+    if (!near || talk) return;
+    const id = near.id, r = round();
+    if (id === "desk" || (id === "henri" && !mustTour())) return mustTour() ? say([["rachele",UI.mNotYet]]) : sit();
+    if (id === "henri") return say([["henri",UI.mHenri]]);
+    if (id === "noah") return r === 0 ? say([["noah",UI.mNoah1]]) : say([["noah",()=>tr(UI.mNoah)(r+1)]], ()=>{ seen.noah = true; openSheet(r, ()=>{ refresh(); cv.focus({preventScroll:true}); }); });
+    say(TIPS[r][id].map(([fr,en])=>[id,{fr,en}]), ()=>{
+      if (seen[id]) return;
+      seen[id] = true; S.notes = S.notes || []; COVER[id].forEach(i=>{ const q = ROUNDS[r][i]; if (q) S.notes.push(q.x); }); sfx("good"); refresh();
+    });
+  }
+  $("mAct").onclick = act;
+  $("mNotes").onclick = ()=>fillFiche(t("mNotes"), t("mNotesSub"), (S.notes||[]).length ? S.notes : [UI.mNoNotes], ()=>cv.focus({preventScroll:true}));
+  function sit(){ leave(); setExp("rachele","neutre"); $("next").textContent = t("next"); advance(); }
+
+  function enter(){
+    clearNotifs(); S.map = true; seen = {}; near = null; keys = {}; joy = null; path = null; goalNpc = null; talk = null;
+    Object.assign(me, {x:DESK.x, y:round() ? 548 : 570, dir:"down", moving:false});
+    $("mapwrap").hidden = false; $("stage").classList.add("mapping","walking"); size();
+    cam.x = Math.max(0,Math.min(W-VW,me.x-VW/2)); cam.y = Math.max(0,Math.min(H-VH,me.y-30-VH/2));
+    cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick);
+    say([["narr", round() ? ()=>tr(UI.mPause)(round()+1) : UI.mIntro]]);
+  }
+  function leave(){ if (S) S.map = false; talk = null; cancelAnimationFrame(raf); $("mapwrap").hidden = true; $("stage").classList.remove("mapping","walking"); }
+  new ResizeObserver(()=>{ if (S && S.map) size(); }).observe(cv);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ base = null; });
+  const tap = id=>{ const n = id === "desk" ? DESK : NPC.find(n=>n.id===id); goalNpc = id; path = route(n.x,n.y,id === "desk" ? 0 : 54); };
+  return {enter, leave, next, refresh, tap, me, NPC, DESK, free, act:()=>act(), near:()=>near};
+})();
+
+function newGame(){ stopLoops(); stopAmbience(); stopGroupLaugh(); reset(); ficheCb = null; S.node = "f0"; MAP.enter(); }   // la partie commence dans l'open space
+$("play").onclick = ()=>{ preloadFiles(); playFile("talons", .8); $("title").hidden = true; newGame(); };
+reset();
+</script>
+
+</body></html>
