@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Love &amp; Colabs – Open space</title>
-<meta name="claude:search" content="Jeu de drague au bureau et de révision du cours de sourcing, avec une carte façon Zelda : on déplace Rachel dans l'open space, on écoute les conseils de ses collègues acheteurs, puis on parle avec Mickaël et on répond aux QCM. Visual novel, quiz et jeu d'aventure vu de dessus, en français et en anglais.">
+<meta name="claude:search" content="Jeu de drague au bureau et de révision du cours de sourcing, avec une carte façon Zelda : on déplace Rachel dans l'open space, on remplit les missions du directeur achats grâce aux collègues, puis on parle avec Mickaël et on répond aux QCM. Visual novel, quiz et jeu d'aventure vu de dessus, en français et en anglais.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@500;700&family=Special+Elite&family=Fredoka:wght@600&display=swap">
 <style>
@@ -390,30 +390,43 @@ body.fs .fq{font-size:clamp(18px,2.8vh,26px)} body.fs .fa,body.fs .fx{font-size:
 .mapwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;outline:none}
 .goal{position:absolute;top:calc(2.5% + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);max-width:calc(100% - 130px);width:max-content;background:#fff8fbf2;
   border:2px solid #f7c3da;border-radius:16px;padding:6px 14px;font-weight:800;font-size:clamp(13px,1.6vw,17px);line-height:1.25;text-align:center;color:#a8235a;box-shadow:0 3px 10px #2b234033;pointer-events:none}
-.mface{position:absolute;left:4%;top:17%;width:clamp(96px,21%,230px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:clamp(3px,.5vw,6px) solid #fff;box-shadow:0 0 0 3px #d2508c,0 10px 26px #2b234055;background:#ffe3ef;animation:pop .3s ease-out}
-.mface img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.mface{position:absolute;left:1.5%;bottom:0;height:86%;pointer-events:none;animation:facein .3s ease-out}
+.mface img{height:100%;width:auto;max-width:none;display:block;filter:drop-shadow(0 6px 14px #2b234055)}
+@keyframes facein{from{opacity:0;transform:translateX(-12%)}to{opacity:1;transform:none}}
+.door{position:absolute;left:67.6%;top:14.5%;width:11.4%;height:36%;z-index:1;background:transparent;border-radius:6px;cursor:pointer;animation:doorglow 2.4s ease-in-out infinite}
+.door:hover{background:#fff3}
+@keyframes doorglow{50%{box-shadow:0 0 0 3px #ffd84dcc,0 0 22px 6px #ffd84d88}}
+.doorbtn{position:absolute;top:calc(2.5% + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:7;display:inline-flex;align-items:center;gap:8px;min-height:40px;max-width:calc(100% - 130px);border-radius:999px;padding:7px 16px;font-weight:800;font-size:clamp(13px,1.5vw,16px);line-height:1.15;
+  color:#fff;background:linear-gradient(180deg,#e2366f,#a8235a);border:2px solid #fff;box-shadow:0 3px 0 #7d1842,0 6px 14px #a8235a44}
+.doorbtn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.doorbtn:hover{filter:brightness(1.07)} .doorbtn:focus-visible,.door:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .stage.walking .box{display:none!important}
 .mpad{display:none}
 .stage.walking .mpad{display:flex;position:absolute;left:0;right:0;bottom:3%;z-index:6;justify-content:space-between;align-items:flex-end;padding:0 2.5%;pointer-events:none;gap:12px}
 .joy{position:relative;width:112px;height:112px;flex:none;border-radius:50%;background:#ffffff8c;border:3px solid #fff;box-shadow:0 3px 12px #2b234033;touch-action:none;pointer-events:auto}
 .joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd3e6,#f27fb0 70%,#d2508c);border:3px solid #fff;box-shadow:0 3px 8px #b8385c66}
 .mbtns{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}
-.mbtns button{pointer-events:auto;min-height:44px;border-radius:999px;padding:10px 20px;font-weight:800;font-size:16px;white-space:nowrap;touch-action:manipulation}
+.mbtns button{pointer-events:auto;border-radius:999px;padding:10px 20px;font-weight:800;font-size:16px;white-space:nowrap;touch-action:manipulation}
 .mbtns button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #mAct{color:#fff;background:linear-gradient(180deg,#e2366f,#a8235a);border:2px solid #fff;box-shadow:0 3px 0 #7d1842,0 6px 14px #a8235a44}
-#mNotes{background:#fff;color:#a8235a;border:2px solid #f7c3da}
+#mNotes{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:12px 26px;font-size:24px;letter-spacing:.02em;background:#fff;color:#a8235a;border:3px solid #f2a3c5;box-shadow:0 4px 0 #e58ab0,0 8px 18px #a8235a33}
+#mNotes svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#mNotes b{min-width:30px;height:30px;padding:0 8px;border-radius:99px;background:#e2366f;color:#fff;font-size:18px;line-height:30px;text-align:center}
+#mAct{min-height:52px;font-size:19px}
 @media (hover:hover) and (pointer:fine) and (min-width:641px){.joy{display:none}}
 @media (max-width:640px){
   .stage.mapping .scene{aspect-ratio:1/1}
   .stage.walking .mpad{position:static;padding:14px 16px;align-items:center;background:#f9c2dc}
   .goal{font-size:13px;padding:5px 10px;border-radius:12px}
-  .mface{width:34%;top:20%}
+  #mNotes{font-size:20px;padding:10px 14px;gap:7px;min-height:56px}#mNotes svg{width:24px;height:24px}#mNotes b{min-width:27px;height:27px;line-height:27px;font-size:16px}#mAct{font-size:17px;padding:10px 18px}
+  .mface{left:-5%;height:74%}
 }
-@media (max-height:500px) and (min-aspect-ratio:1/1){.goal{font-size:12px;padding:4px 10px}.joy{width:96px;height:96px}.mface{width:15%}}
-.name.georges,.box .name.georges{color:#a4531d}.name.sarah,.box .name.sarah{color:#bf4632}.name.marc,.box .name.marc{color:#2f5580}
+@media (max-height:500px) and (min-aspect-ratio:1/1){#mNotes{min-height:48px;font-size:19px;padding:8px 18px}#mAct{min-height:44px;font-size:16px}.goal{font-size:12px;padding:4px 10px}.joy{width:96px;height:96px}.mface{height:82%}}
+.name.georges,.box .name.georges{color:#a4531d}.name.julie,.box .name.julie{color:#8a5a2c}.name.sarah,.box .name.sarah{color:#bf4632}.name.marc,.box .name.marc{color:#2f5580}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9cc0"/><stop offset=".6" stop-color="#ff4f8b"/><stop offset="1" stop-color="#e2366f"/></linearGradient></defs></svg>
 <div class="wrap">
 
@@ -492,7 +505,10 @@ body.fs .fq{font-size:clamp(18px,2.8vh,26px)} body.fs .fa,body.fs .fx{font-size:
       </div>
     </div>
     <div class="victory" id="victory" hidden><img src="rachele_victoire.png" alt="Rachel victorieuse"></div>
+    <button class="door" id="door" hidden></button>
+    <button class="doorbtn" id="doorBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5v16h8M10 12h10M16 8l4 4-4 4"/></svg><span id="doorTxt"></span></button>
     <div class="mapwrap" id="mapwrap" hidden>
+      <canvas id="map3" aria-hidden="true" hidden></canvas>
       <canvas id="map" tabindex="0" aria-label="Open space : flèches pour marcher, Entrée pour parler"></canvas>
       <div class="goal" id="mGoal" aria-live="polite"></div>
       <div class="mface" id="mFace" hidden><img id="mFaceImg" alt=""></div>
@@ -1714,52 +1730,82 @@ function showHappyScreen(){
    OPEN SPACE : Rachel se déplace, écoute ses collègues, puis va à son bureau
    ===================================================================== */
 Object.assign(CHARS, {
-  georges:{name:{fr:"Georges · Acheteur senior",en:"Georges · Senior Buyer"}, cls:"georges", face:"georges.jpg"},
-  sarah:  {name:{fr:"Sarah · Acheteuse",en:"Sarah · Buyer"}, cls:"sarah", face:"sarah.jpg"},
-  marc:   {name:{fr:"Marc · Acheteur",en:"Marc · Buyer"}, cls:"marc", face:"marc.jpg"}
+  georges:{name:{fr:"Georges · Directeur Achats",en:"Georges · Purchasing Director"}, cls:"georges", face:"georges.webp"},
+  julie:  {name:{fr:"Julie · Acheteuse",en:"Julie · Buyer"}, cls:"julie", face:"julie.webp"},
+  sarah:  {name:{fr:"Sarah · Appro",en:"Sarah · Procurement"}, cls:"sarah", face:"sarah.webp"},
+  marc:   {name:{fr:"Marc · Acheteur",en:"Marc · Buyer"}, cls:"marc", face:"marc.webp"}
 });
 CHARS.henri.face = "henri_sourire.png"; CHARS.noah.face = "noah_bienveillant.png";
-const TEAM = ["georges","sarah","marc"];
+["julie","marc","georges","sarah"].forEach(k=>{ new Image().src = CHARS[k].face; });
+const TEAM = ["julie","marc","sarah"];   // ceux qui donnent des conseils
 /* questions du QCM préparées par chaque collègue (numéros dans ROUNDS) */
-const COVER = {georges:[0,1], sarah:[2,3], marc:[4,5]};
+const COVER = {julie:[0,1], sarah:[2,3], marc:[4,5]};
 /* conseils : TIPS[manche][collègue] = [[français, anglais], …] */
 const TIPS = [
- {georges:[["Première règle, Rachel : avant d'acheter, écoute le prescripteur. C'est le service qui exprime le besoin. Si l'informatique veut des PC, c'est elle qui te dit lesquels.","First rule, Rachel: before buying, listen to the prescriber. That's the department expressing the need. If IT wants PCs, IT tells you which ones."],
+ {julie:[["Première règle, Rachel : avant d'acheter, écoute le prescripteur. C'est le service qui exprime le besoin. Si l'informatique veut des PC, c'est elle qui te dit lesquels.","First rule, Rachel: before buying, listen to the prescriber. That's the department expressing the need. If IT wants PCs, IT tells you which ones."],
            ["Ensuite, cherche large : tous les fournisseurs que tu trouves vont dans la long list. Après la présélection, il n'en reste que 3 à 5. Ça, c'est la short list.","Then search widely: every supplier you find goes into the long list. After preselection, only 3 to 5 remain. That's the short list."]],
-  sarah:[["Avant de chercher dehors, regarde chez nous ! Le panel fournisseurs, ce sont ceux que l'entreprise a déjà référencés.","Before looking outside, look in-house! The supplier panel is made of those the company has already approved."],
-         ["Et n'envoie pas tes demandes de devis trop tôt. La RFI sert à s'informer pendant la présélection. La RFP et la RFQ partent après, avec l'appel d'offres.","And don't ask for quotes too early. The RFI gathers information during preselection. The RFP and RFQ come later, with the tender."]],
+  sarah:[["Coucou toi ! Bon, vu de l'appro : avant de chercher dehors, regarde chez nous. Le panel fournisseurs, ce sont ceux que l'entreprise a déjà référencés. Eux, je sais s'ils livrent à l'heure !", "Hey you! So, from procurement's side: before looking outside, look in-house. The supplier panel is made of those the company has already approved. I know whether they deliver on time!"], ["Et ne demande pas tes devis trop tôt. La RFI sert à s'informer pendant la présélection. La RFP et la RFQ partent après, avec l'appel d'offres.", "And don't ask for quotes too early. The RFI gathers information during preselection. The RFP and RFQ come later, with the tender."]],
   marc:[["Moi, je commence toujours par les critères éliminatoires. Ce sont des conditions obligatoires : s'il en manque une, le fournisseur sort. Même s'il est le moins cher !","I always start with elimination criteria. They're mandatory conditions: miss one and the supplier is out. Even if he's the cheapest!"]]},
- {georges:[["Un bon sourcing, c'est quatre étapes dans l'ordre : analyser le besoin, analyser le marché, choisir la stratégie, puis chercher les fournisseurs.","Good sourcing is four steps in order: analyse the need, analyse the market, choose the strategy, then search for suppliers."],
+ {julie:[["Un bon sourcing, c'est quatre étapes dans l'ordre : analyser le besoin, analyser le marché, choisir la stratégie, puis chercher les fournisseurs.","Good sourcing is four steps in order: analyse the need, analyse the market, choose the strategy, then search for suppliers."],
            ["À la fin, tu obtiens ta long list. Pas un contrat, pas une short list : juste tous les candidats possibles.","At the end you get your long list. Not a contract, not a short list: just every possible candidate."]],
-  sarah:[["Repère-toi bien : d'abord le besoin, ensuite le sourcing et la présélection, et seulement après, l'appel d'offres.","Know where you are: first the need, then sourcing and preselection, and only after that, the tender."],
-         ["Et pourquoi on source ? Pour avoir de la concurrence, moins de risques et bien connaître le marché. Donc on ne signe jamais avec le premier venu !","And why do we source? To get competition, lower risk and know the market. So we never sign with the first one who shows up!"]],
+  sarah:[["Te voilà ! Moi, je passe les commandes tout au bout. Toi, tu es bien avant : d'abord le besoin, ensuite le sourcing et la présélection, et seulement après, l'appel d'offres.", "There you are! I place orders at the very end. You come much earlier: first the need, then sourcing and preselection, and only after that, the tender."], ["Et pitié, ne signe jamais avec le premier venu ! On source pour avoir de la concurrence, moins de risques et bien connaître le marché. Sinon, c'est moi qui gère les ruptures.", "And please, never sign with the first one who shows up! We source to get competition, lower risk and know the market. Otherwise I'm the one dealing with stock-outs."]],
   marc:[["Pense à la RSE : privilégie des fournisseurs locaux, écoresponsables, ou des entreprises adaptées. Nos clients nous posent la question à chaque contrat.","Think CSR: favour local, eco-friendly or disability-inclusive suppliers. Our clients ask about it with every contract."]]},
- {georges:[["Un seul fournisseur, c'est le single sourcing : une relation forte, de bons prix… mais s'il ferme, tu es coincée. Son défaut, c'est la dépendance.","A single supplier is single sourcing: strong relationship, good prices… but if he closes, you're stuck. Its flaw is dependence."],
+ {julie:[["Un seul fournisseur, c'est le single sourcing : une relation forte, de bons prix… mais s'il ferme, tu es coincée. Son défaut, c'est la dépendance.","A single supplier is single sourcing: strong relationship, good prices… but if he closes, you're stuck. Its flaw is dependence."],
            ["Le global sourcing, c'est acheter à l'autre bout du monde. Moins cher, oui. Mais des délais longs, la douane, et des risques sur la qualité et l'éthique.","Global sourcing is buying from the other side of the world. Cheaper, yes. But long lead times, customs, and quality and ethical risks."]],
-  sarah:[["La matrice de Kraljic, c'est deux questions : quel est l'impact financier ? Et quel est le risque d'approvisionnement ?","The Kraljic matrix is two questions: what's the financial impact? And what's the supply risk?"],
-         ["Une petite pièce pas chère mais introuvable ? Achat critique. Tu sécurises : du stock et un fournisseur de secours.","A cheap little part that's impossible to find? Bottleneck purchase. Secure it: stock and a backup supplier."]],
+  sarah:[["Ah, la matrice de Kraljic, je m'en sers tous les jours ! Deux questions : quel est l'impact financier ? Et quel est le risque d'approvisionnement ?", "Ah, the Kraljic matrix, I use it every day! Two questions: what's the financial impact? And what's the supply risk?"], ["Mon cauchemar, c'est la petite pièce pas chère mais introuvable. C'est un achat critique. On sécurise : du stock et un fournisseur de secours.", "My nightmare is the cheap little part that's impossible to find. That's a bottleneck purchase. We secure it: stock and a backup supplier."]],
   marc:[["Le mobilier de bureau, c'est l'inverse : gros budget, plein de vendeurs, peu de risque. C'est un achat levier, alors fais jouer la concurrence !","Office furniture is the opposite: big budget, lots of sellers, low risk. It's a leverage purchase, so create competition!"]]},
- {georges:[["Dans ta short list, garde 3 à 5 fournisseurs. Assez pour les mettre en concurrence, pas trop pour analyser sérieusement les offres.","Keep 3 to 5 suppliers in your short list. Enough for competition, not too many to analyse the offers properly."],
+ {julie:[["Dans ta short list, garde 3 à 5 fournisseurs. Assez pour les mettre en concurrence, pas trop pour analyser sérieusement les offres.","Keep 3 to 5 suppliers in your short list. Enough for competition, not too many to analyse the offers properly."],
            ["Et regarde leur santé financière. Des pertes, un redressement judiciaire ? C'est éliminatoire, même avec un prix imbattable.","And check their financial health. Losses, receivership? That's an elimination criterion, even with an unbeatable price."]],
-  sarah:[["Pour vérifier si un fournisseur est solide, je fais une analyse financière. Je regarde ses comptes sur Societe.com ou Infogreffe.","To check whether a supplier is sound, I do a financial analysis. I look up the accounts on Societe.com or Infogreffe."],
-         ["Ensuite, je lui envoie une RFI : un questionnaire sur sa taille, sa capacité, ses clients et ses certifications.","Then I send an RFI: a questionnaire about size, capacity, clients and certifications."]],
+  sarah:[["Un fournisseur qui ferme, et moi je n'ai plus rien à commander. Alors demande une analyse financière : regarde ses comptes sur Societe.com ou Infogreffe.", "A supplier closes, and I have nothing left to order. So do a financial analysis: look up the accounts on Societe.com or Infogreffe."], ["Ensuite, envoie-lui une RFI : un questionnaire sur sa taille, sa capacité, ses clients et ses certifications. La capacité, pour l'appro, c'est vital !", "Then send an RFI: a questionnaire about size, capacity, clients and certifications. Capacity is vital for procurement!"]],
   marc:[["Jamais au feeling ! Grille multicritère : tu multiplies chaque note par son coefficient, puis tu additionnes tout. Le coefficient, c'est ce qui compte le plus pour nous.","Never on gut feeling! Scoring grid: multiply each mark by its weight, then add everything up. The weight shows what matters most to us."]]},
- {georges:[["Le prix d'achat, c'est la partie visible. Le TCO, c'est le coût global : prix, transport, entretien et remplacement.","The purchase price is only the visible part. TCO is the total cost: price, transport, maintenance and replacement."],
+ {julie:[["Le prix d'achat, c'est la partie visible. Le TCO, c'est le coût global : prix, transport, entretien et remplacement.","The purchase price is only the visible part. TCO is the total cost: price, transport, maintenance and replacement."],
            ["Et vérifie les documents légaux du prestataire. Sinon, la responsabilité de l'entreprise est engagée : sanctions, litiges… C'est l'impact juridique.","And check the contractor's legal documents. Otherwise the company is liable: penalties, lawsuits… That's the legal impact."]],
-  sarah:[["Un fournisseur qui maltraite ses salariés, et c'est nous dans les journaux. Scandale, perte de confiance : c'est l'impact sur l'image et la RSE.","A supplier mistreats its workers, and we end up in the papers. Scandal, loss of trust: that's the image and CSR impact."],
-         ["Produits défectueux, réclamations, rappels ? Là, c'est l'impact qualité.","Defective products, complaints, recalls? That's the quality impact."]],
+  sarah:[["Tu te rends compte ? Un fournisseur qui maltraite ses salariés, et c'est nous dans les journaux. Scandale, perte de confiance : c'est l'impact sur l'image et la RSE.", "Can you believe it? A supplier mistreats its workers, and we end up in the papers. Scandal, loss of trust: that's the image and CSR impact."], ["Et quand je reçois des produits défectueux, avec les réclamations et les rappels derrière, là, c'est l'impact qualité.", "And when I receive defective products, with complaints and recalls to follow, that's the quality impact."]],
   marc:[["Un mauvais achat, ce sont aussi des collègues mécontents, du temps perdu et ta crédibilité qui baisse. C'est l'impact humain et interne.","A bad purchase also means unhappy colleagues, wasted time and lost credibility. That's the human and internal impact."],
         ["Dernier conseil : fixe tes critères AVANT de voir les offres. Après, ton choix n'est plus objectif.","Last tip: set your criteria BEFORE seeing the offers. After that, your choice isn't objective any more."]]}
 ];
+/* missions du directeur : MISSIONS[manche]. La première réponse est la bonne (l'ordre est mélangé à l'écran). */
+const MISSIONS = [
+ {brief:["Rachel, bienvenue dans l'équipe ! Première mission : la logistique veut 30 nouveaux PC portables. Demande conseil à Julie, Marc et Sarah, puis reviens me dire par quoi tu commences.","Rachel, welcome to the team! First mission: logistics wants 30 new laptops. Ask Julie, Marc and Sarah for advice, then come back and tell me where you start."],
+  ask:["Alors, ces 30 PC pour la logistique : par quoi tu commences ?","So, these 30 laptops for logistics: where do you start?"],
+  o:[["Je demande à la logistique ce dont elle a vraiment besoin.","I ask logistics what they really need."],["J'envoie une RFQ à tous les fournisseurs que je trouve.","I send an RFQ to every supplier I find."],["Je prends le moins cher, même s'il lui manque un critère obligatoire.","I take the cheapest, even if a mandatory criterion is missing."]],
+  ok:["Exactement. Le prescripteur d'abord, les fournisseurs ensuite. Beau début !","Exactly. The prescriber first, suppliers next. Great start!"],
+  no:["Pas si vite ! On écoute d'abord le prescripteur, ici la logistique. Sans besoin clair, on achète les mauvais PC.","Not so fast! First we listen to the prescriber, here logistics. Without a clear need, we buy the wrong laptops."]},
+ {brief:["Nouvelle mission : il nous faut un fournisseur d'emballages. Vois ça avec l'équipe, et reviens me voir avant de signer quoi que ce soit.","New mission: we need a packaging supplier. Check with the team, and come and see me before signing anything."],
+  ask:["Un premier fournisseur d'emballages te propose de signer dès aujourd'hui. Tu fais quoi ?","A first packaging supplier offers to sign today. What do you do?"],
+  o:[["Je finis ma long list, pour pouvoir comparer.","I finish my long list, so I can compare."],["Je signe, on gagnera du temps.","I sign, it'll save time."],["Je lance l'appel d'offres, on définira le besoin plus tard.","I launch the tender, we'll define the need later."]],
+  ok:["Bien vu. La concurrence d'abord, la signature à la fin.","Well spotted. Competition first, signing last."],
+  no:["Attention ! Le besoin, puis le sourcing et la long list. On compare toujours avant de s'engager.","Careful! The need, then sourcing and the long list. We always compare before committing."]},
+ {brief:["J'ai un souci : une pièce à 12 € bloque une machine, et un seul fournisseur la fabrique. Réfléchis à une stratégie avec l'équipe.","I have a problem: a €12 part is blocking a machine, and only one supplier makes it. Think of a strategy with the team."],
+  ask:["Alors, cette pièce à 12 € avec un seul fournisseur : quelle stratégie ?","So, this €12 part with a single supplier: what strategy?"],
+  o:[["Achat critique : je fais du stock et je cherche un fournisseur de secours.","Bottleneck purchase: I build stock and look for a backup supplier."],["Achat levier : je fais jouer la concurrence.","Leverage purchase: I create competition."],["Achat simple : j'automatise la commande et je n'y pense plus.","Routine purchase: I automate the order and forget about it."]],
+  ok:["Parfait. Petit prix, mais gros risque : tu as sécurisé la production.","Perfect. Small price, big risk: you've secured production."],
+  no:["Regarde le risque, pas seulement le prix. Impact faible, risque fort : c'est un achat critique, donc on sécurise.","Look at the risk, not just the price. Low impact, high risk: it's a bottleneck purchase, so we secure it."]},
+ {brief:["Il nous reste trois transporteurs. Alpha est le moins cher, mais il est en redressement judiciaire. Bêta et Gamma sont notés sur le prix et la qualité. Prépare ton choix avec l'équipe.","We have three carriers left. Alpha is the cheapest, but in receivership. Beta and Gamma are scored on price and quality. Prepare your choice with the team."],
+  ask:["Prix : coefficient 2. Qualité : coefficient 3. Bêta a 3 en prix et 5 en qualité. Gamma a 5 en prix et 3 en qualité. Alpha est en redressement judiciaire. Tu choisis qui ?","Price: weight 2. Quality: weight 3. Beta scores 3 on price and 5 on quality. Gamma scores 5 on price and 3 on quality. Alpha is in receivership. Who do you choose?"],
+  o:[["Bêta, avec 21 points.","Beta, with 21 points."],["Gamma, il a la meilleure note en prix.","Gamma, it has the best price mark."],["Alpha, c'est le moins cher.","Alpha, it's the cheapest."]],
+  ok:["Bravo ! Bêta : 3 × 2 + 5 × 3 = 21. Gamma : 5 × 2 + 3 × 3 = 19. Et Alpha était éliminé d'office.","Well done! Beta: 3 × 2 + 5 × 3 = 21. Gamma: 5 × 2 + 3 × 3 = 19. And Alpha was out from the start."],
+  no:["Refais le calcul. Bêta : 3 × 2 + 5 × 3 = 21. Gamma : 5 × 2 + 3 × 3 = 19. Et Alpha est éliminé à cause de sa santé financière.","Redo the maths. Beta: 3 × 2 + 5 × 3 = 21. Gamma: 5 × 2 + 3 × 3 = 19. And Alpha is out because of its financial health."]},
+ {brief:["Dernière mission, la plus importante. On change les chaises de bureau, et on les garde 6 ans. Parles-en à l'équipe, puis donne-moi ton choix.","Last mission, the most important one. We're changing the office chairs, and keeping them for 6 years. Talk to the team, then give me your choice."],
+  ask:["La chaise A coûte 80 €, mais il faut la remplacer tous les 2 ans. La chaise B coûte 150 € et tient 6 ans. Laquelle pour 6 ans ?","Chair A costs €80 but must be replaced every 2 years. Chair B costs €150 and lasts 6 years. Which one for 6 years?"],
+  o:[["La B : 150 € au total, contre 240 € pour la A.","B: €150 in total, versus €240 for A."],["La A : 80 €, c'est presque deux fois moins cher.","A: €80, it's almost half the price."],["Je choisis celle qui me plaît, je fixerai les critères après.","I pick the one I like, I'll set the criteria later."]],
+  ok:["Voilà une vraie acheteuse ! Tu as raisonné en coût global, pas en prix d'achat. Je suis fier de toi.","Now that's a real buyer! You thought in total cost, not purchase price. I'm proud of you."],
+  no:["Pense au TCO : trois chaises A sur 6 ans, ça fait 240 €. Une seule chaise B, 150 €. Le moins cher à l'achat coûte parfois plus cher.","Think TCO: three A chairs over 6 years is €240. A single B chair, €150. The cheapest to buy can cost more."]}
+];
 Object.assign(UI, {
-  mIntro:{fr:"Lundi, 9 h 02. Open space du 3e étage. Mickaël t'attend à ton bureau… mais tes trois collègues acheteurs ont des conseils pour toi. Fais d'abord le tour !",en:"Monday, 9:02 a.m. Third-floor open space. Mickaël is waiting at your desk… but your three fellow buyers have advice for you. Go round to see them first!"},
-  mPause:{fr:n=>`Petite pause dans l'open space. Tes collègues peuvent te préparer à la manche ${n}. Noah a aussi une fiche pour toi, au coin IT.`,en:n=>`A short break in the open space. Your colleagues can prepare you for round ${n}. Noah also has a sheet for you, in the IT corner.`},
-  mGoal:{fr:n=>`Parle à tes collègues acheteurs : ${n}/3`,en:n=>`Talk to your fellow buyers: ${n}/3`},
-  mGoalOpt:{fr:n=>`Conseils : ${n}/3 · Reviens à ton bureau quand tu veux`,en:n=>`Tips: ${n}/3 · Go back to your desk anytime`},
+  mIntro:{fr:"Lundi, 9 h 02. Open space du 3e étage. Mickaël t'attend à ton bureau… mais Georges, ton directeur achats, veut te voir d'abord. Il a une mission pour toi !",en:"Monday, 9:02 a.m. Third-floor open space. Mickaël is waiting at your desk… but Georges, your purchasing director, wants to see you first. He has a mission for you!"},
+  mPause:{fr:n=>`Petite pause avant la manche ${n}. Georges a une nouvelle mission pour toi, et Noah une fiche, au coin IT. Tu peux revenir à ton bureau quand tu veux.`,en:n=>`A short break before round ${n}. Georges has a new mission for you, and Noah has a sheet, in the IT corner. You can go back to your desk anytime.`},
+  mGoal0:{fr:"Va voir Georges, ton directeur achats",en:"Go and see Georges, your purchasing director"},
+  mGoal1:{fr:n=>`Demande conseil à Julie, Marc et Sarah : ${n}/3`,en:n=>`Ask Julie, Marc and Sarah for advice: ${n}/3`},
+  mGoal2:{fr:"Retourne voir Georges avec ta réponse",en:"Go back to Georges with your answer"},
   mGoalDesk:{fr:"Retourne à ton bureau voir Mickaël",en:"Go back to your desk to see Mickaël"},
-  mTalk:{fr:"Parler",en:"Talk"}, mSit:{fr:"S'asseoir",en:"Sit down"}, mNotes:{fr:"Carnet",en:"Notebook"},
-  mNotYet:{fr:"(Pas tout de suite… Je vais d'abord écouter mes collègues acheteurs.)",en:"(Not yet… I'll listen to my fellow buyers first.)"},
-  mHenri:{fr:"Prends le temps de faire le tour de l'équipe. Je t'attends à ton bureau, je ne bouge pas.",en:"Take your time meeting the team. I'll wait at your desk, I'm not going anywhere."},
+  mWait:{fr:"Prends le temps d'écouter Julie, Marc et Sarah. Je t'attends ici.",en:"Take the time to listen to Julie, Marc and Sarah. I'll wait here."},
+  mDone:{fr:"Beau travail. File à ton bureau, je crois que quelqu'un t'attend…",en:"Nice work. Off to your desk, I think someone is waiting for you…"},
+  doorShort:{fr:"Sortir",en:"Go out"},
+  doorOut:{fr:"Sortir voir mes collègues",en:"Go and see my colleagues"},
+  mTalk:{fr:"Parler",en:"Talk"}, mSit:{fr:"S'asseoir",en:"Sit down"}, mNotes:{fr:"Notes",en:"Notes"},
+  mNotYet:{fr:"(Pas tout de suite… Je dois d'abord finir la mission de Georges.)",en:"(Not yet… I have to finish Georges's mission first.)"},
+  mHenri:{fr:"Finis d'abord la mission de Georges. Je t'attends à ton bureau, je ne bouge pas.",en:"Finish Georges's mission first. I'll wait at your desk, I'm not going anywhere."},
   mNoah1:{fr:"Salut Rachel ! Moi c'est Noah, de l'IT. Passe me voir après ta première manche, je te préparerai des fiches de révision.",en:"Hi Rachel! I'm Noah, from IT. Come and see me after your first round, I'll prepare revision sheets for you."},
   mNoah:{fr:n=>`Tu tombes bien ! J'ai préparé ta fiche pour la manche ${n}. Lis-la tranquillement.`,en:n=>`Perfect timing! I've prepared your sheet for round ${n}. Take your time reading it.`},
   mNotesSub:{fr:"Ce que tes collègues t'ont appris",en:"What your colleagues taught you"},
@@ -1771,6 +1817,15 @@ Object.assign(UI, {
   bNoah:{fr:"Prendre la fiche de révision de Noah",en:"Get Noah's revision sheet"}
 });
 
+/* ---- la porte : sortir dans l'open space pendant la discussion avec Mickaël ---- */
+function doorOpen(){
+  return !!S && !S.map && !S.inQcm && !S.interrupt && !S.ended && S.pro == null && S.node !== "fin" && S.node !== "n1" && S.scene === "bureau" && (S.qDone||0) < ROUNDS.length &&
+    ["title","prologue","sad","happy","finale","victory","fiche"].every(id=>$(id).hidden);
+}
+function syncDoor(){ const on = doorOpen(); ["door","doorBtn"].forEach(id=>{ if ($(id).hidden === on) $(id).hidden = !on; }); if (on){ const l = t(innerWidth < 641 ? "doorShort" : "doorOut"); if ($("doorTxt").textContent !== l){ $("doorTxt").textContent = l; $("door").setAttribute("aria-label", l); } } }
+function goOut(){ if (!doorOpen()) return; S.brk = null; $("choices").innerHTML = ""; playFile("talons", .5); MAP.enter(); }
+["door","doorBtn"].forEach(id=>$(id).onclick = goOut);
+setInterval(syncDoor, 200);
 /* ---- choix entre deux manches ---- */
 function afterRound(ok){
   if (S.node === "fin" || (S.qDone||0) >= ROUNDS.length) return render();   // plus de manche à préparer
@@ -1796,40 +1851,305 @@ function fillFiche(title, sub, items, cb){
 function topFiche(){ $("ficheDone").focus({preventScroll:true}); $("fiche").scrollTop = 0; $("fiche").firstElementChild.scrollTop = 0; }
 const openSheet = (r, cb)=>fillFiche(`${tr(NOAH.ficheTitle)} · ${t("round")} ${r+1}`, tr(NOAH.ficheSub), ROUNDS[r].map(q=>q.x), cb);
 
+/* =====================================================================
+   OPEN SPACE EN 3D : petit monde tout rond (Three.js). Si la 3D n'est pas
+   disponible, la carte en 2D prend le relais toute seule.
+   ===================================================================== */
+function makeWorld3D(cv3, {W, H, WALL, ITEMS, NPC, LOOK, RUGS, me}){
+  const T = window.THREE, BEND = .00022;
+  const gl = new T.WebGLRenderer({canvas:cv3, antialias:true, powerPreference:"high-performance"});
+  gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene(); scene.background = new T.Color("#bde8f3");
+  const cam = new T.PerspectiveCamera(30, 16/9, 60, 2600);
+  scene.add(new T.HemisphereLight("#fffaf2", "#dcc3a2", .66));
+  const sun = new T.DirectionalLight("#fff0d2", .5); sun.castShadow = true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias = -.0012; sun.shadow.normalBias = 1.2; sun.shadow.radius = 4;
+  Object.assign(sun.shadow.camera, {left:-560,right:560,top:520,bottom:-520,near:50,far:1500}); scene.add(sun, sun.target);
+  const DIST = {value:700}, mats = {};
+  /* le sol s'arrondit avec la distance */
+  const bend = m => { m.onBeforeCompile = s => { s.uniforms.uDist = DIST; s.vertexShader = "uniform float uDist;\n" + s.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
+    { float bz = -mvPosition.z - uDist; mvPosition.y -= bz*bz*${BEND}; gl_Position = projectionMatrix * mvPosition; }`); }; return m; };
+  const mat = (c,o) => { if (o) return bend(new T.MeshLambertMaterial({color:c, ...o})); if (!mats[c]){ mats[c] = bend(new T.MeshLambertMaterial({color:c})); mats[c].userData.k = c; } return mats[c]; };
+  const geos = {}, geo = (k,f) => geos[k] || (geos[k] = f());
+  const ball = (r=1) => geo("s"+r, ()=>new T.SphereGeometry(r, 14, 10));
+  const rbox = (w,h,d,r=4) => geo(["b",w,h,d,r].join(), ()=>{ r = Math.min(r, w/2-.1, h/2-.1, d/2-.1); const s = new T.Shape(), x = w/2-r, y = h/2-r;
+    s.absarc(x-0,y-0,.01,0,1.57); const q = new T.Shape(); q.moveTo(-x,-y); q.lineTo(x,-y); q.lineTo(x,y); q.lineTo(-x,y); q.closePath();
+    const g = new T.ExtrudeGeometry(q, {depth:d-2*r, bevelEnabled:true, bevelThickness:r, bevelSize:r, bevelSegments:2, curveSegments:1}); g.translate(0,0,-(d-2*r)/2); return g; });
+  const cyl = (a,b,h) => geo(["c",a,b,h].join(), ()=>new T.CylinderGeometry(a,b,h,a > 20 ? 32 : 14));
+  const add = (p,g,m,x=0,y=0,z=0,sx=1,sy=1,sz=1) => { const o = new T.Mesh(g, typeof m === "string" ? mat(m) : m); o.position.set(x,y,z); o.scale.set(sx,sy,sz); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+  const world = new T.Group(); scene.add(world);
+  const group = (x,z,p=world) => { const o = new T.Group(); o.position.set(x,0,z); p.add(o); return o; };
+  const tex = (w,h,f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d")); const t = new T.CanvasTexture(c); t.anisotropy = 4; return t; };
+  /* fusionne toutes les pièces unies d'un groupe en un seul objet coloré (beaucoup plus léger pour les téléphones) */
+  const VC = bend(new T.MeshLambertMaterial({vertexColors:true}));
+  function bake(root, stop=[]){
+    root.updateMatrixWorld(true); const inv = new T.Matrix4().copy(root.matrixWorld).invert(), L = [];
+    const walk = o => { if (o !== root && stop.includes(o)) return; if (o.isMesh && mats[o.material.userData.k] === o.material) L.push(o); o.children.forEach(walk); }; walk(root);
+    let n = 0, m = 0; L.forEach(o=>{ const G = o.geometry; n += G.attributes.position.count; m += G.index ? G.index.count : G.attributes.position.count; });
+    const P = new Float32Array(n*3), N = new Float32Array(n*3), C = new Float32Array(n*3), I = new Uint32Array(m), M = new T.Matrix4(), Q = new T.Matrix3(), v = new T.Vector3(); let a = 0, b = 0;
+    L.forEach(o=>{ const G = o.geometry, p = G.attributes.position, q = G.attributes.normal, c = o.material.color; M.multiplyMatrices(inv,o.matrixWorld); Q.getNormalMatrix(M); const k = G.index ? G.index.count : p.count; for (let i=0;i<k;i++) I[b++] = a+(G.index ? G.index.getX(i) : i);
+      for (let i=0;i<p.count;i++,a++){ v.fromBufferAttribute(p,i).applyMatrix4(M).toArray(P,a*3); v.fromBufferAttribute(q,i).applyMatrix3(Q).normalize().toArray(N,a*3); c.toArray(C,a*3); } o.parent.remove(o); });
+    if (!n) return; const G = new T.BufferGeometry(); G.setAttribute("position",new T.BufferAttribute(P,3)); G.setAttribute("normal",new T.BufferAttribute(N,3)); G.setAttribute("color",new T.BufferAttribute(C,3)); G.setIndex(new T.BufferAttribute(I,1)); const o = new T.Mesh(G,VC); o.castShadow = o.receiveShadow = true; root.add(o);
+  }
+  let seed = 7; const rnd = () => (seed = (seed*16807)%2147483647)/2147483647;
+
+  /* ---- sol : parquet, tapis, noms des zones ---- */
+  function floorTex(){
+    return tex(2048, Math.round(2048*H/W), c => { const k = 2048/W; c.scale(k,k); seed = 11;
+      const tones = ["#dca66e","#e2ae78","#d79f66","#e6b682","#dfaa73"];
+      for (let y=0;y<H;y+=23) for (let x=-(((y/23)*61)%150);x<W;x+=150){ c.fillStyle = tones[rnd()*5|0]; c.fillRect(x,y,150,23); c.strokeStyle = "#c48a5340"; c.lineWidth = 1; for (let i=0;i<3;i++){ const yy = y+4+i*7+rnd()*3; c.beginPath(); c.moveTo(x+6+rnd()*30,yy); c.bezierCurveTo(x+50,yy-2,x+90,yy+2,x+110+rnd()*30,yy); c.stroke(); } c.strokeStyle = "#b97f4a66"; c.strokeRect(x,y,150,23); }
+      /* tapis patchwork */
+      const PC = ["#f3b9c0","#a9cfcb","#f0dca6","#b9cfe4","#cdbcd9","#c6dcb6","#f5cdb4"];
+      RUGS.forEach((R,ri)=>{ const [x,y,w,h] = R.b, nx = Math.round(w/52), ny = Math.round(h/52), a = w/nx, b = h/ny;
+        c.save(); c.shadowColor = "#6b3f1c88"; c.shadowBlur = 14*k; c.shadowOffsetY = 3*k; c.fillStyle = "#d9c3ae"; c.beginPath(); c.roundRect(x,y,w,h,7); c.fill(); c.restore();
+        c.save(); c.beginPath(); c.roundRect(x,y,w,h,7); c.clip(); for (let i=0;i<nx;i++) for (let j=0;j<ny;j++){ c.fillStyle = PC[(i*3+j*5+ri*2)%PC.length]; c.fillRect(x+i*a,y+j*b,a+.5,b+.5); }
+        for (let i=0;i<w*h/22;i++){ c.fillStyle = i%2 ? "#ffffff2e" : "#7a5a501c"; c.fillRect(x+rnd()*w,y+rnd()*h,1.6,1.6); } c.restore(); });
+      /* ombres douces au pied des meubles */
+      ITEMS.forEach(({b:[x,y,w,h],k:K})=>{ if (K === "glass" || K === "pod") return; c.save(); c.shadowColor = "#4a260fb0"; c.shadowBlur = 16*k; c.shadowOffsetX = 4000*k; c.fillStyle = "#000"; c.beginPath(); c.roundRect(x+2-4000,y+2,w-4,h-2,12); c.fill(); c.restore(); });
+      const edge = c.createLinearGradient(0,WALL,0,WALL+46); edge.addColorStop(0,"#5b300f55"); edge.addColorStop(1,"#5b300f00"); c.fillStyle = edge; c.fillRect(0,WALL,W,46); [[0,40],[W,W-40]].forEach(([a,b])=>{ const q = c.createLinearGradient(a,0,b,0); q.addColorStop(0,"#5b300f44"); q.addColorStop(1,"#5b300f00"); c.fillStyle = q; c.fillRect(Math.min(a,b),0,40,H); });
+      c.font = "800 21px Grandstander,cursive"; c.textAlign = "center"; c.lineJoin = "round"; c.lineWidth = 6; c.strokeStyle = "#fff6e8d9"; RUGS.forEach(R=>{ if (!R.fr) return; const s = LANG === "en" ? R.en : R.fr; c.strokeText(s,R.t[0],R.t[1]); c.fillStyle = "#8a5638"; c.fillText(s,R.t[0],R.t[1]); });
+    });
+  }
+  const floor = add(scene, new T.PlaneGeometry(W, H, 32, 48).rotateX(-Math.PI/2).translate(W/2,0,H/2), mat("#fff",{map:floorTex()})); floor.castShadow = false;
+  let lang = LANG;
+  /* ---- jardin tout autour ---- */
+  const grass = tex(256,256,c=>{ c.fillStyle = "#a6d97c"; c.fillRect(0,0,256,256); seed = 5; for (let i=0;i<70;i++){ const x = rnd()*256, y = rnd()*256; c.fillStyle = i%2 ? "#97cd6d" : "#b5e38d"; c.beginPath(); c.moveTo(x,y-6); c.lineTo(x+6,y+5); c.lineTo(x-6,y+5); c.fill(); } }); grass.wrapS = grass.wrapT = T.RepeatWrapping; grass.repeat.set(17,14);
+  const lawn = add(scene, new T.PlaneGeometry(3400, 2800, 60, 80).rotateX(-Math.PI/2), mat("#fff",{map:grass}), W/2, -7, H/2); lawn.castShadow = false;
+  add(world, rbox(W+40,10,H+10,4), "#c98d58", W/2, -5.4, H/2+8);
+  const tree = (x,z,s=1,a="#7cc46a",fruit)=>{ const g = group(x,z); g.scale.setScalar(s); add(g,cyl(8,12,46),"#a9754b",0,16,0); [[0,74,0,38],[-25,56,6,26],[25,58,4,27],[0,54,22,27],[4,100,-4,25]].forEach(([X,Y,Z,r])=>add(g,ball(),a,X,Y,Z,r,r*.92,r)); if (fruit) [[-20,66,30],[16,60,32],[2,88,32]].forEach(([X,Y,Z])=>add(g,ball(),fruit,X,Y,Z,6.5,6.5,6.5)); return g; };
+  const flower = (x,z,q)=>{ const g = group(x,z); for (let i=0;i<5;i++) add(g,ball(),q,Math.cos(i*1.257)*5,13,Math.sin(i*1.257)*5,3.8,2.4,3.8); add(g,ball(),"#ffd95e",0,13.8,0,3.2,2.6,3.2); add(g,cyl(1,1,16),"#6cb55c",0,4,0); };
+  const bush = (x,z)=>{ const g = group(x,z); [[-16,0,17],[0,6,21],[16,0,17]].forEach(([X,Y,r])=>add(g,ball(),"#86cc73",X,9+Y,0,r,r*.85,r*.85)); };
+  for (let i=0;i<10;i++) tree(40+i*145+(i%2)*30, -90-(i%3)*55, 1.15+(i%3)*.12, ["#7cc46a","#8fd07a","#6fb968"][i%3], i%3===1?"#ff8f7a":0);
+  [[-150,180],[-210,360],[-150,560],[-200,760],[W+150,200],[W+210,380],[W+150,580],[W+200,780],[150,H+170],[430,H+190],[980,H+180],[1260,H+170]].forEach(([x,z],i)=>tree(x,z,1.05+(i%3)*.1,["#8fd07a","#f5a9c4","#7cc46a"][i%3], i%3===2?"#ffb84d":0));
+  for (let i=0;i<10;i++) if (Math.abs(i-4.5) > 1) bush(70+i*140, H+62);
+  seed = 21; const FC = ["#ff9dbb","#fff","#ffb35c","#c9a2f0","#ff7d7d"]; for (let i=0;i<30;i++){ const x = rnd()*W; if (Math.abs(x-699) > 130) flower(x, H+95+rnd()*60, FC[i%5]); }
+  for (let i=0;i<7;i++) add(world, rbox(168,6,26,2.5), i%2 ? "#b87b4a" : "#c58854", 699, -2, H+22+i*27);
+
+  /* ---- murs et fenêtres ---- */
+  const CREAM = "#f7efe3", TRIM = "#e3d5c3";
+  const glass = tex(128,128,c=>{ const q = c.createLinearGradient(0,0,0,128); q.addColorStop(0,"#a9def5"); q.addColorStop(1,"#f2fbff"); c.fillStyle = q; c.fillRect(0,0,128,128); c.fillStyle = "#fff"; [[34,44,16],[52,38,20],[70,46,15]].forEach(([x,y,r])=>{ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }); c.fillStyle = "#a9d98f"; c.beginPath(); c.arc(26,146,46,0,7); c.arc(106,150,46,0,7); c.fill(); }), GM = mat("#fff",{map:glass,emissive:"#3a3a40"});
+  const wallRun = (x,z,len,rot)=>{ const g = group(x,z); g.rotation.y = rot; const n = Math.ceil(len/60); for (let i=0;i<n;i++){ const X = -len/2+(i+.5)*len/n; add(g,new T.BoxGeometry(len/n+.4,132,18,2,6,1),CREAM,X,66,0); add(g,new T.BoxGeometry(len/n+.4,12,21),TRIM,X,6,0); add(g,new T.BoxGeometry(len/n+.4,7,26),"#fffaf2",X,135,0); } return g; };
+  const win = (g,x,w)=>{ add(g,rbox(w+12,78,7,3),"#fff",x,82,9); add(g,new T.PlaneGeometry(w,66),GM,x,82,12.8); add(g,rbox(4,66,3,1.2),"#fff",x,82,13.6); add(g,rbox(w,4,3,1.2),"#fff",x,80,13.6); add(g,rbox(w+24,6,18,2.4),"#fff",x,41,14); };
+  const cork = (g,x,w,h)=>{ add(g,rbox(w,h,5,2),"#b98355",x,78,10); add(g,rbox(w-8,h-8,3,1),"#dcae7c",x,78,12); seed = x+900; for (let i=0;i<9;i++) add(g,rbox(9,9,1.4,.5),["#ffd86b","#ff9dbb","#8fd6d0","#fff","#b9d98f"][i%5],x-w/2+12+(i%5)*(w-24)/4,78+(i<5?1:-1)*h*.2+rnd()*4,14); };
+  const WN = wallRun(W/2, WALL-9, W+36, 0); [150,405,920,1250].forEach(x=>win(WN,x-W/2,132)); cork(WN,508-W/2,64,38);
+  { const X = 605-W/2; add(WN,rbox(104,114,12,5),"#e9b98a",X,57,8); [-21,21].forEach(d=>add(WN,rbox(41,98,5,2.4),"#d3dae6",X+d,49,13)); add(WN,rbox(34,13,4,2),"#3d3556",X,106,14); add(WN,ball(),"#ff8fb3",X-7,106,16.5,2.6,2.6,1.4); add(WN,ball(),"#8ff0c0",X+7,106,16.5,2.6,2.6,1.4); }
+  const WL = wallRun(-9, WALL+(H-WALL)/2-9, H-WALL+18, Math.PI/2), WR = wallRun(W+9, WALL+(H-WALL)/2-9, H-WALL+18, -Math.PI/2);
+  win(WL,250,118); win(WR,-250,118); cork(WL,60,84,52); cork(WR,190,84,52);
+  add(WR,cyl(17,17,5),"#8a5a3a",30,92,11).rotation.x = Math.PI/2; add(WR,cyl(14,14,5),"#fffdf6",30,92,12.4).rotation.x = Math.PI/2; add(WR,rbox(2,10,1.5,.6),"#3a2b26",30,96,15.6); add(WR,rbox(8,2,1.5,.6),"#3a2b26",33,92,15.6);
+  [[306.5,613+18],[1101.5,616+18]].forEach(([x,w])=>{ const n = Math.round(w/60); for (let i=0;i<n;i++) add(world,rbox(w/n+.6,24,16,3),CREAM,x-w/2+(i+.5)*w/n,12,H+8); });
+  const banner = new T.Mesh(new T.PlaneGeometry(150,50), mat("#fff",{map:tex(600,200,c=>{ c.fillStyle = "#fff"; c.beginPath(); c.roundRect(4,4,592,192,50); c.fill(); c.font = "800 78px Grandstander,cursive"; c.textAlign = "center"; c.fillStyle = "#e2557a"; c.fillText("Bienvenue",300,88); c.fillStyle = "#3b82c4"; c.fillText("Rachel !",300,168); }),transparent:true})); banner.position.set(770,96,WALL+3); scene.add(banner);
+
+  /* ---- meubles ---- */
+  const screenT = (it)=>tex(128,84,c=>{ c.fillStyle = it ? "#26324a" : "#c9ecfb"; c.fillRect(0,0,128,84); if (it){ c.fillStyle = "#7ff0bd"; [70,44,88,60,30].forEach((w,i)=>c.fillRect(12,12+i*13,w,6)); } else { c.fillStyle = "#fff"; c.beginPath(); c.roundRect(10,10,108,64,10); c.fill(); ["#ff9dbb","#ffc766","#8fd6a0","#8fc4f0"].forEach((q,i)=>{ c.fillStyle = q; const h = [22,36,28,46][i]; c.fillRect(24+i*22,66-h,14,h); }); } });
+  const S1 = mat("#fff",{map:screenT(0),emissive:"#222"}), S2 = mat("#fff",{map:screenT(1),emissive:"#222"}), steam = [];
+  function pot(g,x,y,z,s){ const p = new T.Group(); p.position.set(x,y,z); p.scale.setScalar(s); g.add(p); add(p,cyl(11,8,17),"#f0a077",0,8.5,0); add(p,cyl(12.5,12.5,5),"#f7b690",0,17,0); for (let i=0;i<9;i++){ const a = i*2.4, o = add(p,ball(),i%2?"#79c46c":"#95d584",Math.cos(a)*8,30+(i%3)*5,Math.sin(a)*8,5,15,3.4); o.rotation.set(Math.sin(a)*.6,-a,-Math.cos(a)*.6); } add(p,ball(),"#8bcf7b",0,36,0,6,14,6); return p; }
+  const WOOD = "#e3b47c", WOOD2 = "#cf9a62";
+  function chair(g,x,z,rot,q){ const c = new T.Group(); c.position.set(x,0,z); c.rotation.y = rot; g.add(c); for (let i=0;i<5;i++){ const a = i*1.257; const b = add(c,rbox(13,2.6,3.4,1.2),"#4e4a55",Math.cos(a)*6,3.4,Math.sin(a)*6); b.rotation.y = -a; add(c,ball(),"#34313a",Math.cos(a)*12.5,2.2,Math.sin(a)*12.5,2.2,2.2,2.2); } add(c,cyl(2.2,2.2,15),"#4e4a55",0,11,0); add(c,rbox(28,7,26,3.4),q,0,20.5,0); add(c,rbox(27,25,6.5,3.2),q,0,39,-12.5).rotation.x = -.1; add(c,rbox(4,14,3,1.2),"#4e4a55",0,26,-14); [-1,1].forEach(s=>{ add(c,rbox(3,9,3,1.2),"#4e4a55",s*15,26,-2); add(c,rbox(4.4,3,15,1.4),"#4e4a55",s*15,31,0); }); return c; }
+  function monitor(g,x,z,rot,it){ const m = new T.Group(); m.position.set(x,34,z); m.rotation.y = rot; g.add(m); add(m,cyl(7,8,2),"#3d3a44",0,1,0); add(m,rbox(4,10,3,1.2),"#3d3a44",0,6,-1); add(m,rbox(38,25,4,1.8),"#3d3a44",0,21,0); add(m,new T.PlaneGeometry(33,20),it?S2:S1,0,21,2.3); }
+  function laptop(g,x,z,rot){ const m = new T.Group(); m.position.set(x,34,z); m.rotation.y = rot; g.add(m); add(m,rbox(26,2,18,.8),"#c9ced8",0,1,4); add(m,rbox(22,.8,9,.3),"#6c7180",0,2.2,2); const s = new T.Group(); s.position.set(0,1,-5); s.rotation.x = -.3; m.add(s); add(s,rbox(26,18,2,.8),"#c9ced8",0,9,0); add(s,new T.PlaneGeometry(22,14),S1,0,9.4,1.2); }
+  function keys(g,x,z,rot,q="#3d3a44"){ const k = add(g,rbox(24,2,9,.8),q,x,35,z); k.rotation.y = rot; }
+  const cup = (g,x,y,z,q)=>{ add(g,cyl(4.2,3.5,8),q,x,y+4,z); add(g,cyl(3.4,3.4,.6),"#6b4028",x,y+8,z); };
+  const paper = (g,x,z,rot,q="#fff")=>{ const p = add(g,rbox(13,.9,17,.4),q,x,34.6,z); p.rotation.y = rot; };
+  ITEMS.forEach(o=>{ const [x,y,w,h] = o.b, g = group(x+w/2,y+h/2), K = o.k;
+    if (K === "pod"){
+      const cz = o.ch || ["#8f929c","#8f929c","#e88ca0","#8f929c"];
+      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b],i)=>{ const X = a*35.5, Z = b*46; add(g,rbox(69,5,90,2.2),WOOD,X,31.5,Z); add(g,rbox(63,27,4,1.6),"#b9bcc4",X,15,Z+b*40); add(g,rbox(22,26,40,2.4),"#c9ccd3",a*16,15,Z); [20,10].forEach(Y=>add(g,rbox(1.6,8,32,.6),"#eceef2",a*27.4,Y,Z));
+        const rot = a*Math.PI/2; if ((i+(o.v||0))%2) laptop(g,X-a*2,Z+4,rot); else { monitor(g,X-a*16,Z,rot,o.it); keys(g,X+a*10,Z,rot); add(g,ball(),"#3d3a44",X+a*11,35.5,Z-a*18,2.6,1.8,3.6); }
+        paper(g,X+a*6,Z-30,.2+i*.3,["#fff","#fff6c9","#fff","#ffe3ea"][i]); cup(g,X+a*18,34,Z+30,["#fff","#f27f9b","#8fc9c4","#f2c45f"][(i+(o.v||0))%4]); add(g,cyl(3.4,3,8),["#e2557a","#8a9ad0"][i%2],X-a*22,38,Z+32); ["#ffd06b","#8fd6a0","#ff8f8f"].forEach((q,j)=>add(g,cyl(.8,.8,11),q,X-a*22+(j-1)*1.6,43,Z+32+(j%2)));
+        if (i === 3) ["#ff9d8c","#8fc4f0","#8fd6a0"].forEach((q,j)=>add(g,rbox(18,4,14,1),q,X-a*18,36+j*4,Z-32)); chair(g,a*91,Z,-a*Math.PI/2,o.mine && i === 1 ? "#ff8fb3" : cz[i]); });
+      add(g,rbox(3,15,180,1.2),"#cfd3da",0,41,0);
+      if (o.mine){ pot(g,22,34,-82,.42); const f = add(g,rbox(13,15,2,.8),"#ffb3cb",24,42,-12); f.rotation.y = .9; }
+    } else if (K === "glass"){ const L = h > w; for (let i=0;i<=3;i++) add(g,rbox(7,86,7,2),"#a7aebb",L?0:-w/2+i*w/3,43,L?-h/2+3+i*(h-6)/3:0); [4,84].forEach(Y=>add(g,rbox(L?6:w,5,L?h:6,2),"#a7aebb",0,Y,0)); const p = new T.Mesh(new T.BoxGeometry(L?2:w,78,L?h:2,1,1,6), bend(new T.MeshLambertMaterial({color:"#dff2fb",transparent:true,opacity:.26,depthWrite:false}))); p.position.y = 44; g.add(p);
+    } else if (K === "couch"){ const L = o.r||0, A = Math.abs(Math.sin(L)) > .5 ? h : w, B = Math.abs(Math.sin(L)) > .5 ? w : h, c = new T.Group(), q = o.q, q2 = o.q2; c.rotation.y = L; g.add(c); add(c,rbox(A,16,B,6),q,0,13,0); add(c,rbox(A,30,13,6),q,0,30,-B/2+6); [-1,1].forEach(s=>{ add(c,rbox(13,25,B,6),q,s*(A/2-6),21,0); }); const n = A > 100 ? 2 : 1, iw = (A-26)/n; for (let i=0;i<n;i++) add(c,rbox(iw-1,9,B-14,4),q2,-((n-1)/2-i)*iw,24,5); if (o.cu) add(c,rbox(18,18,8,3.8),o.cu,A/2-24,36,-2).rotation.z = .4; [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>add(c,cyl(2.4,1.8,6),WOOD2,a*(A/2-7),3,b*(B/2-7)));
+    } else if (K === "round"){ add(g,cyl(w/2,w/2,6),WOOD,0,29,0); add(g,cyl(5,7,27),WOOD2,0,13,0); add(g,cyl(20,22,3),WOOD2,0,1.6,0); if (o.sam){ [["#8fc4f0",-16,-12,15],["#ffd06b",12,-16,12],["#f7a8c4",16,10,14],["#8fd6a0",-12,14,11]].forEach(([q,X,Z,k])=>{ const b = add(g,rbox(k,k,k,2),q,X,32+k/2,Z); b.rotation.y = X*.05; }); } else [[-18,-10,"#fff"],[16,-14,"#f3a6b4"],[-12,15,"#6b4b40"],[18,12,"#e9d38f"]].forEach(([X,Z,q])=>{ add(g,cyl(7,6,1.2),"#fff",X,32.8,Z); cup(g,X,33,Z,q); });
+    } else if (K === "meet"){ add(g,rbox(w-54,6,h-34,3),WOOD,0,31,-8); [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>add(g,rbox(5,29,5,1.8),WOOD2,a*(w/2-36),15,b*(h/2-28)-8)); [-1,1].forEach(a=>[-1,1].forEach(b=>chair(g,a*(w/2-12),b*30-12,-a*Math.PI/2,"#4b4853"))); chair(g,0,h/2-8,Math.PI,"#4b4853"); paper(g,-10,-34,.3); paper(g,14,10,-.4); laptop(g,-12,20,Math.PI/2*-1); cup(g,18,34,-40,"#fff"); cup(g,-6,34,-6,"#f2c45f");
+    } else if (K === "wboard"){ add(g,rbox(w-14,56,5,2),"#aeb4c0",0,62,0); add(g,new T.PlaneGeometry(w-22,48),mat("#fff",{map:tex(256,110,c=>{ c.fillStyle = "#fdfeff"; c.fillRect(0,0,256,110); c.lineWidth = 5; c.lineCap = "round"; c.strokeStyle = "#e2557a"; c.beginPath(); c.moveTo(20,84); c.lineTo(52,58); c.lineTo(80,70); c.lineTo(116,28); c.stroke(); c.strokeStyle = "#5a8fd0"; [26,48,70].forEach((Y,i)=>{ c.beginPath(); c.moveTo(150,Y); c.lineTo(228-i*18,Y); c.stroke(); }); })}),0,62,2.8); [-1,1].forEach(s=>{ add(g,rbox(4,60,4,1.5),"#8b919e",s*(w/2-9),31,0); add(g,rbox(5,4,30,1.6),"#8b919e",s*(w/2-9),3,0); }); add(g,rbox(w-40,3,7,1.2),"#8b919e",0,33,5);
+    } else if (K === "it"){ add(g,rbox(w,6,46,3),WOOD,0,34,h/2-23); add(g,rbox(w-4,31,8,3),"#e9eaee",0,16,h/2-6); add(g,rbox(40,6,h-10,3),WOOD,-w/2+20,34,-4); add(g,rbox(8,31,h-12,3),"#e9eaee",-w/2+5,16,-4); monitor(g,-8,h/2-24,Math.PI,1); monitor(g,40,h/2-24,Math.PI+.2,1); keys(g,-8,h/2-38,0); laptop(g,-w/2+22,-12,-Math.PI/2); chair(g,24,-16,0,"#3f9aa8"); pot(g,w/2-14,37,h/2-14,.5); cup(g,-40,37,h/2-16,"#8fc9c4");
+    } else if (K === "bins"){ [["#4fae74",-1],["#4a86d0",1]].forEach(([q,s])=>{ add(g,rbox(34,38,28,5),q,s*20,20,0); add(g,rbox(37,9,31,4),q,s*20,42,0); add(g,rbox(20,2,12,.8),"#2d4a5a",s*20,46.4,2); add(g,cyl(7,7,1.5),"#fff",s*20,21,14).rotation.x = Math.PI/2; });
+    } else if (K === "cooler"){ add(g,rbox(w,48,h,4),"#f7f9fc",0,24,0); add(g,rbox(w-10,14,3,1.2),"#c9d3e0",0,32,h/2); add(g,cyl(12,12,26),"#8fc8ee",0,63,0); add(g,ball(),"#8fc8ee",0,76,0,12,7,12); add(g,cyl(7,9,5),"#f7f9fc",0,50,0);
+    } else if (K === "cabinet"){ const n = Math.round(w/62); for (let i=0;i<n;i++){ const X = -w/2+(i+.5)*w/n, q = i%2 ? "#efe6d6" : "#aeb3bd"; add(g,rbox(w/n-2,38,h,3),q,X,19,0); [28,12].forEach(Y=>{ add(g,rbox(w/n-10,13,2.4,1),i%2?"#fbf5ea":"#c5c9d1",X,Y,h/2); add(g,rbox(12,2,2.4,.8),"#767a85",X,Y+2,h/2+2); }); } ["#e58a7b","#8fb6dc","#fff","#8fd6a0","#f2c069"].forEach((q,i)=>add(g,rbox(7,22,17,1.6),q,-w/2+18+i*8,49,0)); add(g,rbox(28,10,20,2),"#fff",w/2-24,43,0);
+    } else if (K === "side"){ const L = h > w, c = new T.Group(); if (L) c.rotation.y = (o.flip?-1:1)*Math.PI/2; g.add(c); const A = L?h:w, B = L?w:h, T0 = o.low?32:66, R = o.low?1:2; add(c,rbox(A,T0,B,3),o.low?"#dcaa74":"#9da4ad",0,T0/2,0); seed = x+y+3; const n = Math.round(A/34); for (let r0=0;r0<R;r0++) for (let i=0;i<n;i++){ const X = -A/2+(i+.5)*A/n, Y = T0/R*(r0+.5); add(c,rbox(A/n-5,T0/R-7,3,1.2),o.low?"#a9774a":"#6f7680",X,Y,B/2-.5); for (let j=0;j<3;j++){ const hh = (T0/R-11)*(.7+rnd()*.3); add(c,rbox(6.4,hh,7,1.2),["#8fd6a0","#ff9d8c","#ffd06b","#8fc4f0","#f7a8c4","#fff"][rnd()*6|0],X-8+j*7.6,Y-T0/R/2+4+hh/2,B/2); } } if (!o.low) add(c,rbox(26,14,20,2.4),"#e5b078",-A/4,T0+7,0);
+    } else if (K === "desk"){
+      const top = o.boss ? "#a8683f" : WOOD, leg = o.boss ? "#8f5734" : "#c9ccd3";
+      add(g,rbox(w+6,7,h+6,3.2),top,0,33,0); [-1,1].forEach(s=>{ add(g,rbox(42,29,h-4,4),leg,s*(w/2-23),15.5,0); [22,9].forEach(Y=>{ add(g,rbox(34,10,4,1.8),"#ffffff",s*(w/2-23),Y,h/2-2); add(g,ball(),"#e0a878",s*(w/2-23),Y,h/2+1,2.2,2.2,2.2); }); });
+      const n = o.mon||0; for (let i=0;i<n;i++){ const X = n===2 ? (i?34:-34) : 0; add(g,cyl(9,11,3),"#f0e6de",X,38,-4); add(g,rbox(5,12,5,2),"#f0e6de",X,43,-6); add(g,rbox(56,37,6,4),"#fff",X,64,-4); add(g,new T.PlaneGeometry(48,29),o.it?S2:S1,X,64,-.8); }
+      add(g,rbox(36,3,12,1.4),"#f4e6da",0,38,15);
+      const ch = new T.Group(); ch.position.set(0,0,-h/2-16); g.add(ch); const q = o.mine?"#ff9dbb":o.boss?"#8d6bb0":"#ffbf8a"; add(ch,rbox(34,9,30,4),q,0,24,0); add(ch,rbox(34,34,8,4),q,0,46,-13); add(ch,cyl(3,3,20),"#8c8591",0,10,0); add(ch,cyl(13,14,4),"#8c8591",0,2,0);
+      if (o.stuff) ["#ff9d8c","#ffd06b","#8fd6a0"].forEach((q,i)=>add(g,rbox(8,24,18,2),q,-w/2+14+i*9,48,0));
+      if (o.mine){ add(g,cyl(5,4.4,10),"#ff7fa5",-w/2+18,41,8); add(g,rbox(14,2,14,.8),"#ffe58f",w/2-34,37.5,12); add(g,rbox(14,2,14,.8),"#ffc1d8",w/2-20,38,4); pot(g,w/2-16,36,-10,.45); }
+      if (o.boss){ pot(g,w/2-18,36,-8,.45); add(g,rbox(34,9,4,1.6),"#e9b949",-8,41,h/2-4); }
+    } else if (K === "plant") pot(g,0,0,0,o.s*1.25);
+    else if (K === "shelf"){ add(g,rbox(w,104,h,4),"#d79a68",0,52,0); seed = x+3; for (let r=0;r<3;r++){ add(g,rbox(w-12,26,4,1.5),"#a9714a",0,22+r*31,h/2-1); for (let i=0;i<6;i++){ const H2 = 17+rnd()*7; add(g,rbox(9,H2,9,1.5),["#8fd6a0","#ff9d8c","#ffd06b","#8fc4f0","#f7a8c4","#c9a2f0"][(i+r*2)%6],-w/2+16+i*11.6,10+r*31+H2/2,h/2); } } pot(g,0,104,0,.6); }
+    else if (K === "counter"){ add(g,rbox(w,32,h,4),"#f4f1ec",0,17,0); add(g,rbox(w+8,7,h+8,3),WOOD,0,36,0); for (let i=0;i<5;i++){ add(g,rbox(w/5-7,22,4,2),"#fff",-w/2+w/10+i*w/5,17,h/2-1); add(g,ball(),"#d79a68",-w/2+w/10+i*w/5,24,h/2+2,2,2,2); }
+      add(g,rbox(34,34,24,5),"#3a3740",-40,57,0); add(g,rbox(26,9,3,1.2),"#fff",-40,66,12); add(g,rbox(28,5,16,2),"#5b4a55",-40,43,8); add(g,cyl(5,4,9),"#fff",-40,49,11);
+      for (let i=0;i<3;i++){ const p = new T.Mesh(ball(), new T.MeshBasicMaterial({color:"#fff",transparent:true,opacity:.6})); bend(p.material); p.position.set(-40,60,12); g.add(p); steam.push(p); }
+      ["#ff9dbb","#8fc4f0","#ffd06b"].forEach((q,i)=>add(g,cyl(6,5,11),q,-4+i*15,45,4)); add(g,cyl(14,12,5),"#fff",58,42,2); [[-5,0],[5,2],[0,-5]].forEach(([a,b],i)=>add(g,ball(),["#ffb35c","#ff7d7d","#8fd07a"][i],58+a,48,2+b,6,6,6)); }
+    else if (K === "table"){ add(g,cyl(w/2+2,w/2+2,7),"#fff6e6",0,34,0,1,1,.62); add(g,cyl(7,9,32),"#d79a68",0,16,0); add(g,cyl(24,26,4),"#d79a68",0,2,0); [[-1],[1]].forEach(([s])=>{ add(g,cyl(15,15,7),"#a8d8b4",s*(w/2+17),22,0); add(g,cyl(4,10,20),"#fff",s*(w/2+17),10,0); }); add(g,rbox(26,2,18,.8),"#fff",-22,39,2); add(g,rbox(30,3,20,1.3),"#c5ccd8",20,39,-4); add(g,rbox(30,20,3,1.3),"#c5ccd8",20,50,-14).rotation.x = -.25; add(g,cyl(5,4,9),"#ffd06b",2,42,16); }
+    else if (K === "printer"){ add(g,rbox(w,40,h,6),"#f3eef6",0,20,0); add(g,rbox(w+4,18,h+4,6),"#fff",0,46,0); add(g,rbox(w-18,3,20,1),"#fff",0,34,h/2+4); add(g,rbox(14,7,3,1.3),"#8fe0b4",w/2-14,48,h/2+2); }
+    else if (K === "rack"){ add(g,rbox(w-2,92,h,6),"#5a6285",0,46,0); for (let r=0;r<5;r++){ add(g,rbox(w-14,12,4,2),"#767fa6",0,16+r*16,h/2-1); for (let i=0;i<3;i++) add(g,ball(),i?"#8ff0c0":"#ffd06b",-w/2+15+i*8,16+r*16,h/2+2,2.1,2.1,1.5); } }
+    else if (K === "boxes"){ const bx = (X,Y,s)=>{ add(g,rbox(s,s,s,2.5),"#e5b078",X,Y+s/2,0); add(g,rbox(s*.2,s+.8,s+.8,.5),"#f7dcb2",X,Y+s/2,0); }; if (o.small) bx(0,0,38); else { bx(-17,0,34); bx(18,0,31); bx(0,34,30); } }
+    else if (K === "board"){ add(g,rbox(8,64,h,3),"#fff",0,62,0); add(g,rbox(4,56,h-10,1.5),"#f4fbff",5,62,0); [["#ff9dbb",-34,74],["#8fc4f0",0,58],["#ffd06b",32,72]].forEach(([q,Z,Y])=>add(g,rbox(2,20,22,.8),q,8,Y,Z)); [-1,1].forEach(s=>add(g,rbox(8,34,8,2.5),"#d79a68",0,16,s*(h/2-10))); }
+    else if (K === "sofa"){ add(g,rbox(w,22,h+8,9),"#f58fb0",0,15,0); add(g,rbox(w,32,16,8),"#f58fb0",0,38,h/2); [-1,1].forEach(s=>{ add(g,rbox(18,30,h+10,8),"#ee7aa0",s*(w/2-6),22,0); add(g,rbox(w/2-18,12,h-2,5.5),"#ffc4d7",s*(w/4-5),29,-5); }); add(g,rbox(22,20,9,4.4),"#fff0c9",-34,42,-2).rotation.z = .2; }
+  });
+
+  bake(world);
+
+  /* ---- petits personnages ---- */
+  function face(L, blink){ return tex(1024,512,c=>{ c.fillStyle = L.skin; c.fillRect(0,0,1024,512); const X = 256, Y = 262, fem = L.style === "long" || L.style === "bob" || L.fem; c.lineCap = c.lineJoin = "round";
+      c.fillStyle = "#ef7f7a70"; [-104,104].forEach(d=>{ c.beginPath(); c.ellipse(X+d,Y+56,25,19,0,0,7); c.fill(); });
+      [-1,1].forEach(s=>{ const E = X+s*66; c.strokeStyle = "#3a2a24";
+        if (blink){ c.lineWidth = 8; c.beginPath(); c.arc(E,Y-8,24,.3,2.84); c.stroke(); return; }
+        c.fillStyle = "#fff"; c.beginPath(); c.ellipse(E,Y,28,38,0,0,7); c.fill(); c.save(); c.clip();
+        c.fillStyle = L.eye||"#6b4630"; c.beginPath(); c.ellipse(E-s*5,Y+3,23,34,0,0,7); c.fill(); c.fillStyle = "#2b1d1a"; c.beginPath(); c.ellipse(E-s*5,Y+3,11.5,19,0,0,7); c.fill(); c.fillStyle = "#ffffff30"; c.beginPath(); c.ellipse(E-s*5,Y+24,15,11,0,0,7); c.fill(); c.restore();
+        c.fillStyle = "#fff"; c.beginPath(); c.arc(E-s*5+6,Y-13,8,0,7); c.fill(); c.lineWidth = 7; c.beginPath(); c.ellipse(E,Y,28,38,0,3.35,6.08); c.stroke(); c.lineWidth = 3; c.beginPath(); c.ellipse(E,Y,28,38,0,0,7); c.stroke();
+        if (fem){ c.lineWidth = 6; [[24,-22,37,-33],[28,-10,42,-16]].forEach(([a,b,d,e])=>{ c.beginPath(); c.moveTo(E+s*a,Y+b); c.lineTo(E+s*d,Y+e); c.stroke(); }); } });
+      c.strokeStyle = L.brows || (L.style === "bald" ? "#2c211d" : L.hair); c.lineWidth = fem ? 8 : 12; [-1,1].forEach(s=>{ c.beginPath(); c.moveTo(X+s*42,Y-56); c.quadraticCurveTo(X+s*68,Y-69,X+s*92,Y-54); c.stroke(); });
+      if (L.beard){ c.fillStyle = L.beard+"70"; c.beginPath(); c.moveTo(X-128,Y+40); c.quadraticCurveTo(X-60,Y+62,X,Y+50); c.quadraticCurveTo(X+60,Y+62,X+128,Y+40); c.quadraticCurveTo(X+110,Y+150,X,Y+158); c.quadraticCurveTo(X-110,Y+150,X-128,Y+40); c.fill(); }
+      c.strokeStyle = "#6e3a30"; c.lineWidth = 7; c.beginPath(); c.arc(X,Y+46,34,.45,2.69); c.stroke();
+      if (L.freckles){ c.fillStyle = "#c9764a99"; [[-96,38],[-82,44],[-70,40],[96,38],[82,44],[70,40]].forEach(([a,b])=>{ c.beginPath(); c.arc(X+a,Y+b,3.4,0,7); c.fill(); }); }
+    }); }
+  function person(L, sit){
+    const g = new T.Group(), body = new T.Group(), head = new T.Group(); scene.add(g); g.add(body); body.add(head);
+    const F0 = mat("#fff",{map:face(L,false)}), F1 = mat("#fff",{map:face(L,true)});
+    const limb = (x,y,q,len,r,end,er)=>{ const p = new T.Group(); p.position.set(x,y,0); body.add(p); add(p,cyl(r,r*1.1,len),q,0,-len/2,0); add(p,ball(),q,0,0,0,r,r,r); add(p,ball(),end,0,-len,er?2.5:0,er||r*1.15,er?er*.72:r*1.15,er?er*1.5:r*1.15); return p; };
+    const legs = [limb(-5.2,16,L.pants,11,4.6,L.shoes,5.2), limb(5.2,16,L.pants,11,4.6,L.shoes,5.2)];
+    add(body,cyl(8.6,12,22),L.top,0,26,0,1,1,.86); add(body,ball(),L.top,0,36,0,8.8,5,7.6); add(body,ball(),L.pants,0,16.5,0,11.4,4.6,9.6);
+    add(body,rbox(8,14,3,1.4),L.inner,0,31,7.4).rotation.x = -.16; if (L.gold){ const n = add(body,geo("neck",()=>new T.TorusGeometry(6.4,.8,8,24)),"#f0bd45",0,36,1.8); n.rotation.x = 1.15; add(body,ball(),"#f0bd45",0,31,9.4,1.6,2,1.2); }
+    const arms = [limb(-10.6,35,L.top,13,3.7,L.skin), limb(10.6,35,L.top,13,3.7,L.skin)]; arms[0].rotation.z = -.28; arms[1].rotation.z = .28;
+    if (L.folder || L.laptop) add(arms[0],rbox(4,17,13,1.5),L.folder||"#c5ccd8",1.5,-11,3);
+    head.position.y = 59.5; head.scale.set(1.2,1.13,1.13); const skull = add(head,geo("skull",()=>new T.SphereGeometry(1,28,20)),F0,0,0,0,20,18.6,18.6); { const n = add(head,geo("nose",()=>new T.ConeGeometry(2.7,5.2,4)),L.nose||"#f0926f",0,-1.8,18.7); n.rotation.y = Math.PI/4; } [-1,1].forEach(s=>add(head,ball(),L.skin,s*19.6,-1,0,3.6,4.8,3));
+    [-1,1].forEach(s=>{ if (L.hoops) add(head,geo("hoop",()=>new T.TorusGeometry(2.7,.55,6,16)),"#e9b949",s*20.6,-7.4,1).rotation.y = Math.PI/2; });
+    const hm = mat(L.hair), hb = (x,y,z,a,b=a,c=a)=>add(head,ball(),hm,x,y,z,a,b,c), cap = (th,tilt,k=1.07)=>{ const o = add(head,geo("cap"+th,()=>new T.SphereGeometry(1,28,16,0,6.2832,0,th)),hm,0,.6,-.6,20*k,19*k,19*k); o.rotation.x = tilt; return o; };
+    if (L.style === "bun"){ cap(1.6,-.5,1.1); hb(0,19,-9,8,7.4,8); for (let i=-3;i<=3;i++) hb(i*4.4,11.2-Math.abs(i)*.6,15.2-Math.abs(i)*1.3,3.6,4.6,3); }
+    else if (L.style === "bob"){ cap(1.66,-.5,1.1); [[-1],[1]].forEach(([s])=>{ hb(s*17.5,-5,-1,6.2,15,10.5); }); hb(0,-5,-11,18.5,15,10); for (let i=-3;i<=3;i++) hb(i*4.5,10.6-Math.abs(i)*.7,15.6-Math.abs(i)*1.35,3.7,6.4,3.2); }
+    else if (L.style === "long"){ cap(1.6,-.5,1.1); [-1,1].forEach(s=>{ hb(s*17,-6,0,6,15,9); hb(s*16.5,-19,2,5.6,8.5,6.4); hb(s*19,-27,0,4.2,5,4.6); }); hb(0,-9,-11,18,17,9.5); hb(-8,-24,-11,9,9,7); hb(8,-24,-11,9,9,7); if (L.fringe) for (let i=-3;i<=3;i++) hb(i*4.4,11.2-Math.abs(i)*.6,15.2-Math.abs(i)*1.3,3.6,5.6,3); else { const a = hb(-9,13,12,10,5.4,6.4); a.rotation.z = .5; const b = hb(10,12.6,11.6,9,5.2,6); b.rotation.z = -.6; } }
+    else if (L.style === "afro"){ cap(1.65,-.55,1.14); for (let i=0;i<46;i++){ const a = i*2.4, v = 1-i/46*1.45, r = Math.sqrt(1-v*v), X = Math.cos(a)*r, Z = Math.sin(a)*r; if (Z > .45 && v < .62) continue; hb(X*20.5,v*18+3,Z*19-1.5,6.6); } }
+    else if (L.style === "tail"){ cap(1.5,-.62,1.08); hb(0,7,-21,7.4,7.4,7.4); hb(3,0,-24,4,7.4,4); [-1,1].forEach(s=>{ const o = hb(s*16.6,-1,10,1.7,9.5,1.9); o.rotation.z = s*.12; }); }
+    else if (L.style === "short"){ cap(1.52,-.52,1.08); [[-11,15,8,.5],[-3,18,10,.2],[6,17.5,10,-.3],[13,13.5,7,-.7],[0,20,0,0],[-9,18,-3,.4],[10,17.5,-4,-.4]].forEach(([x,y,z,a])=>{ const o = hb(x,y,z,6.6,4.6,6.2); o.rotation.z = a; }); }
+    if (L.glasses){ const q = mat("#1d1a22"); [-1,1].forEach(s=>{ const o = add(head,geo("gl",()=>new T.TorusGeometry(6.6,.95,8,4)),q,s*8.2,-1.2,18.2); o.rotation.set(0,s*.34,Math.PI/4); o.scale.set(1.12,1.12,1); }); add(head,rbox(4,1.6,1.6,.6),q,0,.4,19.6); [-1,1].forEach(s=>{ add(head,rbox(1.4,1.6,15,.6),q,s*18.4,1,8).rotation.y = s*.28; }); }
+    if (sit){ legs.forEach(l=>l.rotation.x = -1.4); arms.forEach(a=>a.rotation.x = -1.15); }
+    bake(head); [...legs,...arms].forEach(x=>bake(x)); bake(body,[head,...legs,...arms]);
+    const sh = new T.Mesh(new T.CircleGeometry(15,24).rotateX(-Math.PI/2), bend(new T.MeshBasicMaterial({color:"#7a4a30",transparent:true,opacity:.2,depthWrite:false}))); sh.position.y = .8; g.add(sh);
+    g.scale.setScalar(1.04); if (sit) sh.visible = false;
+    return {g, body, head, legs, arms, skull, F0, F1, a:0, off:Math.random()*3000};
+  }
+  /* un dessin debout face à la caméra : buste + deux jambes qui bougent */
+  const UP = 1/Math.cos(Math.atan(.665/.747)), PX = .181;
+  function doll(key){
+    const g = new T.Group(), b = new T.Group(); g.add(b); g.scale.set(1,UP,1); g.visible = false; scene.add(g);
+    const t = new T.Texture(SHEET[key]); t.anisotropy = 4; t.needsUpdate = true;
+    const M = c => bend(new T.MeshBasicMaterial({map:t,color:c,transparent:true,alphaTest:.25,side:T.DoubleSide})), m0 = M("#fff"), m1 = M("#c9c4cc");
+    const dep = new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:t,alphaTest:.5}), quad = m => { const q = new T.BufferGeometry(); q.setAttribute("position",new T.BufferAttribute(new Float32Array(12),3)); q.setAttribute("uv",new T.BufferAttribute(new Float32Array(8),2)); q.setIndex([0,1,2,1,3,2]); const o = new T.Mesh(q,m); o.frustumCulled = false; o.castShadow = true; o.customDepthMaterial = dep; b.add(o); return o; };
+    const body = quad(m0), l0 = quad(m0), l1 = quad(m1);
+    const sh = new T.Mesh(new T.CircleGeometry(15,24).rotateX(-Math.PI/2), bend(new T.MeshBasicMaterial({color:"#5b300f",transparent:true,opacity:.26,depthWrite:false}))); sh.scale.set(1.15,1,.62); sh.position.y = .7; g.add(sh);
+    /* rectangle de la case v (pixels), posé autour de l'origine (ox,oy) */
+    const put = (o,v,flip,x0,y0,x1,y1,ox,oy,z)=>{ const p = o.geometry.attributes.position, u = o.geometry.attributes.uv, f = flip ? -1 : 1; [[x0,y0],[x1,y0],[x0,y1],[x1,y1]].forEach(([x,y],i)=>{ p.setXYZ(i,(x-ox)*PX*f,(oy-y)*PX,z); u.setXY(i,(v*320+x)/1280,1-y/512); }); p.needsUpdate = u.needsUpdate = true; o.position.set((ox-160)*PX*f,(505-oy)*PX,0); };
+    let cur = -1;
+    return {g, set(x,z,ang,ph,moving,tm,hello){
+      let a = Math.atan2(Math.sin(ang),Math.cos(ang)), A = Math.abs(a), v = hello ? 1 : A < .95 ? 0 : A > 2.3 ? 3 : 2; const flip = v > 0 && v < 3 && a > .05, id = v*2+(flip?1:0);
+      if (id !== cur){ cur = id; const h = HIP[key][v]; put(body,v,flip,0,0,320,h+1,160,505,.5); l1.material = v === 2 ? m1 : m0; if (v === 2){ put(l0,v,flip,0,h-4,320,512,160,h,.2); put(l1,v,flip,0,h-4,320,512,160,h,0); } else { put(l0,v,flip,0,h-4,160,512,160,h,.2); put(l1,v,flip,160,h-4,320,512,160,h,.2); } }
+      const s = moving ? Math.sin(ph) : 0, i = Math.sin(tm/560+x); g.visible = true; g.position.set(x,0,z);
+      b.position.y = moving ? Math.abs(Math.cos(ph))*1.9 : 0; b.rotation.z = moving ? s*.035 : hello ? Math.sin(tm/170)*.03 : 0; body.scale.set(1,moving ? 1 : 1+i*.007,1);
+      if (v === 2){ l1.visible = moving; l0.rotation.z = s*.42; l1.rotation.z = -s*.42; l0.scale.y = l1.scale.y = 1; } else { l1.visible = true; l0.rotation.z = l1.rotation.z = 0; l0.scale.y = 1-Math.max(0,s)*.2; l1.scale.y = 1-Math.max(0,-s)*.2; }
+    }};
+  }
+  const PAPER = {}, hi = {};
+  /* le dessin dès qu'il est chargé ; en attendant, la petite figurine 3D */
+  function actor(key,id,x,z,ang,ph,moving,tm,hello){
+    if (!PAPER[key] && SHEET[key]){ PAPER[key] = doll(key); P[id].g.visible = false; }
+    if (PAPER[key]) PAPER[key].set(x,z,ang,ph,moving,tm,hello); else pose(P[id],x,z,ang,ph,moving,tm);
+  }
+  const P = {rachel:person(LOOK.rachel)}; NPC.forEach(n=>P[n.id] = person(LOOK[n.id]));
+  /* collègues assis qui travaillent, et deux qui se promènent */
+  const C0 = [["#f0bd9c","#2b2224","bun","#8fbf6a"],["#7b4a30","#221a18","short","#e58a4a"],["#f6d0b0","#e8b84a","short","#4a7fc0"],["#f0bd9c","#5b3424","short","#9fb4c4"],["#f3c8a6","#a87448","short","#86b8d8"],["#c98a5c","#1f1a1c","short","#4668a8"],["#e9b48c","#2b2224","bun","#c9a2d8"]];
+  const look = ([skin,hair,style,top],i)=>({skin,hair,style,top,fem:style !== "short",inner:"#fff",pants:"#3f5878",shoes:"#4a3a34",glasses:i === 4,eye:["#6b8a4a","#5a3d28","#4a7fb0"][i%3]});
+  const pods = ITEMS.filter(o=>o.k === "pod"), seats = []; pods.forEach((o,k)=>(o.sit||[]).forEach(q=>{ const [x,y,w,h] = o.b, a = q%2 ? 1 : -1, b = q > 1 ? 1 : -1; seats.push([x+w/2+a*85, y+h/2+b*46, -a*Math.PI/2]); }));
+  const sitters = seats.map(([x,z,a],i)=>{ const p = person(look(C0[i%C0.length],i), true); p.g.position.set(x,7,z); p.g.rotation.y = p.a = a; return p; });
+  const strollers = [{L:[["#f0bd9c","#4a2c20","bun","#c8473f"],9], pts:[[724,470],[724,250],[724,470],[380,470]], s:46},{L:[["#f3c8a6","#5a3626","short","#4f9a56"],8], pts:[[1140,468],[1330,468],[1330,520],[780,468]], s:52}].map(o=>{ const p = person(look(o.L[0],o.L[1])); return {p, pts:o.pts, s:o.s, i:0, x:o.pts[0][0], z:o.pts[0][1], ph:0, w:0}; });
+  let lastT = 0;
+  const ANG = {down:0, right:Math.PI/2, up:Math.PI, left:-Math.PI/2};
+  function pose(p, x, z, ang, ph, moving, tm){
+    let d = ang-p.a; d = Math.atan2(Math.sin(d),Math.cos(d)); p.a += d*.2; p.g.position.set(x,0,z); p.g.rotation.y = p.a;
+    const s = moving ? Math.sin(ph) : 0, i = Math.sin((tm+p.off)/560);
+    p.legs[0].rotation.x = s*.75; p.legs[1].rotation.x = -s*.75; p.arms[0].rotation.x = -s*.7; p.arms[1].rotation.x = s*.7;
+    p.body.position.y = moving ? Math.abs(Math.cos(ph))*2.6 : 0; p.body.rotation.z = moving ? s*.05 : 0; p.body.scale.set(1,moving?1:1+i*.012,1); p.head.rotation.z = moving ? -s*.05 : i*.02;
+    p.skull.material = (tm+p.off)%3400 < 130 ? p.F1 : p.F0;
+  }
+
+  /* ---- caméra, projection, toucher ---- */
+  const tgt = new T.Vector3(me.x,0,me.y), v = new T.Vector3(); let dist = 700, cw = 1, ch = 1, snap = true;
+  /* appareil lent : on allège l'image petit à petit pour garder un jeu fluide */
+  let PR = Math.min(1.75, window.devicePixelRatio||1), low = 0, slowN = 0, slowT = 0;
+  function watch(ms){ if (ms > 400) return; slowN++; slowT += ms; if (slowN < 45) return; const avg = slowT/slowN; slowN = slowT = 0; if (avg > 30 && low < 3){ low++; if (low < 3){ PR = Math.max(.8,PR*.72); gl.setPixelRatio(PR); gl.setSize(cw,ch,false); } else { gl.shadowMap.autoUpdate = false; } } }
+  function size(w,h){ cw = w; ch = h; gl.setPixelRatio(PR); gl.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); }
+  function project(x,y,z){ v.set(x,y,z).applyMatrix4(cam.matrixWorldInverse); const b = -v.z-DIST.value; v.y -= b*b*BEND; v.applyMatrix4(cam.projectionMatrix); return {x:(v.x+1)/2*cw, y:(1-v.y)/2*ch}; }
+  function pick(px,py){ let x = tgt.x, z = tgt.z; for (let i=0;i<14;i++){ const p = project(x,0,z), a = project(x+4,0,z), b = project(x,0,z+4), ax = (a.x-p.x)/4, ay = (a.y-p.y)/4, bx = (b.x-p.x)/4, by = (b.y-p.y)/4, D = ax*by-ay*bx, ex = px-p.x, ey = py-p.y; if (Math.abs(D) < 1e-6) break; x += Math.max(-300,Math.min(300,(ex*by-ey*bx)/D)); z += Math.max(-300,Math.min(300,(ax*ey-ay*ex)/D)); } return {x:Math.max(0,Math.min(W,x)), y:Math.max(0,Math.min(H,z))}; }
+  function render(tm, {talking, big, near}){
+    if (lang !== LANG){ lang = LANG; floor.material.map = floorTex(); floor.material.needsUpdate = true; }
+    const square = cw < 560 && ch > cw*.8, D = (square ? 830 : 780)*(talking ? .84 : 1);
+    const sx = big ? (square ? 62 : 92) : 0, sz = talking && !square ? 52 : 0;
+    const tx = Math.max(200,Math.min(W-200,me.x))-sx, tz = Math.max(262,Math.min(H-130,me.y))+sz, k = snap ? 1 : .1; snap = false;
+    tgt.x += (tx-tgt.x)*k; tgt.z += (tz-tgt.z)*k; dist += (D-dist)*k; DIST.value = dist;
+    cam.position.set(tgt.x, 22+dist*.665, tgt.z+dist*.747); cam.lookAt(tgt.x, 22, tgt.z); cam.updateMatrixWorld();
+    sun.position.set(tgt.x-260,620,tgt.z+330); sun.target.position.set(tgt.x,0,tgt.z-40); sun.target.updateMatrixWorld();
+    actor("rachel","rachel", me.x, me.y, me.ang ?? ANG[me.dir], me.ph, me.moving, tm, false);
+    NPC.forEach(n=>{ const by = near && near.id === n.id; hi[n.id] = by ? hi[n.id] || tm : 0; const hello = by && (tm-hi[n.id] < 1900 || talking); actor(n.id, n.id, n.x, n.y, by ? Math.atan2(me.x-n.x,Math.max(20,me.y-n.y)) : ANG[n.dir], 0, false, tm, hello); });
+    watch(tm-lastT); const dt = Math.min(.06,(tm-lastT)/1000); lastT = tm;
+    sitters.forEach((p,i)=>{ const q = tm/90+i*9, busy = Math.sin(tm/2300+i*2) > -.3; p.arms[0].rotation.x = -1.15+(busy?Math.sin(q)*.1:0); p.arms[1].rotation.x = -1.15+(busy?Math.sin(q+2)*.1:0); p.head.rotation.x = busy ? .12 : -.02; p.head.rotation.y = busy ? 0 : Math.sin(tm/900+i)*.35; p.skull.material = (tm+p.off)%3700 < 130 ? p.F1 : p.F0; });
+    strollers.forEach(o=>{ const [X,Z] = o.pts[o.i], dx = X-o.x, dz = Z-o.z, d = Math.hypot(dx,dz), near2 = Math.hypot(me.x-o.x,me.y-o.z) < 52; let mv = false; if (o.w > 0) o.w -= dt; else if (d < 4){ o.i = (o.i+1)%o.pts.length; o.w = 1+Math.random()*2; } else if (!near2){ mv = true; o.x += dx/d*o.s*dt; o.z += dz/d*o.s*dt; o.ph += dt*8; } pose(o.p,o.x,o.z,near2 ? Math.atan2(me.x-o.x,me.y-o.z) : d > 4 ? Math.atan2(dx,dz) : o.p.a,o.ph,mv,tm); });
+    steam.forEach((p,i)=>{ const q = (tm/2200+i/3)%1, s = 2+q*4.5; p.position.y = 56+q*26; p.position.x = -40+Math.sin(q*6+i)*3; p.scale.set(s,s,s); p.material.opacity = .55*(1-q); });
+    gl.render(scene, cam);
+  }
+  return {gl, size, render, project, pick, jump:()=>{ snap = true; }};
+}
+
+/* planches des personnages : 4 cases de 320 × 512 (face, salut, côté, dos) ; HIP = hauteur des hanches, pour animer les jambes */
+const HIP = {"rachel":[374,372,374,373],"henri":[382,380,382,385],"noah":[397,395,397,398],"georges":[372,371,371,374],"marc":[381,379,381,383],"julie":[376,375,375,377],"sarah":[375,375,375,376]};
+const SHEET = {};
+Object.keys(HIP).forEach(k=>{ const i = new Image(); i.onload = ()=>{ SHEET[k] = i; }; i.src = `mini_${k}.webp`; });
+
 const MAP = (()=>{
-  const W = 1280, H = 860, WALL = 124, cv = $("map"), g = cv.getContext("2d");
+  const W = 1400, H = 836, WALL = 124, cv = $("map"), g = cv.getContext("2d");
   const INK = "#5d3b33";
   const round = () => S.qDone || 0;
   /* ---- apparence des personnages ---- */
   const LOOK = {
-    rachel:{skin:"#f0bd9c",hair:"#5b3424",style:"bob",top:"#2a2730",inner:"#17151b",pants:"#33303a",shoes:"#1b191f",glasses:true,gold:true},
-    henri:{skin:"#c98a5c",hair:"#6b5138",style:"tail",top:"#ffffff",inner:"#c98a5c",pants:"#33415e",shoes:"#5a3a28"},
+    rachel:{hoops:true,eye:"#6f93b5",skin:"#f0bd9c",hair:"#5b3424",style:"bob",top:"#2a2730",inner:"#17151b",pants:"#33303a",shoes:"#1b191f",glasses:true,gold:true},
+    henri:{eye:"#3f86d0",skin:"#c98a5c",hair:"#6b5138",style:"tail",top:"#ffffff",inner:"#c98a5c",pants:"#33415e",shoes:"#5a3a28"},
     noah:{skin:"#70442f",hair:"#241d1d",style:"afro",top:"#3d3d42",inner:"#70442f",pants:"#35507a",shoes:"#2a2320",laptop:true},
-    georges:{skin:"#efc09d",hair:"#e6e2dc",style:"short",beard:"#f3f0ea",top:"#b5622b",inner:"#f6efe6",pants:"#6d5a48",shoes:"#3c2b23"},
-    sarah:{skin:"#f2c39c",hair:"#23222c",style:"long",top:"#d9705a",inner:"#f2c39c",pants:"#5d83ab",shoes:"#2a2430"},
-    marc:{skin:"#7b4a30",hair:"#231a18",style:"short",top:"#3f6288",inner:"#ffffff",pants:"#b78f62",shoes:"#4a3023"}
+    georges:{skin:"#cf9a72",hair:"#cf9a72",style:"bald",brows:"#2c211d",eye:"#5a3d28",beard:"#8a6248",top:"#2c4272",inner:"#9db8d8",pants:"#47464b",shoes:"#3c2b23",folder:"#8a5436"},
+    julie:{hoops:true,eye:"#5a9a4e",freckles:true,skin:"#f6cdb0",hair:"#cf6228",style:"long",top:"#2f3c5c",inner:"#fbf3e4",pants:"#3a393f",shoes:"#1f1d22",gold:true,folder:"#b9ab9b"},
+    sarah:{hoops:true,eye:"#7f8a45",skin:"#f4c8a8",hair:"#57392c",style:"long",fringe:true,top:"#2f4f98",inner:"#f4c8a8",pants:"#2a3147",shoes:"#1f1d22",gold:true,folder:"#b9ab9b"},
+    marc:{skin:"#e3ab80",hair:"#25211f",style:"short",brows:"#25211f",top:"#33384c",inner:"#ffffff",pants:"#3b3a40",shoes:"#1f1d22",folder:"#e9ebf0"}
   };
   const NPC = [
-    {id:"georges",x:236,y:326,dir:"down"}, {id:"sarah",x:1010,y:204,dir:"down"}, {id:"marc",x:322,y:664,dir:"right"},
-    {id:"henri",x:752,y:512,dir:"left"}, {id:"noah",x:1006,y:772,dir:"left"}
+    {id:"julie",x:206,y:438,dir:"down"}, {id:"marc",x:1150,y:300,dir:"right"}, {id:"sarah",x:968,y:194,dir:"down"},
+    {id:"georges",x:1238,y:704,dir:"down"}, {id:"henri",x:676,y:712,dir:"down"}, {id:"noah",x:806,y:574,dir:"down"}
   ];
-  const DESK = {x:618, y:520};              // place de Rachel
-  const me = {x:618, y:560, dir:"down", ph:0, moving:false};
+  const DESK = {x:672, y:590};              // place de Rachel
+  const me = {x:742, y:796, dir:"up", ph:0, moving:false};
   /* ---- meubles : b = emprise au sol [x,y,l,h] ---- */
   const desk = (x,y,o={})=>({k:"desk", b:[x,y,150,44], ...o});
   const plant = (x,y,s=1)=>({k:"plant", b:[x-12*s,y-10,24*s,14], s});
+  /* îlots de 4 bureaux : sit = places occupées (0 et 1 au fond, 2 et 3 devant ; 0 et 2 à gauche) */
+  const pod = (x,y,o={})=>({k:"pod", b:[x,y,212,188], ...o});
   const ITEMS = [
-    desk(160,236,{stuff:"files",mon:1}), desk(350,236,{mon:1}),
-    desk(543,440,{mine:1,mon:1}),
-    desk(930,410,{mon:1}), desk(1090,410,{mon:1,stuff:"files"}),
-    desk(1070,700,{mon:2,it:1}),
-    {k:"counter", b:[880,124,250,34]}, {k:"shelf", b:[40,124,90,26]}, {k:"shelf", b:[460,124,90,26]},
-    {k:"table", b:[130,640,130,64]}, {k:"printer", b:[640,724,64,36]},
-    {k:"rack", b:[1180,590,60,40]}, {k:"rack", b:[1112,590,60,40]},
-    {k:"boxes", b:[1180,290,64,44]}, {k:"boxes", b:[1096,296,50,34], small:1},
-    {k:"board", b:[40,560,16,120]},
-    {k:"sofa", b:[440,770,150,40]},
-    plant(800,150,1.2), plant(30,420,1.2), plant(850,800,1.2), plant(330,440), plant(1255,160,1.1), plant(90,800,1.2), plant(890,640), plant(430,600)
+    pod(100,206,{sit:[2,1],v:1}), {k:"side", b:[416,212,34,130]}, {k:"round", b:[492,252,84,84],sam:1}, {k:"boxes", b:[592,212,64,44]}, {k:"boxes", b:[604,330,44,36],small:1}, plant(470,220,1),
+    pod(100,540,{sit:[0,2],ch:["#8f929c","#e88ca0","#e88ca0","#8f929c"]}), pod(420,540,{mine:1,sit:[0],v:1,ch:["#3f9aa8","#e88ca0","#e88ca0","#c9b3a4"]}),
+    {k:"glass", b:[806,130,10,262]}, {k:"glass", b:[1104,130,10,262]}, {k:"glass", b:[1084,548,10,288]},
+    {k:"counter", b:[834,124,150,34]}, {k:"cooler", b:[1006,126,30,28]}, {k:"cooler", b:[1050,126,30,28]},
+    {k:"couch", b:[828,226,48,106],r:Math.PI/2,q:"#f08f92",q2:"#f7a9a8"}, {k:"couch", b:[1042,226,48,106],r:-Math.PI/2,q:"#f0c53c",q2:"#f7d766",cu:"#e0693f"}, {k:"couch", b:[936,346,96,46],r:Math.PI,q:"#ef7f35",q2:"#f7994f"},
+    {k:"round", b:[936,234,72,72]}, {k:"meet", b:[1196,196,142,160]}, {k:"wboard", b:[1200,126,130,24]},
+    {k:"it", b:[852,510,166,78],it:1}, {k:"rack", b:[1028,552,44,36]},
+    {k:"couch", b:[866,782,150,44],r:Math.PI,q:"#efe4d2",q2:"#fbf3e6",cu:"#e0a878"}, {k:"couch", b:[1026,652,46,110],r:-Math.PI/2,q:"#efe4d2",q2:"#fbf3e6"},
+    desk(1164,600,{mon:1,stuff:"files",boss:1}), {k:"side", b:[1356,470,36,110],flip:1}, {k:"side", b:[1120,806,200,24],low:1},
+    {k:"cabinet", b:[236,126,186,30]}, {k:"bins", b:[676,126,80,30]}, {k:"printer", b:[8,330,58,44]}, {k:"side", b:[8,392,34,110]}, {k:"boxes", b:[8,520,64,44]}, {k:"side", b:[70,806,260,24],low:1},
+    plant(30,166,1.3), plant(1372,166,1.3), plant(784,178,1.3), plant(784,392,1.2), plant(1372,404,1.2), plant(30,816,1.3), plant(1372,816,1.3), plant(846,700,1.2), plant(1058,812,1.1), plant(372,470,1)
+  ];
+  /* tapis patchwork et noms des zones */
+  const RUGS = [
+    {b:[80,190,260,262],fr:"Achats",en:"Purchasing",t:[300,440]}, {b:[400,190,260,222],fr:"Échantillons",en:"Samples",t:[530,404]},
+    {b:[80,524,260,222],fr:"Supply",en:"Supply",t:[210,740]}, {b:[400,524,320,222],fr:"Ton bureau",en:"Your desk",t:[560,740]},
+    {b:[826,206,264,190],fr:"Pause café",en:"Coffee break",t:[868,384]}, {b:[834,606,238,220],fr:"Coin IT",en:"IT corner",t:[910,632]}, {b:[1118,572,262,210],fr:"Direction",en:"Director",t:[1300,690]}
   ];
   const free = (x,y)=>{
     if (x < 22 || x > W-22 || y < WALL+16 || y > H-14) return false;
@@ -1838,9 +2158,10 @@ const MAP = (()=>{
     return true;
   };
   /* ---- état ---- */
-  let raf = 0, last = 0, cw = 0, ch = 0, VW = 780, VH = 440, cam = {x:0,y:0}, keys = {}, joy = null, path = null, goalNpc = null, near = null, talk = null, seen = {}, stepT = 0;
+  let raf = 0, last = 0, cw = 0, ch = 0, VW = 780, VH = 440, cam = {x:0,y:0}, keys = {}, joy = null, path = null, goalNpc = null, near = null, talk = null, seen = {}, stuck = 0;
   const done3 = ()=>TEAM.every(k=>seen[k]);
-  const mustTour = ()=>round() === 0 && !done3();
+  const stage = ()=>seen.mission ? 3 : !seen.brief ? 0 : done3() ? 2 : 1;   // étape de la quête
+  const mustTour = ()=>round() === 0 && !seen.mission;
 
   /* ---- dessin : outils ---- */
   function rr(c,x,y,w,h,r,fill,lw=2,st=INK){ c.beginPath(); c.roundRect(x,y,w,h,r); if (fill){ c.fillStyle = fill; c.fill(); } if (lw){ c.lineWidth = lw; c.strokeStyle = st; c.stroke(); } }
@@ -1849,6 +2170,8 @@ const MAP = (()=>{
 
   /* ---- personnage vu de 3/4 haut ---- */
   function person(c, L, x, y, dir, ph, moving, tm){
+    const key = Object.keys(LOOK).find(k=>LOOK[k] === L), im = SHEET[key];
+    if (im){ el(c,x,y,17,6,"#7a4a3033"); const v = {down:0,left:2,right:2,up:3}[dir]; c.save(); c.translate(x,y-(moving ? Math.abs(Math.cos(ph))*2.5 : 0)); if (dir === "right") c.scale(-1,1); c.rotate(moving ? Math.sin(ph)*.05 : 0); c.drawImage(im,v*320,0,320,512,-29,-91,58,92.8); c.restore(); return; }
     const sw = moving ? Math.sin(ph) : 0, bob = moving ? Math.abs(Math.cos(ph))*1.8 : Math.sin(tm/520+x)*.7;
     el(c,x,y,17,6,"#7a4a3033");
     c.save(); c.translate(x,y); if (dir === "left") c.scale(-1,1);
@@ -1870,7 +2193,7 @@ const MAP = (()=>{
       if (L.gold){ c.beginPath(); c.arc(k,-41,4.6,.2,2.9); c.lineWidth = 1.6; c.strokeStyle = "#e9b949"; c.stroke(); el(c,k,-34.5,1.8,2.2,"#e9b949"); }
     }
     if (side) arm(0,sw*.6);
-    if (L.laptop && !up) rr(c,side?2:-13,-34,15,11,2,"#c9cbd3",1.5);
+    if ((L.laptop || L.folder) && !up) rr(c,side?2:-15,-34,L.folder?11:15,L.folder?15:11,2,L.folder||"#c9cbd3",1.5);
     /* tête */
     const hy = -57, H1 = L.hair;
     if (L.style === "long") rr(c,up||!side?-17:-18,hy-13,up||!side?34:25,38,14,H1);
@@ -1884,10 +2207,12 @@ const MAP = (()=>{
       const k = side ? 1 : 0;
       if (L.style === "bob"){ c.moveTo(k-15.5,hy+1); c.bezierCurveTo(k-17,hy-20,k+17,hy-20,k+15.5,hy-2); c.quadraticCurveTo(k,hy-7,k-15.5,hy+1); if (side){ c.lineTo(-15,hy+12); c.lineTo(-5,hy+12); c.lineTo(-5,hy-5); } }
       else if (L.style === "long"){ c.moveTo(k-15.5,hy+7); c.bezierCurveTo(k-18,hy-20,k+18,hy-20,k+15.5,hy+6); c.quadraticCurveTo(k+13,hy-6,k+2,hy-11); c.quadraticCurveTo(k-11,hy-6,k-15.5,hy+7); }
-      else { c.moveTo(k-15.5,hy-1); c.bezierCurveTo(k-17,hy-20,k+17,hy-20,k+15.5,hy-2); c.quadraticCurveTo(k+11,hy-9,k,hy-9); c.quadraticCurveTo(k-11,hy-9,k-15.5,hy-1); if (side){ c.lineTo(-13,hy+7); c.lineTo(-7,hy+2); c.lineTo(-6,hy-7); } }
-      c.closePath(); c.fill(); c.stroke();
-      if (L.beard){ c.beginPath(); c.moveTo(k-13,hy+3); c.quadraticCurveTo(k-12,hy+17,k+1,hy+17); c.quadraticCurveTo(k+13,hy+16,k+13.5,hy+3); c.quadraticCurveTo(k+7,hy+6,k+(side?3:0),hy+5); c.quadraticCurveTo(k-7,hy+6,k-13,hy+3); c.fillStyle = L.beard; c.fill(); c.stroke(); }
+      else if (L.style !== "bald"){ c.moveTo(k-15.5,hy-1); c.bezierCurveTo(k-17,hy-20,k+17,hy-20,k+15.5,hy-2); c.quadraticCurveTo(k+11,hy-9,k,hy-9); c.quadraticCurveTo(k-11,hy-9,k-15.5,hy-1); if (side){ c.lineTo(-13,hy+7); c.lineTo(-7,hy+2); c.lineTo(-6,hy-7); } }
+      if (L.style !== "bald"){ c.closePath(); c.fill(); c.stroke(); } else { el(c,k-5,hy-9,3.5,2,"#ffffff55"); }
+      if (L.fringe){ c.beginPath(); c.moveTo(k-13,hy-3); c.quadraticCurveTo(k-12,hy-13,k,hy-12.5); c.quadraticCurveTo(k+12,hy-13,k+13.5,hy-3); c.quadraticCurveTo(k+5,hy-6,k,hy-4); c.quadraticCurveTo(k-6,hy-6,k-13,hy-3); c.fill(); }
+      if (L.beard){ c.beginPath(); c.moveTo(k-13,hy+3); c.quadraticCurveTo(k-12,hy+17,k+1,hy+17); c.quadraticCurveTo(k+13,hy+16,k+13.5,hy+3); c.quadraticCurveTo(k+7,hy+6,k+(side?3:0),hy+5); c.quadraticCurveTo(k-7,hy+6,k-13,hy+3); c.fillStyle = L.beard; c.globalAlpha = .5; c.fill(); c.globalAlpha = 1; }
       /* visage */
+      if (L.brows) (side ? [4,11] : [-5.5,5.5]).forEach(e=>{ c.beginPath(); c.moveTo(e-3,hy-4); c.lineTo(e+3,hy-4.6); c.lineWidth = 2; c.strokeStyle = L.brows; c.stroke(); }); c.strokeStyle = INK;
       const ex = side ? [4,11] : [-5.5,5.5], blink = (tm+x*37)%3600 < 130;
       ex.forEach(e=>{ if (blink){ c.beginPath(); c.moveTo(e-2,hy+1); c.lineTo(e+2,hy+1); c.lineWidth = 1.6; c.stroke(); } else { el(c,e,hy+1,1.9,2.7,"#2d1d1d"); el(c,e+.6,hy,.7,.8,"#fff"); } });
       if (L.glasses) ex.forEach(e=>rr(c,e-4.6,hy-3.6,9.2,8.6,2.6,"#ffffff55",2,"#17151b"));
@@ -1904,10 +2229,10 @@ const MAP = (()=>{
     if (o.k === "desk"){
       const z = 30, t0 = y-z;
       /* fauteuil derrière le bureau */
-      rr(c,x+w/2-19,t0-24,38,34,12,o.mine?"#f08fb5":"#f0a878"); 
+      rr(c,x+w/2-19,t0-24,38,34,12,o.mine?"#f08fb5":o.boss?"#7d5a94":"#f0a878"); 
       rr(c,x+4,y+h-z,w-8,z,3,"#a9cdb3"); rr(c,x+10,y+h-z+6,34,9,2,"#bfdcc6",1.4); rr(c,x+10,y+h-z+17,34,9,2,"#bfdcc6",1.4);
       rr(c,x+w-44,y+h-z+6,34,9,2,"#bfdcc6",1.4); rr(c,x+w-44,y+h-z+17,34,9,2,"#bfdcc6",1.4);
-      rr(c,x-2,t0,w+4,h,6,o.mine?"#fff1f6":"#fff7ec");
+      rr(c,x-2,t0,w+4,h,6,o.mine?"#fff1f6":o.boss?"#e3bd92":"#fff7ec");
       const n = o.mon || 0;
       for (let i=0;i<n;i++){ const mx = x+w/2+(n===2?(i?32:-32):0);
         rr(c,mx-8,t0+12,16,12,3,"#d9c9bd",1.6); rr(c,mx-26,t0-20,52,35,5,"#fff9f2"); rr(c,mx-21,t0-15,42,24,2,o.it?"#253148":"#bfe0f5",1.2);
@@ -1939,7 +2264,12 @@ const MAP = (()=>{
     } else if (o.k === "boxes"){
       const b = (bx,by,s)=>{ rr(c,bx,by-s,s,s,2,"#dca772"); rr(c,bx+s*.4,by-s,s*.2,s,0,"#f0cfa0",0); };
       if (o.small) b(x+6,y+h,38); else { b(x,y+h,34); b(x+33,y+h,31); b(x+14,y+h-34,32); }
-    } else if (o.k === "board"){
+    } else if (o.k === "pod"){ [x+18,x+w-18].forEach(X=>[y+44,y+h-50].forEach(Y=>rr(c,X-15,Y-16,30,32,9,"#e7a3bd"))); rr(c,x+36,y-22,w-72,h,5,"#e3b47c"); rr(c,x+36,y+h-22,w-72,22,3,"#c9ccd3"); c.beginPath(); c.moveTo(x+w/2,y-22); c.lineTo(x+w/2,y+h-22); c.moveTo(x+36,y+h/2-22); c.lineTo(x+w-36,y+h/2-22); c.stroke(); [[0,0],[1,0],[0,1],[1,1]].forEach(([a,b])=>rr(c,x+50+a*(w-140),y+b*h/2,40,26,4,"#bfe0f5"));
+    } else if (o.k === "glass") rr(c,x,y-50,w,h+50,3,"#cfe6f299",2,"#a7aebb");
+    else if (o.k === "couch") { rr(c,x,y-20,w,h+20,12,o.q); rr(c,x+9,y-8,w-18,h,8,o.q2); }
+    else if (o.k === "round") el(c,x+w/2,y+h/2-16,w/2,w/2*.8,"#e3b47c",2);
+    else if (["meet","it","counter2","cabinet","cooler","bins","side","wboard"].includes(o.k)) rr(c,x,y-26,w,h+26,6,{meet:"#e3b47c",it:"#e3b47c",cabinet:"#c5c9d1",cooler:"#dcecf8",bins:"#6fbf8f",side:"#c9a27e",wboard:"#fff"}[o.k]);
+    else if (o.k === "board"){
       rr(c,x-6,y-60,20,h+50,4,"#fff"); c.fillStyle = "#e2557a"; c.fillRect(x,y-44,8,20); c.fillStyle = "#3b82c4"; c.fillRect(x,y-14,8,34);
     } else if (o.k === "sofa"){
       rr(c,x,y-32,w,h+20,12,"#ee9bb9"); rr(c,x+14,y-8,w/2-16,h-2,8,"#f9c2dc"); rr(c,x+w/2+2,y-8,w/2-16,h-2,8,"#f9c2dc"); rr(c,x-6,y-14,20,h+14,9,"#e985aa"); rr(c,x+w-14,y-14,20,h+14,9,"#e985aa");
@@ -1953,39 +2283,45 @@ const MAP = (()=>{
     c.fillStyle = "#f5dcbf"; c.fillRect(0,0,W,H);
     c.strokeStyle = "#e9c8a2"; c.lineWidth = 1.5;
     for (let y=WALL;y<H;y+=32){ c.beginPath(); c.moveTo(0,y); c.lineTo(W,y); c.stroke(); for (let x=((y/32|0)%2)*70;x<W;x+=140){ c.beginPath(); c.moveTo(x,y); c.lineTo(x,y+32); c.stroke(); } }
-    /* tapis */
-    el(c,618,500,170,76,"#f9c2dc",4,"#f2a3c5"); el(c,618,500,146,60,null,2,"#ffffffaa");
-    rr(c,80,590,290,170,22,"#cfe3d3",4,"#a9cdb3"); rr(c,900,600,350,220,18,"#d5e2f2",4,"#afc7e2"); rr(c,890,346,360,150,18,"#f9e3b4",4,"#eecb83"); rr(c,130,196,400,160,18,"#fbe9ee",4,"#f4c8d6");
-    /* lumière des fenêtres */
-    c.fillStyle = "#fff6d05e"; [170,290].forEach(x=>{ c.beginPath(); c.moveTo(x,WALL); c.lineTo(x+86,WALL); c.lineTo(x+190,WALL+250); c.lineTo(x+80,WALL+250); c.fill(); });
-    /* mur */
-    c.fillStyle = "#fdebd3"; c.fillRect(0,0,W,WALL); c.fillStyle = "#c98f6f"; c.fillRect(0,WALL-9,W,9); c.fillStyle = "#f6d9b6"; c.fillRect(0,0,W,8);
-    [170,290].forEach(x=>{ rr(c,x,20,90,80,4,"#bfe3f3",5,"#c98f6f"); c.fillStyle = "#e6f5fb"; c.beginPath(); c.moveTo(x+12,97); c.lineTo(x+40,23); c.lineTo(x+56,23); c.lineTo(x+28,97); c.fill(); c.fillStyle = "#9fcbe0"; c.fillRect(x+8,74,16,24); c.fillRect(x+28,62,14,36); c.fillRect(x+60,70,20,28); c.fillStyle = "#c98f6f"; c.fillRect(x+43,20,5,80); });
-    /* ascenseur */
-    rr(c,604,24,104,WALL-24,4,"#b9b5bf"); rr(c,612,34,44,WALL-34,2,"#dedbe3",1.6); rr(c,656,34,44,WALL-34,2,"#dedbe3",1.6); rr(c,640,11,32,12,3,"#3d3556",1.5); c.fillStyle = "#ff8ab3"; c.font = "800 10px Nunito,sans-serif"; c.textAlign = "center"; c.fillText("3",656,21);
-    /* banderole */
-    c.save(); c.translate(1194,58); c.rotate(-.03); rr(c,-52,-24,104,46,4,"#fff"); c.font = "800 15px Grandstander,cursive"; c.fillStyle = "#e2557a"; c.fillText(LANG==="en"?"Welcome":"Bienvenue",0,-5); c.fillStyle = "#3b82c4"; c.fillText("Rachel !",0,14); c.restore();
-    /* noms des zones */
-    c.font = "800 19px Grandstander,cursive"; c.textAlign = "center";
-    [[LANG==="en"?"Purchasing":"Achats",330,346,"#d56c92"],["Supply",1070,486,"#b98320"],["IT",1100,808,"#4d7db3"],[LANG==="en"?"Meetings":"Réunion",225,750,"#5c9270"]].forEach(([s,x,y,q])=>{ c.fillStyle = q; c.fillText(s,x,y); });
+    RUGS.forEach((R,ri)=>{ const [x,y,w,h] = R.b; rr(c,x,y,w,h,8,["#f8d5d9","#dcebf0","#f6e8c4","#f9c2dc","#f9dcc8","#d5e2f2","#e4d8ee"][ri],3,"#ffffff"); c.font = "800 19px Grandstander,cursive"; c.textAlign = "center"; c.fillStyle = "#8a5638"; c.fillText(LANG === "en" ? R.en : R.fr,R.t[0],R.t[1]); });
+    c.fillStyle = "#fdf3e4"; c.fillRect(0,0,W,WALL); c.fillStyle = "#e3d5c3"; c.fillRect(0,WALL-9,W,9); [150,405,620,920,1250].forEach(x=>rr(c,x-60,22,120,74,4,"#bfe3f3",5,"#ffffff"));
     baseLang = LANG; return c0;
   }
 
+  /* ---- 3D dès qu'elle est prête, sinon 2D ---- */
+  let R3 = null, no3D = false;
+  function get3D(){
+    if (R3 || no3D || !window.THREE) return R3;
+    try{ R3 = makeWorld3D($("map3"), {W,H,WALL,ITEMS,NPC,LOOK,RUGS,me}); $("map3").hidden = false; $("map3").addEventListener("webglcontextlost", ()=>{ R3 = null; no3D = true; $("map3").hidden = true; }); size(); }catch(e){ console.warn("3D indisponible", e); no3D = true; R3 = null; $("map3").hidden = true; }
+    return R3;
+  }
+  function draw3(tm){
+    const d = cv.width/cw; R3.render(tm, {talking:!!talk, big:talk && !$("mFace").hidden, near});
+    g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,cw,ch); g.textAlign = "center"; g.lineJoin = "round";
+    if (path && path.length){ const p = path[path.length-1], q = R3.project(p.x,1,p.y), s = 1+Math.sin(tm/160)*.15; g.globalAlpha = .9; el(g,q.x,q.y,15*s,9*s,null,3.5,"#fff"); g.globalAlpha = 1; }
+    NPC.forEach(n=>{ const q = R3.project(n.x,0,n.y+14); g.font = "800 13px Nunito,sans-serif"; const s = tr(CHARS[n.id].name).split(" ·")[0]+(seen[n.id] && TEAM.includes(n.id) ? " ✓":""), w = g.measureText(s).width+18; g.beginPath(); g.roundRect(q.x-w/2,q.y+3,w,20,10); g.fillStyle = "#fffaf0e8"; g.fill(); g.fillStyle = "#7a5240"; g.fillText(s,q.x,q.y+17.5); });
+    if (!talk) targets().forEach(p=>{
+      const q = R3.project(p.x,p.s === "♥" ? 100 : 100,p.y+(p.s === "♥" ? 118 : 92)), m = 24, x = Math.max(m,Math.min(cw-m,q.x)), y = Math.max(cw < 560 ? 84 : 74,Math.min(cw < 560 ? ch-m : ch-130,q.y)), out = Math.abs(x-q.x)+Math.abs(y-q.y) > 30;
+      if (out){ const a = Math.atan2(q.y-y,q.x-x); g.save(); g.translate(x,y); g.rotate(a); g.beginPath(); g.moveTo(26,0); g.lineTo(13,-10); g.lineTo(13,10); g.closePath(); g.fillStyle = p.c; g.fill(); g.restore(); }
+      const yy = y+(out?0:Math.sin(tm/260)*4); el(g,x,yy,15,15,"#fff",3.5,p.c); g.fillStyle = p.c; if (p.s === "♥") heart(g,x,yy,7.5,p.c); else { g.font = "800 20px Nunito,sans-serif"; g.fillText(p.s,x,yy+7); }
+    });
+  }
   /* ---- boucle ---- */
   function size(){
     const r = cv.getBoundingClientRect(); if (!r.width) return;
     const d = Math.min(2, window.devicePixelRatio || 1); cw = r.width; ch = r.height; cv.width = Math.round(cw*d); cv.height = Math.round(ch*d);
-    VW = cw < 560 && ch > cw*.8 ? 450 : 780; VH = VW*ch/cw;
+    VW = cw < 560 && ch > cw*.8 ? 450 : 780; VH = VW*ch/cw; if (R3) R3.size(cw,ch);
   }
   function targets(){
     const a = [];
-    NPC.forEach(n=>{ if (TEAM.includes(n.id) && !seen[n.id]) a.push({x:n.x,y:n.y-92,c:"#e2557a",s:"!"}); if (n.id === "noah" && round() > 0 && !seen.noah) a.push({x:n.x,y:n.y-96,c:"#2e9e4f",s:"?"}); });
+    NPC.forEach(n=>{ if (TEAM.includes(n.id) && !seen[n.id] && stage() > 0) a.push({x:n.x,y:n.y-92,c:"#e2557a",s:"!"}); if (n.id === "georges" && (stage() === 0 || stage() === 2)) a.push({x:n.x,y:n.y-92,c:"#8a5fa3",s:"!"}); if (n.id === "noah" && round() > 0 && !seen.noah) a.push({x:n.x,y:n.y-96,c:"#2e9e4f",s:"?"}); });
     if (!mustTour()) a.push({x:DESK.x,y:DESK.y-118,c:"#d2508c",s:"♥"});
     return a;
   }
   function draw(tm){
+    if (get3D()) return draw3(tm);
     const k = cv.width/VW, ty = talk && cw > 640 ? VH*.16 : 0;
-    const cx = Math.max(0,Math.min(W-VW,me.x-VW/2)), cy = Math.max(0,Math.min(H-VH+ty*1.6,me.y-30-VH/2+ty));
+    const big = talk && !$("mFace").hidden, tx = big ? VW*(cw > 640 ? .12 : .2) : 0, cx = Math.max(big?-tx*2:0,Math.min(W-VW,me.x-VW/2-tx)), cy = Math.max(0,Math.min(H-VH+ty*1.6,me.y-30-VH/2+ty));
     cam.x += (cx-cam.x)*.14; cam.y += (cy-cam.y)*.14;
     g.setTransform(k,0,0,k,-cam.x*k,-cam.y*k);
     g.fillStyle = "#e9c8a2"; g.fillRect(cam.x,cam.y,VW,VH);
@@ -2020,14 +2356,17 @@ const MAP = (()=>{
     }
     const len = Math.hypot(dx,dy); me.moving = false;
     if (len > .15){
-      const sp = 190*dt*(joy ? Math.min(1,len) : 1), nx = dx/len*sp, ny = dy/len*sp, ox = me.x, oy = me.y;
+      const sp = path ? Math.min(len, 190*dt) : 190*dt*(joy ? Math.min(1,len) : 1), nx = dx/len*sp, ny = dy/len*sp, ox = me.x, oy = me.y;
       if (free(me.x+nx,me.y)) me.x += nx; if (free(me.x,me.y+ny)) me.y += ny;
       const mv = Math.hypot(me.x-ox,me.y-oy);
       me.dir = Math.abs(dx) > Math.abs(dy)*1.05 ? (dx>0?"right":"left") : (dy>0?"down":"up");
-      if (mv > .2){ me.moving = true; me.ph += dt*11; } else if (path) path = null;
+      if (mv > .2){ me.moving = true; me.ang = Math.atan2(dx,dy); me.ph += dt*11; stuck = 0; }
+      else if (path){ /* coincée contre un meuble : on recalcule le trajet */
+        const g0 = path[path.length-1]; stuck++; path = stuck > 4 ? null : goalNpc && goalNpc !== "desk" ? (n=>route(n.x,n.y,54))(NPC.find(n=>n.id === goalNpc)) : route(g0.x,g0.y);
+      }
     }
     /* qui est à côté ? */
-    let best = null, bd = 64;
+    let best = null, bd = 72;
     NPC.forEach(n=>{ const d = Math.hypot(n.x-me.x,(n.y-me.y)*1.15); if (d < bd){ bd = d; best = n; } });
     const dd = Math.hypot(DESK.x-me.x,DESK.y-me.y); if (dd < 44 && dd < bd) best = {id:"desk"};
     if ((best && best.id) !== (near && near.id)){ near = best; btn(); }
@@ -2037,28 +2376,30 @@ const MAP = (()=>{
   function btn(){ const b = $("mAct"); b.hidden = !near; if (near) b.textContent = near.id === "desk" ? t("mSit") : `${t("mTalk")} · ${tr(CHARS[near.id].name).split(" ·")[0]}`; }
 
   /* ---- trajet au doigt ou à la souris ---- */
+  /* on garde un peu de marge autour des meubles pour ne pas accrocher les coins */
+  const roomy = (x,y)=>free(x-6,y) && free(x+6,y) && free(x,y-5) && free(x,y+5);
   function route(tx,ty,ok){
     const C = 16, nx = W/C|0, ny = H/C|0, id = (a,b)=>b*nx+a, P = (a,b)=>[a*C+8,b*C+8], prev = new Int32Array(nx*ny).fill(-2), D = new Float32Array(nx*ny).fill(1e9);
-    const F = new Uint8Array(nx*ny); for (let b=0;b<ny;b++) for (let a=0;a<nx;a++) F[id(a,b)] = free(...P(a,b)) ? 1 : 0;
+    const F = new Uint8Array(nx*ny); for (let b=0;b<ny;b++) for (let a=0;a<nx;a++) F[id(a,b)] = roomy(...P(a,b)) ? 1 : 0;
     let s = -1, sb = 1e9; for (let i=0;i<F.length;i++) if (F[i]){ const p = P(i%nx,i/nx|0), d = Math.hypot(p[0]-me.x,p[1]-me.y); if (d < sb){ sb = d; s = i; } }
     if (s < 0) return null;
     const q = [s]; prev[s] = -1; D[s] = 0; let hit = s, hd = 1e9;
     for (let h=0;h<q.length;h++){ const i = q[h], a = i%nx, b = i/nx|0;
       for (let u=-1;u<2;u++) for (let v=-1;v<2;v++){ const A = a+u, B = b+v; if ((!u&&!v)||A<0||B<0||A>=nx||B>=ny) continue; const j = id(A,B); if (!F[j] || !F[id(A,b)] || !F[id(a,B)]) continue; const d = D[i]+(u&&v?1.414:1); if (d < D[j]-.01){ D[j] = d; prev[j] = i; q.push(j); } } }
-    for (let i=0;i<F.length;i++) if (prev[i] !== -2){ const p = P(i%nx,i/nx|0), d = Math.hypot(p[0]-tx,(p[1]-ty)*1.15), sc = ok ? (d < ok ? D[i]*.01 : 1000+d) : d*100+D[i]*.01; if (sc < hd){ hd = sc; hit = i; } }
+    for (let i=0;i<F.length;i++) if (prev[i] !== -2){ const p = P(i%nx,i/nx|0), d = Math.hypot(p[0]-tx,(p[1]-ty)*1.15), sc = ok ? (d < ok ? D[i]*.01+(p[1] > ty+12 && Math.abs(p[0]-tx) < 30 ? 2 : 0) : 1000+d) : d*100+D[i]*.01; if (sc < hd){ hd = sc; hit = i; } }
     const r = []; for (let i=hit;i>=0;i=prev[i]){ const p = P(i%nx,i/nx|0); r.unshift({x:p[0],y:p[1]}); }
     /* on lisse le trajet en ligne droite quand c'est possible */
-    const see = (A,B)=>{ const n = Math.ceil(Math.hypot(A.x-B.x,A.y-B.y)/5); for (let i=1;i<=n;i++) if (!free(A.x+(B.x-A.x)*i/n,A.y+(B.y-A.y)*i/n)) return false; return true; };
+    const see = (A,B)=>{ const n = Math.ceil(Math.hypot(A.x-B.x,A.y-B.y)/5); for (let i=1;i<=n;i++) if (!roomy(A.x+(B.x-A.x)*i/n,A.y+(B.y-A.y)*i/n)) return false; return true; };
     const out = []; let cur = {x:me.x,y:me.y}, i = 0; while (i < r.length){ let j = r.length-1; while (j > i && !see(cur,r[j])) j--; out.push(r[j]); cur = r[j]; i = j+1; }
     return out;
   }
   cv.addEventListener("pointerdown", e=>{
     if (talk) return; cv.focus({preventScroll:true});
-    const r = cv.getBoundingClientRect(), x = cam.x+(e.clientX-r.left)/r.width*VW, y = cam.y+(e.clientY-r.top)/r.height*VH;
-    const n = NPC.find(n=>Math.abs(x-n.x) < 28 && y > n.y-86 && y < n.y+22);
+    const r = cv.getBoundingClientRect(), px = e.clientX-r.left, py = e.clientY-r.top, P = R3 ? R3.pick(px,py) : {x:cam.x+px/r.width*VW, y:cam.y+py/r.height*VH}, x = P.x, y = P.y;
+    const n = R3 ? NPC.find(n=>{ const a = R3.project(n.x,0,n.y), b = R3.project(n.x,88,n.y); return Math.abs(px-a.x) < 30 && py > b.y-6 && py < a.y+26; }) : NPC.find(n=>Math.abs(x-n.x) < 28 && y > n.y-86 && y < n.y+22);
     goalNpc = n ? n.id : null;
     if (n) path = route(n.x,n.y,54);
-    else if (x > 535 && x < 700 && y > 385 && y < 535){ goalNpc = "desk"; path = route(DESK.x,DESK.y); }
+    else if (x > 575 && x < 700 && y > 520 && y < 645){ goalNpc = "desk"; path = route(DESK.x,DESK.y); }
     else path = route(x,y);
   });
   const J = $("mJoy"), jk = J.firstElementChild;
@@ -2078,17 +2419,18 @@ const MAP = (()=>{
   /* ---- dialogues ---- */
   function say(lines, end){ talk = {lines, i:0, end}; keys = {}; ju(); path = null; $("stage").classList.remove("walking"); refresh(); $("next").focus({preventScroll:true}); }
   function refresh(){
-    $("mNotes").textContent = `${t("mNotes")} (${(S.notes||[]).length})`; btn();
+    $("mNotes").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3M4 7h3M4 12h3M4 17h3"/></svg><span>${t("mNotes").toUpperCase()}</span>${(S.notes||[]).length ? `<b>${S.notes.length}</b>` : ""}`; btn();
     const n = TEAM.filter(k=>seen[k]).length;
-    $("mGoal").textContent = done3() ? t("mGoalDesk") : tr(round() ? UI.mGoalOpt : UI.mGoal)(n);
+    const g0 = stage(); $("mGoal").textContent = g0 === 3 ? t("mGoalDesk") : g0 === 1 ? tr(UI.mGoal1)(n) : t("mGoal"+g0);
     $("choices").innerHTML = "";
     const L = talk && talk.lines[talk.i], f = L && CHARS[L[0]].face;
     $("mFace").hidden = !f; if (f && $("mFaceImg").getAttribute("src") !== f) $("mFaceImg").src = f;
     if (!L) return;
-    show(L[0], typeof L[1] === "function" ? L[1]() : tr(L[1])); $("next").textContent = t("next"); $("next").hidden = false;
+    show(L[0], typeof L[1] === "function" ? L[1]() : tr(L[1])); $("next").textContent = t("next"); $("next").hidden = !!L[2];
+    if (L[2]) L[2].forEach(o=>{ const b = document.createElement("button"); b.className = "choice"; b.textContent = tr(o.t); b.onclick = o.fn; $("choices").appendChild(b); });
   }
   function next(){
-    if (!talk) return;
+    if (!talk || talk.lines[talk.i][2]) return;
     if (++talk.i < talk.lines.length) return refresh();
     const end = talk.end; talk = null; $("stage").classList.add("walking"); cv.focus({preventScroll:true}); refresh(); if (end) end();
   }
@@ -2096,6 +2438,15 @@ const MAP = (()=>{
     if (!near || talk) return;
     const id = near.id, r = round();
     if (id === "desk" || (id === "henri" && !mustTour())) return mustTour() ? say([["rachele",UI.mNotYet]]) : sit();
+    if (id === "georges"){
+      const M = MISSIONS[r], L = ([fr,en])=>({fr,en}), st = stage(), first = [["georges",L(M.brief)]];
+      if (st === 3) return say([["georges",UI.mDone]]);
+      if (st === 1) return say([["georges",UI.mWait]]);
+      if (st === 0 && !done3()) return say(first, ()=>{ seen.brief = true; sfx("mail"); refresh(); });
+      const answer = good => { talk.lines.push(["georges",L(good ? M.ok : M.no)]); talk.i++; seen.brief = seen.mission = true; sfx(good ? "win" : "bad"); if (good) changePerf(10); refresh(); $("next").focus({preventScroll:true}); };
+      const opts = shuffle(M.o.map((o,i)=>({t:L(o), fn:()=>answer(i === 0)})));
+      return say([...(st === 0 ? first : []), ["georges",L(M.ask),opts]]);
+    }
     if (id === "henri") return say([["henri",UI.mHenri]]);
     if (id === "noah") return r === 0 ? say([["noah",UI.mNoah1]]) : say([["noah",()=>tr(UI.mNoah)(r+1)]], ()=>{ seen.noah = true; openSheet(r, ()=>{ refresh(); cv.focus({preventScroll:true}); }); });
     say(TIPS[r][id].map(([fr,en])=>[id,{fr,en}]), ()=>{
@@ -2105,21 +2456,22 @@ const MAP = (()=>{
   }
   $("mAct").onclick = act;
   $("mNotes").onclick = ()=>fillFiche(t("mNotes"), t("mNotesSub"), (S.notes||[]).length ? S.notes : [UI.mNoNotes], ()=>cv.focus({preventScroll:true}));
-  function sit(){ leave(); setExp("rachele","neutre"); $("next").textContent = t("next"); advance(); }
+  /* on reprend la discussion exactement là où on l'avait laissée */
+  function sit(){ leave(); setExp("rachele","neutre"); $("next").textContent = t("next"); render(); }
 
   function enter(){
-    clearNotifs(); S.map = true; seen = {}; near = null; keys = {}; joy = null; path = null; goalNpc = null; talk = null;
-    Object.assign(me, {x:DESK.x, y:round() ? 548 : 570, dir:"down", moving:false});
+    clearNotifs(); S.map = true; S.seenBy = S.seenBy || {}; seen = S.seenBy[round()] = S.seenBy[round()] || {}; near = null; keys = {}; joy = null; path = null; goalNpc = null; talk = null;
+    Object.assign(me, round() ? {x:DESK.x+26, y:DESK.y, dir:"down", moving:false} : {x:742, y:796, dir:"up", moving:false});
     $("mapwrap").hidden = false; $("stage").classList.add("mapping","walking"); size();
     cam.x = Math.max(0,Math.min(W-VW,me.x-VW/2)); cam.y = Math.max(0,Math.min(H-VH,me.y-30-VH/2));
-    cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick);
+    delete me.ang; if (R3) R3.jump(); cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick);
     say([["narr", round() ? ()=>tr(UI.mPause)(round()+1) : UI.mIntro]]);
   }
   function leave(){ if (S) S.map = false; talk = null; cancelAnimationFrame(raf); $("mapwrap").hidden = true; $("stage").classList.remove("mapping","walking"); }
   new ResizeObserver(()=>{ if (S && S.map) size(); }).observe(cv);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ base = null; });
   const tap = id=>{ const n = id === "desk" ? DESK : NPC.find(n=>n.id===id); goalNpc = id; path = route(n.x,n.y,id === "desk" ? 0 : 54); };
-  return {enter, leave, next, refresh, tap, me, NPC, DESK, free, act:()=>act(), near:()=>near};
+  return {get world(){ return R3; }, enter, leave, next, refresh, tap, me, NPC, DESK, free, act:()=>act(), near:()=>near};
 })();
 
 function newGame(){ stopLoops(); stopAmbience(); stopGroupLaugh(); reset(); ficheCb = null; S.node = "f0"; MAP.enter(); }   // la partie commence dans l'open space
