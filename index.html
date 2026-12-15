@@ -82,10 +82,10 @@ h1 span{color:var(--rose)}
 .chip.warn{background:var(--bad);color:#fff}
 
 .stage{position:relative;width:100%;max-width:100%;border-radius:18px;overflow:hidden;background:var(--paper)}
-.scene{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#f3e3d3 url("decors/decor_bureau.jpg") center/cover no-repeat}
+.scene{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#f3e3d3 url("decor_bureau.jpg") center/cover no-repeat}
 /* écran du PC dans le décor : s'allume quand le QCM approche */
-.stage[data-scene="mail"] .scene{background-image:url("decors/decor_bureau_mail.jpg")}
-.stage[data-scene="ecran"] .scene{background-image:url("decors/decor_bureau_ecran.jpg")}
+.stage[data-scene="mail"] .scene{background-image:url("decor_bureau_mail.jpg")}
+.stage[data-scene="ecran"] .scene{background-image:url("decor_bureau_ecran.jpg")}
 .stage[data-scene="mail"] .sprite,.stage[data-scene="ecran"] .sprite{opacity:0;pointer-events:none}
 .sprite{transition:opacity .4s ease,transform .5s ease,filter .3s}
 /* zone de l'écran du PC dans le décor (cliquable quand un mail arrive) */
@@ -184,7 +184,7 @@ button{font:inherit;cursor:pointer;border:0}
 .victory img{height:100%;width:auto;max-width:none}
 @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 /* fin triste */
-.sad{position:absolute;inset:0;z-index:8;background:#3a3550 url("decors/fin_triste.jpg") 0 0/100% 100% no-repeat;animation:fadein .8s ease-out}
+.sad{position:absolute;inset:0;z-index:8;background:#3a3550 url("fin_triste.jpg") 0 0/100% 100% no-repeat;animation:fadein .8s ease-out}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .sad .poster{position:absolute;left:46.2%;top:35.5%;width:18.8%;height:42.5%;display:flex;flex-direction:column;justify-content:center;gap:6%;
   padding:2% 1.6%;text-align:center;font-family:"Special Elite","Courier New",monospace;color:#3b2a1c;transform:rotate(-1deg);
@@ -195,7 +195,7 @@ button{font:inherit;cursor:pointer;border:0}
 .sad .hit:hover{background:#ffffff22}
 .sad .hit:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .finale{position:absolute;inset:0;z-index:7;display:flex;align-items:flex-end;justify-content:flex-end;
-  background:linear-gradient(90deg,#2b2340e6 0,#2b2340b3 45%,#2b234033 100%),url("decors/decor_bureau.jpg") center/cover;animation:pop .6s ease-out}
+  background:linear-gradient(90deg,#2b2340e6 0,#2b2340b3 45%,#2b234033 100%),url("decor_bureau.jpg") center/cover;animation:pop .6s ease-out}
 .finale img{height:100%;width:auto;max-width:none;margin-right:4%}
 .finale .card{position:absolute;left:5%;top:50%;transform:translateY(-50%);max-width:44%;color:#fff;display:flex;flex-direction:column;gap:12px}
 .finale .tag{font-family:var(--f-mono);font-size:clamp(10px,1.2vw,13px);letter-spacing:.12em;color:#ffc4d3}
@@ -204,8 +204,8 @@ button{font:inherit;cursor:pointer;border:0}
 .finale .score{font-family:var(--f-mono);font-size:clamp(11px,1.3vw,14px);color:#ffc4d3}
 .finale button{align-self:flex-start;background:var(--rose);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800}
 /* écran titre : ta page en fond, des morceaux découpés animés par-dessus */
-.title{position:absolute;inset:0;z-index:9;overflow:hidden;background:#f3e3d3 url("decors/titre.jpg") 0 0/100% 100% no-repeat}
-.patch{position:absolute;background-image:url("decors/titre.jpg");background-repeat:no-repeat;pointer-events:none;
+.title{position:absolute;inset:0;z-index:9;overflow:hidden;background:#f3e3d3 url("titre.jpg") 0 0/100% 100% no-repeat}
+.patch{position:absolute;background-image:url("titre.jpg");background-repeat:no-repeat;pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
 .patch.hop{animation:hop 1.5s ease-in-out infinite;transform-origin:50% 100%}
 .patch.hop.late{animation-delay:.75s}
@@ -251,7 +251,7 @@ button{font:inherit;cursor:pointer;border:0}
 .pick:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .pick small{display:block;font-weight:600;color:#7a4a68;font-size:.82em}
 /* écran final de la fin heureuse */
-.happy{position:absolute;inset:0;z-index:8;background:#f3c27a url("fin/08_final.jpg") center/cover no-repeat;animation:fadein .8s ease-out}
+.happy{position:absolute;inset:0;z-index:8;background:#f3c27a url("08_final.jpg") center/cover no-repeat;animation:fadein .8s ease-out}
 .happy .hlogo{position:absolute;right:8%;top:1.5%;width:28%;height:auto;max-width:none;filter:drop-shadow(0 6px 14px #5a2a1a55);animation:logoin 1s .2s both cubic-bezier(.2,1.4,.4,1)}
 @keyframes logoin{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
 .happy .hbtns{position:absolute;right:4.5%;top:41%;display:flex;flex-direction:column;align-items:flex-end;gap:clamp(4px,.8vw,9px);animation:fadein .6s .9s both}
@@ -443,16 +443,16 @@ body.fs .fq{font-size:clamp(18px,2.8vh,26px)} body.fs .fa,body.fs .fx{font-size:
         <div class="lovetrack perftrack" role="meter" aria-label="Performance" aria-valuemin="0" aria-valuemax="100" id="perfMeter"><i id="perfBar"></i><b class="ltip" id="perfTip">🌟</b></div>
         <img class="xp" id="xp" alt="" hidden>
       </div>
-      <img src="rachele/rachele_neutre.png" alt="Rachel" class="art" id="racheleImg"><span class="face" id="racheleFace" hidden></span><span class="file" id="racheleFile">rachele_neutre.png</span></div>
+      <img src="rachele_neutre.png" alt="Rachel" class="art" id="racheleImg"><span class="face" id="racheleFace" hidden></span><span class="file" id="racheleFile">rachele_neutre.png</span></div>
     <div class="char sprite" id="henri">
       <div class="lovebox" id="lovebox">
         <div class="lives" id="lives" role="img" aria-label="4 cœurs sur 4"></div>
         <div class="lovetrack" role="meter" aria-label="Amour" aria-valuemin="0" aria-valuemax="100" id="loveMeter"><i id="loveBar"></i><b class="ltip" id="loveTip">💖</b></div>
       </div>
-      <img src="henri/henri_charmeur.png" alt="Mickaël" class="art" id="henriImg"><span class="face" id="henriFace" hidden></span><span class="file" id="henriFile">henri_charmeur.png</span>
+      <img src="henri_charmeur.png" alt="Mickaël" class="art" id="henriImg"><span class="face" id="henriFace" hidden></span><span class="file" id="henriFile">henri_charmeur.png</span>
     </div>
     <div class="char sprite" id="noah" hidden>
-      <img src="noah/noah_bienveillant.png" alt="Noah" class="art" id="noahImg"><span class="face" id="noahFace" hidden></span><span class="file" id="noahFile"></span>
+      <img src="noah_bienveillant.png" alt="Noah" class="art" id="noahImg"><span class="face" id="noahFace" hidden></span><span class="file" id="noahFile"></span>
     </div>
 
     <div class="prologue" id="prologue" hidden aria-label="Prologue">
@@ -475,14 +475,14 @@ body.fs .fq{font-size:clamp(18px,2.8vh,26px)} body.fs .fa,body.fs .fx{font-size:
       <button class="hit" id="sadMenu" aria-label="Retour au menu"></button>
     </div>
     <div class="happy" id="happy" hidden role="dialog" aria-label="Fin heureuse : un cœur guéri">
-      <img class="hlogo" src="fin/logo_fin.png" alt="Logistique &amp; Cœurs – Fin heureuse : un cœur guéri">
+      <img class="hlogo" src="logo_fin.png" alt="Logistique &amp; Cœurs – Fin heureuse : un cœur guéri">
       <div class="hbtns">
         <button class="hbtn again" id="happyAgain">VOULEZ-VOUS RECOMMENCER ?</button>
         <button class="hbtn menu" id="happyMenu">RETOUR AU MENU</button>
       </div>
     </div>
     <div class="finale" id="finale" hidden>
-      <img src="henri/henri_fin_parfaite.png" alt="Mickaël, chemise ouverte, souriant">
+      <img src="henri_fin_parfaite.png" alt="Mickaël, chemise ouverte, souriant">
       <div class="card">
         <span class="tag" id="finTag">FIN PARFAITE · 100 / 100</span>
         <h2>Love &amp; Colabs</h2>
@@ -491,7 +491,7 @@ body.fs .fq{font-size:clamp(18px,2.8vh,26px)} body.fs .fa,body.fs .fx{font-size:
         <button id="replay">Rejouer ↺</button>
       </div>
     </div>
-    <div class="victory" id="victory" hidden><img src="rachele/rachele_victoire.png" alt="Rachel victorieuse"></div>
+    <div class="victory" id="victory" hidden><img src="rachele_victoire.png" alt="Rachel victorieuse"></div>
     <div class="mapwrap" id="mapwrap" hidden>
       <canvas id="map" tabindex="0" aria-label="Open space : flèches pour marcher, Entrée pour parler"></canvas>
       <div class="goal" id="mGoal" aria-live="polite"></div>
@@ -874,7 +874,7 @@ function sparkle(tipId="loveTip", trackId="loveMeter"){
 }
 function xpPop(up){
   const x = $("xp"); x.hidden = true; void x.offsetWidth;
-  x.src = up ? "ui/xp_plus.png" : "ui/xp_moins.png"; x.alt = up ? "+XP" : "−XP"; x.hidden = false;
+  x.src = up ? "xp_plus.png" : "xp_moins.png"; x.alt = up ? "+XP" : "−XP"; x.hidden = false;
   clearTimeout(xpPop.t); xpPop.t = setTimeout(()=>x.hidden = true, 1500);
 }
 function bump(id){ const t=$(id); t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump"); }
@@ -921,7 +921,7 @@ function setExp(who, exp){
   $(who+"File").textContent = `${who}_${exp}.png` + (done ? "" : " · à dessiner");
   $(who+"File").classList.toggle("todo", !done);
   const img = done ? exp : (FALLBACK[who] && FALLBACK[who][exp]);
-  if (img && $(who+"Img")) $(who+"Img").src = `${who}/${who}_${img}.png`;
+  if (img && $(who+"Img")) $(who+"Img").src = `${who}_${img}.png`;
 }
 
 function show(who, text){
@@ -1154,8 +1154,8 @@ function henriComes(missed){
 }
 
 
-for (const w in DRAWN) DRAWN[w].forEach(e=>{const i=new Image(); i.src=`${w}/${w}_${e}.png`;});
-["rachele/rachele_victoire.png","henri/henri_fin_parfaite.png","decors/decor_bureau_mail.jpg","decors/decor_bureau_ecran.jpg","decors/fin_triste.jpg","ui/xp_plus.png","ui/xp_moins.png"].forEach(u=>{ new Image().src=u; });
+for (const w in DRAWN) DRAWN[w].forEach(e=>{const i=new Image(); i.src=`${w}_${e}.png`;});
+["rachele_victoire.png","henri_fin_parfaite.png","decor_bureau_mail.jpg","decor_bureau_ecran.jpg","fin_triste.jpg","xp_plus.png","xp_moins.png"].forEach(u=>{ new Image().src=u; });
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.9 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 function spawnHeart(){
@@ -1243,10 +1243,10 @@ function breath(start, dur, vol=.05, freq=900){
   src.connect(f); f.connect(g); g.connect(a.destination); src.start(start);
 }
 /* ===== Vrais sons (fichiers) ===== */
-const FILES = {talons:"sons/talons.mp3", rachele_rire:"sons/rachele_rire.mp3", coeur:"sons/coeur.mp3", notif:"sons/notif.mp3", mail:"sons/mail.mp3",
-  mickeal_rire:"sons/mickeal_rire.mp3", mickeal_surpris1:"sons/mickeal_surpris1.mp3", mickeal_surpris2:"sons/mickeal_surpris2.mp3", mickeal_surpris3:"sons/mickeal_surpris3.mp3",
-  yeah:"sons/yeah.mp3", fin_triste_musique:"sons/fin_triste_musique.mp3", pleurs:"sons/pleurs.mp3", fin_heureuse_hey:"sons/fin_heureuse_hey.mp3", fin_heureuse_musique:"sons/fin_heureuse_musique.mp3", ambiance_bureau:"sons/ambiance_bureau.mp3", angoisse:"sons/angoisse.mp3", musique_fond:"sons/musique_fond.mp3", musique_jeu:"sons/musique_jeu.mp3", rires_groupe:"sons/rires_groupe.mp3"};
-for (let i=1;i<=5;i++) FILES["mickeal_grogne"+i] = `sons/mickeal_grogne${i}.mp3`;
+const FILES = {talons:"talons.mp3", rachele_rire:"rachele_rire.mp3", coeur:"coeur.mp3", notif:"notif.mp3", mail:"mail.mp3",
+  mickeal_rire:"mickeal_rire.mp3", mickeal_surpris1:"mickeal_surpris1.mp3", mickeal_surpris2:"mickeal_surpris2.mp3", mickeal_surpris3:"mickeal_surpris3.mp3",
+  yeah:"yeah.mp3", fin_triste_musique:"fin_triste_musique.mp3", pleurs:"pleurs.mp3", fin_heureuse_hey:"fin_heureuse_hey.mp3", fin_heureuse_musique:"fin_heureuse_musique.mp3", ambiance_bureau:"ambiance_bureau.mp3", angoisse:"angoisse.mp3", musique_fond:"musique_fond.mp3", musique_jeu:"musique_jeu.mp3", rires_groupe:"rires_groupe.mp3"};
+for (let i=1;i<=5;i++) FILES["mickeal_grogne"+i] = `mickeal_grogne${i}.mp3`;
 const BUF = {};
 function loadFile(k){
   if (BUF[k] || !AC) return BUF[k];
@@ -1537,11 +1537,11 @@ const PROLOGUE = [
 UI.prologue = {fr:"Prologue", en:"Prologue"}; UI.skip = {fr:"Passer ⏭", en:"Skip ⏭"}; UI.start = {fr:"Commencer ▸", en:"Start ▸"};
 Object.assign(UI, {story:{fr:"🎬 PROLOGUE",en:"🎬 PROLOGUE"}, end:{fr:"Retour à l'accueil ▸",en:"Back to menu ▸"}});
 $("story").textContent = t("story");
-PROLOGUE.forEach(p=>{ new Image().src = `prologue/${p.img}.jpg`; });
+PROLOGUE.forEach(p=>{ new Image().src = `${p.img}.jpg`; });
 let SEQ = null;   // diaporama en cours : prologue ou fin heureuse
 function showSlide(){
   const L = SEQ.list, i = S.pro, P = L[i], img = $("proImg");
-  img.classList.remove("in"); void img.offsetWidth; img.src = `${SEQ.dir}/${P.img}.jpg`; img.classList.add("in");
+  img.classList.remove("in"); void img.offsetWidth; img.src = `${P.img}.jpg`; img.classList.add("in");
   $("proDots").innerHTML = L.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("");
   if (P.who){ $("name").className = "name " + CHARS[P.who].cls; $("name").textContent = tr(CHARS[P.who].name); }
   else { $("name").className = "name narr"; $("name").textContent = ""; }   // plus d'étiquette « Prologue · x/11 » : les petits points suffisent
@@ -1585,7 +1585,7 @@ const ENDING = [
 UI.epilogue = {fr:"Épilogue", en:"Epilogue"};
 UI.happyEnd = {fr:"Voir la fin ▸", en:"See the ending ▸"};
 UI.again = {fr:"VOULEZ-VOUS RECOMMENCER ?", en:"PLAY AGAIN?"}; UI.menu = {fr:"RETOUR AU MENU", en:"BACK TO MENU"};
-ENDING.forEach(p=>{ new Image().src = `fin/${p.img}.jpg`; });
+ENDING.forEach(p=>{ new Image().src = `${p.img}.jpg`; });
 /* ===== Noah, technicien de maintenance IT : réconforte Rachel après une manche ratée ===== */
 const SOFT = "b2wise";   // nom du logiciel (modifiable ici)
 /* explication de chaque question, dans l'ordre de ROUNDS, pour la fiche de révision */
@@ -1714,11 +1714,11 @@ function showHappyScreen(){
    OPEN SPACE : Rachel se déplace, écoute ses collègues, puis va à son bureau
    ===================================================================== */
 Object.assign(CHARS, {
-  georges:{name:{fr:"Georges · Acheteur senior",en:"Georges · Senior Buyer"}, cls:"georges", face:"ui/georges.jpg"},
-  sarah:  {name:{fr:"Sarah · Acheteuse",en:"Sarah · Buyer"}, cls:"sarah", face:"ui/sarah.jpg"},
-  marc:   {name:{fr:"Marc · Acheteur",en:"Marc · Buyer"}, cls:"marc", face:"ui/marc.jpg"}
+  georges:{name:{fr:"Georges · Acheteur senior",en:"Georges · Senior Buyer"}, cls:"georges", face:"georges.jpg"},
+  sarah:  {name:{fr:"Sarah · Acheteuse",en:"Sarah · Buyer"}, cls:"sarah", face:"sarah.jpg"},
+  marc:   {name:{fr:"Marc · Acheteur",en:"Marc · Buyer"}, cls:"marc", face:"marc.jpg"}
 });
-CHARS.henri.face = "henri/henri_sourire.png"; CHARS.noah.face = "noah/noah_bienveillant.png";
+CHARS.henri.face = "henri_sourire.png"; CHARS.noah.face = "noah_bienveillant.png";
 const TEAM = ["georges","sarah","marc"];
 /* questions du QCM préparées par chaque collègue (numéros dans ROUNDS) */
 const COVER = {georges:[0,1], sarah:[2,3], marc:[4,5]};
