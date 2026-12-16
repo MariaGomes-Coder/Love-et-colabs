@@ -319,6 +319,7 @@ body.fs .scene{width:min(100%, calc((100dvh - env(safe-area-inset-top,0px) - env
 }
 /* Noah */
 #noah{right:-2%;animation:noahin .5s ease-out}
+#sarah{right:4%;height:82%;animation:noahin .5s ease-out}
 @keyframes noahin{from{opacity:0;transform:translateX(12%)}to{opacity:1;transform:none}}
 .name.noah,.box .name.noah{color:#2e9e4f}
 /* notification de mise à jour (b2wise) sur l'écran du PC */
@@ -455,6 +456,40 @@ body.fs .fq{font-size:clamp(18px,2.8vh,26px)} body.fs .fa,body.fs .fx{font-size:
 @keyframes liftarrow{50%{transform:translateY(5px);opacity:.5}}
 .stage.riding .mbtns,.stage.riding .joy,.stage.riding .goal{visibility:hidden}
 .mfade.on{transition-duration:.25s}
+
+/* ---- les cours de Noah ---- */
+.screenui .qnum{white-space:pre-line}
+.fbtns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#ficheBack{background:#fff;color:#1d5f9e;border-color:#3b82c4;box-shadow:0 3px 0 #9cc3e4}
+.fiche.cours{position:fixed;z-index:60;padding:max(12px,2.5vh) max(10px,2vw)}
+.cours .fcard{width:min(860px,100%)}
+.cours #ficheDone{background:linear-gradient(180deg,#3b82c4,#1d5f9e);box-shadow:0 3px 0 #123f6b}
+.cours .fcard ol{list-style:none;padding:0}
+.cours .fcard li{padding:0;display:flex;flex-direction:column;gap:clamp(9px,1.3vh,14px)}
+.cours h4{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(18px,2.1vw,24px);line-height:1.2;color:#a8235a}
+.cours .fcard p{margin:0;font-size:clamp(15.5px,1.45vw,18px);line-height:1.5;color:#26313f}
+.cours .fcard p b{color:#1d5f9e}
+.cours .fcard .cex{background:#fff4c9;border-radius:12px;padding:10px 14px}
+.cours .fcard .cex b{color:#8a5a00}
+.ckeep{background:#e2f5ec;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:5px}
+.ckeep>b{color:#1f6b50;font-size:clamp(16px,1.5vw,19px)}
+.ckeep p::before{content:"✔ ";color:#2e9e6f;font-weight:800}
+
+/* fiche de révision : plus belle */
+.cours .fcard{padding:0 0 18px;border:4px solid #fff;border-radius:24px;background:#fbfdff;gap:14px}
+.cours .fhead{position:sticky;top:0;z-index:2;border:0;padding:14px 22px;background:linear-gradient(100deg,#1d5f9e,#3b9fc4)}
+.cours[data-k="1"] .fhead{background:linear-gradient(100deg,#2c7a5c,#57b48c)}
+.cours .fhead h3{color:#fff;font-size:clamp(19px,2.3vw,28px)} .cours .fhead span{color:#eaf6ff}
+.cours .fcard ol,.cours .fbtns{padding:0 clamp(14px,2.4vw,26px)}
+.cours h4{display:flex;align-items:center;gap:10px}
+.cours h4 i{font-style:normal;flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:#ffe3ef}
+.cpath{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.cpath span{position:relative;border-radius:99px;padding:5px 13px;font-weight:800;font-size:clamp(13px,1.2vw,15px);background:#e8eef5;color:#46586c}
+.cpath span.on{background:#e2366f;color:#fff}
+.cpath span:not(:last-child)::after{content:"▸";position:absolute;right:-15px;color:#7f92a8}
+.cours .cbox{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 8px #1d5f9e22;border:1px solid #dbe8f3}
+.cours .cbox b{display:block}
+.cours .fbtns{position:sticky;bottom:-18px;margin-bottom:-18px;padding-top:10px;padding-bottom:16px;background:linear-gradient(#fbfdff00,#fbfdff 28%);z-index:2}
 .name.georges,.box .name.georges{color:#a4531d}.name.julie,.box .name.julie{color:#8a5a2c}.name.sarah,.box .name.sarah{color:#bf4632}.name.marc,.box .name.marc{color:#2f5580}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -498,6 +533,10 @@ body.fs .fq{font-size:clamp(18px,2.8vh,26px)} body.fs .fa,body.fs .fx{font-size:
     </div>
     <div class="char sprite" id="noah" hidden>
       <img src="noah_bienveillant.png" alt="Noah" class="art" id="noahImg"><span class="face" id="noahFace" hidden></span><span class="file" id="noahFile"></span>
+    </div>
+
+    <div class="char sprite" id="sarah" hidden>
+      <img src="sarah.webp" alt="Sarah, de l'approvisionnement" class="art">
     </div>
 
     <div class="prologue" id="prologue" hidden aria-label="Prologue">
@@ -553,7 +592,7 @@ body.fs .fq{font-size:clamp(18px,2.8vh,26px)} body.fs .fa,body.fs .fx{font-size:
       <div class="fcard">
         <div class="fhead"><h3 id="ficheTitle">Fiche de révision</h3><span id="ficheSub"></span></div>
         <ol id="ficheList"></ol>
-        <button class="pinkbtn" id="ficheDone">J'ai compris</button>
+        <div class="fbtns"><button class="pinkbtn" id="ficheBack" hidden></button><button class="pinkbtn" id="ficheDone">J'ai compris</button></div>
       </div>
     </div>
     <div class="settings" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="setTitle">
@@ -589,7 +628,7 @@ const QCM_EVERY = 2;   // un mail + QCM tous les 2 messages reçus par Rachel (r
 const QCM_TIME = 20;
 const Q_PER_PAUSE = 3;   // 3 questions par pause QCM
 const ERRORS_PER_HEART = 3; // 3 erreurs = 1 cœur perdu
-const HEARTS = 5;          // 5 manches (1 par thème du cours), 5 cœurs
+const HEARTS = 4;          // 4 manches (2 sourcing + 2 présélection), 4 cœurs
 
 /* ===== Langue ===== */
 let LANG = "fr";
@@ -634,7 +673,7 @@ const SCRIPT = {
   n1:{who:"narr", text:"Lundi, 9 h 02. Open space du 3e étage. Les Achats et la Supply partagent enfin le même plateau.", next:"f0"}
 };
 
-/* ===== Les 11 phrases de Mickaël : toutes dites, dans un ordre différent à chaque partie ===== */
+/* ===== Les phrases de Mickaël : tirées au sort à chaque partie (2 par manche, plus une à la fin) ===== */
 const FLIRTS = [
   {exp:"sourire",  fr:"Alors, cette première semaine ? Si quelqu'un t'embête, tu peux venir te plaindre à la supply. Surtout à moi.",
    en:"So, how's your first week? If anyone bothers you, you can come and complain to Supply. Especially to me."},
@@ -696,7 +735,7 @@ const APOLOGY = [
 function buildFlirts(){
   for (const k in SCRIPT) if (k[0] === "f" || k[0] === "a") delete SCRIPT[k];
   for (const k in SCRIPT_EN) if (k[0] === "f") delete SCRIPT_EN[k];
-  const order = shuffle(FLIRTS.map((_,i)=>i));
+  const order = shuffle(FLIRTS.map((_,i)=>i)).slice(0, QCM_EVERY*ROUNDS.length + 1);
   order.forEach((fi, k)=>{
     const F = FLIRTS[fi], R = shuffle(REPLIES[fi]);   // ses 3 réponses, dans un ordre mélangé
     const next = k === order.length-1 ? "fin" : "f"+(k+1);
@@ -731,42 +770,19 @@ const SCRIPT_EN = {
   n13c:{text:"Oh… Another time, then."}
 };
 /* ===== QCM : cours « Sourcing et présélection des fournisseurs » =====
-   5 manches = 5 thèmes du cours. 5 questions par manche, 3 tirées au hasard.
+   4 manches : 2 sur le sourcing, 2 sur la présélection. 3 questions tirées au hasard à chaque manche.
    a = index de la bonne réponse. c = plainte de Mickaël si la question est ratée. */
 const ROUNDS = [
-  /* Manche 1 : L'essentiel, le vocabulaire */
+  /* Manche 1 : Sourcing, du besoin à la long list */
   [
     {q:"Comment appelle-t-on le service qui exprime le besoin d'achat ?",
      o:["Le prescripteur", "Le panel fournisseurs", "L'acheteur", "Le fournisseur de secours"], a:0,
      c:"Tu as commandé les PC sans demander au service informatique ce qu'il lui fallait vraiment. On a reçu 40 machines trop faibles pour leurs logiciels : tout repart chez le fournisseur !",
      en:{q:"What do you call the department that expresses the purchasing need?", o:["The prescriber", "The supplier panel", "The buyer", "The backup supplier"], c:"You ordered the PCs without asking IT what they really needed. We got 40 machines too weak for their software: everything goes back to the supplier!"}},
-    {q:"La long list, c'est…",
-     o:["La liste de tous les fournisseurs trouvés lors du sourcing", "La liste des 3 à 5 fournisseurs retenus", "Les fournisseurs déjà référencés par l'entreprise", "La liste des critères éliminatoires"], a:0,
-     c:"Tu as envoyé l'appel d'offres aux 18 fournisseurs de cartons d'un coup ? Personne n'a eu le temps d'analyser les réponses, et mon stock de cartons est à zéro.",
-     en:{q:"The long list is…", o:["The list of all suppliers found during sourcing", "The list of the 3 to 5 suppliers kept", "The suppliers already approved by the company", "The list of elimination criteria"], c:"You sent the tender to all 18 box suppliers at once? Nobody had time to analyse the answers, and my box stock is at zero."}},
-    {q:"Le panel fournisseurs désigne…",
-     o:["Tous les fournisseurs trouvés lors du sourcing", "Les fournisseurs déjà référencés par l'entreprise", "Les fournisseurs écartés", "Un tableau de notes pondérées"], a:1,
-     c:"Tu as cherché un nouveau transporteur à l'autre bout du pays alors qu'on en avait déjà un, référencé et fiable, dans notre panel. Trois semaines perdues !",
-     en:{q:"The supplier panel means…", o:["All suppliers found during sourcing", "The suppliers already approved by the company", "The suppliers ruled out", "A table of weighted scores"], c:"You looked for a new carrier across the country when we already had a reliable, approved one in our panel. Three weeks lost!"}},
-    {q:"Quand envoie-t-on une RFP ou une RFQ (demande de proposition ou de devis) ?",
-     o:["Pendant le sourcing, pour trouver des fournisseurs", "Pendant la présélection, pour s'informer", "Lors de l'appel d'offres, après la présélection", "Après la signature du contrat"], a:2,
-     c:"Tu as demandé les prix aux fournisseurs avant même de savoir s'ils étaient capables de livrer. On a perdu un mois à comparer des devis de fournisseurs qui ne tenaient pas la route.",
-     en:{q:"When is an RFP or RFQ (request for proposal or quotation) sent?", o:["During sourcing, to find suppliers", "During preselection, to gather information", "During the tender, after preselection", "After the contract is signed"], c:"You asked suppliers for prices before even knowing if they could deliver. We lost a month comparing quotes from suppliers who couldn't keep up."}},
-    {q:"Un critère éliminatoire, c'est…",
-     o:["Un critère qui rapporte des points en plus", "Une condition obligatoire : non remplie, le fournisseur est écarté", "Le prix le plus bas", "Un critère qu'on fixe après avoir vu les offres"], a:1,
-     c:"Le fournisseur retenu n'avait pas la capacité de produire nos volumes : c'était éliminatoire, et tu l'as quand même gardé. On est en rupture sur la moitié des références !",
-     en:{q:"An elimination criterion is…", o:["A criterion that gives bonus points", "A mandatory condition: if it isn't met, the supplier is ruled out", "The lowest price", "A criterion set after seeing the offers"], c:"The chosen supplier couldn't produce our volumes: that was an elimination criterion, and you kept him anyway. Half our items are out of stock!"}}
-  ],
-  /* Manche 2 : Le sourcing */
-  [
     {q:"Quelle est la toute première étape de la démarche de sourcing ?",
      o:["Rechercher les fournisseurs", "Choisir la stratégie de sourcing", "Analyser le besoin : quoi, combien, quand, quel budget", "Analyser le marché"], a:2,
      c:"Tu as cherché des fournisseurs avant de savoir combien il nous fallait de palettes. On en a reçu 500 au lieu de 5 000 : l'entrepôt est bloqué !",
      en:{q:"What is the very first step of the sourcing process?", o:["Searching for suppliers", "Choosing the sourcing strategy", "Analysing the need: what, how many, when, what budget", "Analysing the market"], c:"You looked for suppliers before knowing how many pallets we needed. We got 500 instead of 5,000: the warehouse is stuck!"}},
-    {q:"Quel est le résultat du sourcing ?",
-     o:["Une short list", "Une long list", "Un contrat signé", "Une grille multicritère"], a:1,
-     c:"Tu as encore consulté les mêmes fournisseurs par habitude. Trois fabricants d'emballages moins chers étaient dans les annuaires : on a payé 20 % de trop !",
-     en:{q:"What is the outcome of sourcing?", o:["A short list", "A long list", "A signed contract", "A scoring grid"], c:"You consulted the same suppliers out of habit again. Three cheaper packaging makers were in the directories: we overpaid by 20%!"}},
     {q:"Entre quelles étapes se placent le sourcing et la présélection ?",
      o:["Entre l'expression du besoin et l'appel d'offres", "Entre l'appel d'offres et la signature", "Entre la livraison et le paiement", "Entre l'audit et la facturation"], a:0,
      c:"La CCI organisait une rencontre avec les fournisseurs de la région, et personne n'y est allé. Un concurrent y a trouvé un super fournisseur de palettes… pas nous.",
@@ -775,12 +791,20 @@ const ROUNDS = [
      o:["Faire jouer la concurrence", "Signer directement avec le premier fournisseur trouvé", "Réduire le risque de dépendre d'un seul fournisseur", "Connaître le marché : prix, acteurs, innovations"], a:1,
      c:"+30 % sur la facture, et on ne peut rien dire : on n'a personne d'autre ! Sans concurrence, c'est le fournisseur qui fixe les règles.",
      en:{q:"Which of these is NOT a goal of sourcing?", o:["Creating competition", "Signing straight away with the first supplier found", "Reducing the risk of depending on one supplier", "Knowing the market: prices, players, innovations"], c:"+30% on the invoice, and we can't say a thing: we have no one else! Without competition, the supplier makes the rules."}},
-    {q:"Dans les objectifs du sourcing, « intégrer des critères RSE » signifie…",
-     o:["Choisir toujours le moins cher", "Privilégier des fournisseurs locaux, écoresponsables ou des entreprises adaptées", "N'avoir qu'un seul fournisseur", "Automatiser tous les achats"], a:1,
-     c:"Le client nous a demandé notre politique RSE pour le renouvellement du contrat… et aucun de nos fournisseurs n'est local ni écoresponsable. On risque de perdre le marché !",
-     en:{q:"Among sourcing goals, “including CSR criteria” means…", o:["Always choosing the cheapest", "Favouring local, eco-friendly or disability-inclusive suppliers", "Having only one supplier", "Automating every purchase"], c:"The client asked for our CSR policy to renew the contract… and none of our suppliers is local or eco-friendly. We might lose the deal!"}}
+    {q:"Le panel fournisseurs désigne…",
+     o:["Tous les fournisseurs trouvés lors du sourcing", "Les fournisseurs déjà référencés par l'entreprise", "Les fournisseurs écartés", "Un tableau de notes pondérées"], a:1,
+     c:"Tu as cherché un nouveau transporteur à l'autre bout du pays alors qu'on en avait déjà un, référencé et fiable, dans notre panel. Trois semaines perdues !",
+     en:{q:"The supplier panel means…", o:["All suppliers found during sourcing", "The suppliers already approved by the company", "The suppliers ruled out", "A table of weighted scores"], c:"You looked for a new carrier across the country when we already had a reliable, approved one in our panel. Three weeks lost!"}},
+    {q:"La long list, c'est…",
+     o:["La liste de tous les fournisseurs trouvés lors du sourcing", "La liste des 3 à 5 fournisseurs retenus", "Les fournisseurs déjà référencés par l'entreprise", "La liste des critères éliminatoires"], a:0,
+     c:"Tu as envoyé l'appel d'offres aux 18 fournisseurs de cartons d'un coup ? Personne n'a eu le temps d'analyser les réponses, et mon stock de cartons est à zéro.",
+     en:{q:"The long list is…", o:["The list of all suppliers found during sourcing", "The list of the 3 to 5 suppliers kept", "The suppliers already approved by the company", "The list of elimination criteria"], c:"You sent the tender to all 18 box suppliers at once? Nobody had time to analyse the answers, and my box stock is at zero."}},
+    {q:"Quel est le résultat du sourcing ?",
+     o:["Une short list", "Une long list", "Un contrat signé", "Une grille multicritère"], a:1,
+     c:"Tu as encore consulté les mêmes fournisseurs par habitude. Trois fabricants d'emballages moins chers étaient dans les annuaires : on a payé 20 % de trop !",
+     en:{q:"What is the outcome of sourcing?", o:["A short list", "A long list", "A signed contract", "A scoring grid"], c:"You consulted the same suppliers out of habit again. Three cheaper packaging makers were in the directories: we overpaid by 20%!"}}
   ],
-  /* Manche 3 : Stratégies et matrice de Kraljic */
+  /* Manche 2 : Sourcing, les stratégies */
   [
     {q:"Quel est le principal inconvénient du single sourcing (un seul fournisseur) ?",
      o:["Une gestion plus lourde", "La dépendance", "Des délais longs et la douane", "Des prix toujours plus élevés"], a:1,
@@ -790,68 +814,72 @@ const ROUNDS = [
      o:["Des prix plus élevés", "Des délais longs, la douane, des risques qualité et éthique", "Une forte dépendance à un seul fournisseur", "Une gestion plus lourde de plusieurs fournisseurs"], a:1,
      c:"Les pièces commandées à l'autre bout du monde sont bloquées en douane depuis trois semaines. Mes clients attendent et je n'ai rien à expédier.",
      en:{q:"What are the drawbacks of international (global) sourcing?", o:["Higher prices", "Long lead times, customs, quality and ethical risks", "Heavy dependence on one supplier", "Heavier management of several suppliers"], c:"The parts ordered from the other side of the world have been stuck in customs for three weeks. Customers are waiting and I have nothing to ship."}},
-    {q:"Selon quels deux critères la matrice de Kraljic classe-t-elle les achats ?",
-     o:["Le prix et la qualité", "L'impact financier et le risque d'approvisionnement", "Le délai et la localisation", "Le nombre de fournisseurs et la taille de l'entreprise"], a:1,
-     c:"Tu as passé deux semaines à négocier des stylos et des post-it… Pendant ce temps, personne n'a relancé la commande de pièces urgentes pour mes machines !",
-     en:{q:"Which two criteria does the Kraljic matrix use to classify purchases?", o:["Price and quality", "Financial impact and supply risk", "Lead time and location", "Number of suppliers and company size"], c:"You spent two weeks negotiating pens and sticky notes… Meanwhile nobody chased the urgent parts for my machines!"}},
-    {q:"Pour un achat « critique » (faible impact, fort risque), quelle stratégie adopter ?",
-     o:["Faire jouer la concurrence", "Simplifier et automatiser", "Sécuriser : stock et fournisseur de secours", "Créer un partenariat durable"], a:2,
+    {q:"Quel est le principal avantage du multiple sourcing (plusieurs fournisseurs pour un même produit) ?",
+     o:["N'avoir qu'un seul interlocuteur", "Réduire la dépendance et faire jouer la concurrence", "Ne plus avoir de contrôle qualité à faire", "Supprimer l'appel d'offres"], a:1,
+     c:"L'usine de notre fournisseur de vis est en panne, et on n'avait que lui. Avec un deuxième fournisseur, mes machines tourneraient encore !",
+     en:{q:"What is the main advantage of multiple sourcing (several suppliers for the same product)?", o:["Having only one contact", "Reducing dependence and creating competition", "No more quality checks to do", "Getting rid of the tender"], c:"Our screw supplier's factory has broken down, and he was the only one we had. With a second supplier, my machines would still be running!"}},
+    {q:"Une petite pièce pas chère peut bloquer une machine, et un seul fournisseur la fabrique. Que fait-on ?",
+     o:["On attend la panne pour commander", "On automatise la commande et on n'y pense plus", "On sécurise : stock et fournisseur de secours", "On choisit la pièce la moins chère"], a:2,
      c:"Notre seul fournisseur vient de fermer et on n'a aucune solution de secours. Tu as mis tous nos œufs dans le même panier… La prochaine fois, prévois toujours un plan B !",
-     en:{q:"For a “bottleneck” purchase (low impact, high risk), which strategy?", o:["Create competition", "Simplify and automate", "Secure supply: stock and a backup supplier", "Build a lasting partnership"], c:"Our only supplier just shut down and we have no backup. You put all our eggs in one basket… Next time, always have a plan B!"}},
-    {q:"Pour un achat « levier » (fort impact, faible risque), quelle stratégie adopter ?",
-     o:["Faire jouer la concurrence", "Garder un seul fournisseur", "Sécuriser avec du stock", "Simplifier et automatiser"], a:0,
-     c:"Tu as acheté tout le mobilier chez un seul vendeur sans comparer. Le service d'à côté a eu les mêmes chaises 25 % moins cher ailleurs…",
-     en:{q:"For a “leverage” purchase (high impact, low risk), which strategy?", o:["Create competition", "Keep a single supplier", "Secure supply with stock", "Simplify and automate"], c:"You bought all the furniture from one seller without comparing. The team next door got the same chairs 25% cheaper elsewhere…"}}
+     en:{q:"A cheap little part can stop a machine, and only one supplier makes it. What do we do?", o:["Wait for the breakdown to order", "Automate the order and forget about it", "Secure supply: stock and a backup supplier", "Choose the cheapest part"], c:"Our only supplier just shut down and we have no backup. You put all our eggs in one basket… Next time, always have a plan B!"}},
+    {q:"Quel est le principal atout du sourcing local ?",
+     o:["Des délais courts et des échanges plus faciles", "Le prix le plus bas dans tous les cas", "Aucun contrat à signer", "Une dépendance plus forte"], a:0,
+     c:"Un fournisseur à 30 km pouvait nous livrer demain. Toi, tu as commandé à l'autre bout du monde, et mon client attend toujours…",
+     en:{q:"What is the main strength of local sourcing?", o:["Short lead times and easier communication", "The lowest price in every case", "No contract to sign", "Stronger dependence"], c:"A supplier 30 km away could have delivered tomorrow. You ordered from the other side of the world, and my customer is still waiting…"}},
+    {q:"Dans les objectifs du sourcing, « intégrer des critères RSE » signifie…",
+     o:["Choisir toujours le moins cher", "Privilégier des fournisseurs locaux, écoresponsables ou des entreprises adaptées", "N'avoir qu'un seul fournisseur", "Automatiser tous les achats"], a:1,
+     c:"Le client nous a demandé notre politique RSE pour le renouvellement du contrat… et aucun de nos fournisseurs n'est local ni écoresponsable. On risque de perdre le marché !",
+     en:{q:"Among sourcing goals, “including CSR criteria” means…", o:["Always choosing the cheapest", "Favouring local, eco-friendly or disability-inclusive suppliers", "Having only one supplier", "Automating every purchase"], c:"The client asked for our CSR policy to renew the contract… and none of our suppliers is local or eco-friendly. We might lose the deal!"}}
   ],
-  /* Manche 4 : La présélection */
+  /* Manche 3 : Présélection, faire le tri */
   [
     {q:"Combien de fournisseurs garde-t-on en général dans la short list ?",
      o:["Un seul", "3 à 5", "10 à 15", "Tous ceux de la long list"], a:1,
      c:"+30 % sur la facture, et on ne peut rien dire : on n'a personne d'autre ! Sans concurrence, c'est le fournisseur qui fixe les règles.",
      en:{q:"How many suppliers are usually kept in the short list?", o:["Only one", "3 to 5", "10 to 15", "All of the long list"], c:"+30% on the invoice, and we can't say a thing: we have no one else! Without competition, the supplier makes the rules."}},
-    {q:"Une santé financière fragile (redressement judiciaire, pertes) est…",
+    {q:"Un fournisseur est en redressement judiciaire : son entreprise va mal et risque de fermer. C'est…",
      o:["Un critère comparatif", "Un critère éliminatoire", "Un bonus dans la grille", "Sans importance si le prix est bas"], a:1,
      c:"Le fournisseur de cartons était en redressement judiciaire… Il a fermé, et on a perdu l'acompte qu'on lui avait versé !",
-     en:{q:"Weak financial health (receivership, losses) is…", o:["A comparison criterion", "An elimination criterion", "A bonus in the grid", "Unimportant if the price is low"], c:"The box supplier was in receivership… He closed down, and we lost the deposit we paid him!"}},
-    {q:"Quel outil de présélection sert à vérifier la solidité d'un fournisseur ?",
-     o:["L'analyse financière", "La matrice de Kraljic", "La long list", "Le salon professionnel"], a:0,
-     c:"Personne n'a vérifié les comptes du transporteur sur Infogreffe. Il a déposé le bilan, et toutes nos livraisons de la semaine sont perdues.",
-     en:{q:"Which preselection tool is used to check a supplier's soundness?", o:["Financial analysis", "The Kraljic matrix", "The long list", "The trade show"], c:"Nobody checked the carrier's accounts on Infogreffe. He filed for bankruptcy, and this week's deliveries are all lost."}},
+     en:{q:"A supplier is in receivership: the company is struggling and may close. This is…", o:["A comparison criterion", "An elimination criterion", "A bonus in the grid", "Unimportant if the price is low"], c:"The box supplier was in receivership… He closed down, and we lost the deposit we paid him!"}},
+    {q:"Avant de retenir un fournisseur, que vérifie-t-on sur son entreprise ?",
+     o:["Son état : va-t-elle bien ou est-elle en difficulté ?", "L'âge de son directeur", "La couleur de ses camions", "Le nombre de ses abonnés"], a:0,
+     c:"Personne n'a vérifié si l'entreprise du transporteur allait bien. Elle vient de fermer, et toutes nos livraisons de la semaine sont perdues.",
+     en:{q:"Before choosing a supplier, what do we check about the company?", o:["Its condition: is it doing well or struggling?", "The age of its director", "The colour of its trucks", "Its number of followers"], c:"Nobody checked whether the carrier's company was doing well. It has just closed, and this week's deliveries are all lost."}},
     {q:"À quoi sert une RFI (Request for Information) ?",
      o:["Demander un devis chiffré", "S'informer sur un fournisseur : taille, capacité, clients, certifications", "Signer le contrat", "Noter les offres finales"], a:1,
-     c:"Les clients nous renvoient tout ! Tu n'as demandé ni échantillon ni certification ? Un fournisseur, ça se teste avant de lui faire confiance.",
-     en:{q:"What is an RFI (Request for Information) for?", o:["Asking for a priced quote", "Learning about a supplier: size, capacity, clients, certifications", "Signing the contract", "Scoring the final offers"], c:"Customers are sending everything back! You asked for no samples and no certification? A supplier has to be tested before you trust them."}},
+     c:"Tu as retenu un fournisseur sans lui poser de questions. Il ne peut fabriquer que 500 cartons par mois… et il m'en faut 5 000 !",
+     en:{q:"What is an RFI (Request for Information) for?", o:["Asking for a priced quote", "Learning about a supplier: size, capacity, clients, certifications", "Signing the contract", "Scoring the final offers"], c:"You kept a supplier without asking any questions. He can only make 500 boxes a month… and I need 5,000!"}},
+    {q:"Un critère éliminatoire, c'est…",
+     o:["Un critère qui rapporte des points en plus", "Une condition obligatoire : non remplie, le fournisseur est écarté", "Le prix le plus bas", "Un critère qu'on fixe après avoir vu les offres"], a:1,
+     c:"Le fournisseur retenu n'avait pas la capacité de produire nos volumes : c'était éliminatoire, et tu l'as quand même gardé. On est en rupture sur la moitié des références !",
+     en:{q:"An elimination criterion is…", o:["A criterion that gives bonus points", "A mandatory condition: if it isn't met, the supplier is ruled out", "The lowest price", "A criterion set after seeing the offers"], c:"The chosen supplier couldn't produce our volumes: that was an elimination criterion, and you kept him anyway. Half our items are out of stock!"}}
+  ],
+  /* Manche 4 : Présélection, comparer et choisir */
+  [
     {q:"Comment obtient-on le score d'un fournisseur dans une grille multicritère ?",
      o:["En gardant sa meilleure note", "En faisant la somme des notes multipliées par leur coefficient", "En comptant le nombre de critères remplis", "En prenant seulement la note du prix"], a:1,
      c:"Tu as choisi « au feeling », sans grille de notation. Le fournisseur retenu était le pire en qualité : la moitié des étiquettes se décollent dans mes cartons.",
-     en:{q:"How is a supplier's score obtained in a scoring grid?", o:["By keeping their best mark", "By adding up the marks multiplied by their weight", "By counting how many criteria are met", "By taking only the price mark"], c:"You chose on gut feeling, without a scoring grid. The supplier picked was the worst on quality: half the labels peel off in my boxes."}}
-  ],
-  /* Manche 5 : Les impacts d'un mauvais sourcing */
-  [
+     en:{q:"How is a supplier's score obtained in a scoring grid?", o:["By keeping their best mark", "By adding up the marks multiplied by their weight", "By counting how many criteria are met", "By taking only the price mark"], c:"You chose on gut feeling, without a scoring grid. The supplier picked was the worst on quality: half the labels peel off in my boxes."}},
+    {q:"Laquelle de ces pratiques est une erreur à éviter ?",
+     o:["Diversifier les sources", "Prévoir un fournisseur de secours", "Fixer les critères après avoir vu les offres", "Raisonner en coût global"], a:2,
+     c:"Tu as changé les critères après avoir vu les offres pour faire gagner ton fournisseur préféré. La direction s'en est rendu compte, et c'est la Supply qui doit tout justifier !",
+     en:{q:"Which of these practices is a mistake to avoid?", o:["Diversifying sources", "Planning a backup supplier", "Setting the criteria after seeing the offers", "Thinking in total cost"], c:"You changed the criteria after seeing the offers so your favourite supplier would win. Management noticed, and now Supply has to justify everything!"}},
+    {q:"Comment vérifier la qualité d'un fournisseur avant de le choisir ?",
+     o:["On attend la première livraison", "On demande des échantillons et ses certifications", "On regarde sa publicité", "On prend le plus cher"], a:1,
+     c:"Les clients nous renvoient tout ! Tu n'as demandé ni échantillon ni certification ? Un fournisseur, ça se teste avant de lui faire confiance.",
+     en:{q:"How do we check a supplier's quality before choosing?", o:["We wait for the first delivery", "We ask for samples and certifications", "We look at the advertising", "We take the most expensive"], c:"Customers are sending everything back! You asked for no samples and no certification? A supplier has to be tested before you trust them."}},
+    {q:"Quand envoie-t-on une RFP ou une RFQ (demande de proposition ou de devis) ?",
+     o:["Pendant le sourcing, pour trouver des fournisseurs", "Pendant la présélection, pour s'informer", "Lors de l'appel d'offres, après la présélection", "Après la signature du contrat"], a:2,
+     c:"Tu as demandé les prix aux fournisseurs avant même de savoir s'ils étaient capables de livrer. On a perdu un mois à comparer des devis de fournisseurs qui ne tenaient pas la route.",
+     en:{q:"When is an RFP or RFQ (request for proposal or quotation) sent?", o:["During sourcing, to find suppliers", "During preselection, to gather information", "During the tender, after preselection", "After the contract is signed"], c:"You asked suppliers for prices before even knowing if they could deliver. We lost a month comparing quotes from suppliers who couldn't keep up."}},
     {q:"Que prend en compte le TCO (Total Cost of Ownership) ?",
      o:["Seulement le prix d'achat", "Le prix et la marge du fournisseur", "Le prix, le transport, l'entretien et le remplacement", "Uniquement le transport"], a:2,
      c:"Ton fournisseur nous a vendu des produits bon marché à remplacer au bout de deux ans : au final, ils coûtent plus cher, et ils ont bousillé mes machines !",
      en:{q:"What does TCO (Total Cost of Ownership) include?", o:["Only the purchase price", "The price and the supplier's margin", "Price, transport, maintenance and replacement", "Transport only"], c:"Your supplier sold us cheap products that need replacing after two years: in the end they cost more, and they wrecked my machines!"}},
-    {q:"Responsabilité de l'entreprise engagée, sanctions, litiges : de quel impact s'agit-il ?",
-     o:["Juridique", "Financier", "Opérationnel", "Qualité"], a:0,
+    {q:"Pourquoi vérifie-t-on les documents légaux d'un fournisseur (ex. : attestation URSSAF) ?",
+     o:["Pour obtenir une remise", "Pour connaître ses autres clients", "Sinon, notre entreprise peut être tenue responsable", "Pour fixer la date de livraison"], a:2,
      c:"Le prestataire employait des salariés non déclarés… et c'est nous qui pouvons être tenus responsables ! Vérifier les documents légaux, ce n'est pas une option.",
-     en:{q:"Company liability, penalties, lawsuits: which impact is this?", o:["Legal", "Financial", "Operational", "Quality"], c:"The contractor employed undeclared workers… and we can be held responsible! Checking legal documents is not optional."}},
-    {q:"Scandale médiatique, perte de confiance des clients et des salariés : de quel impact s'agit-il ?",
-     o:["Image et RSE", "Financier", "Opérationnel", "Dépendance"], a:0,
-     c:"On fait la une des journaux, et pas pour de bonnes raisons… Notre sous-traitant exploitait ses ouvriers. L'éthique d'un fournisseur, ça se vérifie dès la présélection.",
-     en:{q:"Media scandal, loss of trust from customers and employees: which impact is this?", o:["Image and CSR", "Financial", "Operational", "Dependence"], c:"We're in the headlines, and not for good reasons… Our subcontractor was exploiting its workers. A supplier's ethics must be checked from preselection."}},
-    {q:"Produits défectueux, non conformes, réclamations, rappels : de quel impact s'agit-il ?",
-     o:["Juridique", "Qualité", "Humain et interne", "Dépendance"], a:1,
-     c:"Les clients nous renvoient tout ! Tu n'as demandé ni échantillon ni certification ? Un fournisseur, ça se teste avant de lui faire confiance.",
-     en:{q:"Defective or non-compliant products, complaints, recalls: which impact is this?", o:["Legal", "Quality", "Human and internal", "Dependence"], c:"Customers are sending everything back! You asked for no samples and no certification? A supplier has to be tested before you trust them."}},
-    {q:"Salariés mécontents, temps perdu, crédibilité de l'acheteur atteinte : de quel impact s'agit-il ?",
-     o:["Humain et interne", "Juridique", "Dépendance", "Image et RSE"], a:0,
-     c:"Toute l'équipe a mal au dos et ma boîte mail déborde de plaintes. Un achat raté, ce sont des collègues qui en souffrent tous les jours.",
-     en:{q:"Unhappy staff, wasted time, damaged buyer credibility: which impact is this?", o:["Human and internal", "Legal", "Dependence", "Image and CSR"], c:"The whole team has back pain and my inbox is overflowing with complaints. A bad purchase means colleagues suffer every single day."}},
-    {q:"Laquelle de ces pratiques est une erreur à éviter ?",
-     o:["Diversifier les sources", "Prévoir un fournisseur de secours", "Fixer les critères après avoir vu les offres", "Raisonner en coût global"], a:2,
-     c:"Tu as changé les critères après avoir vu les offres pour faire gagner ton fournisseur préféré. La direction s'en est rendu compte, et c'est la Supply qui doit tout justifier !",
-     en:{q:"Which of these practices is a mistake to avoid?", o:["Diversifying sources", "Planning a backup supplier", "Setting the criteria after seeing the offers", "Thinking in total cost"], c:"You changed the criteria after seeing the offers so your favourite supplier would win. Management noticed, and now Supply has to justify everything!"}}
+     en:{q:"Why do we check a supplier's legal documents (e.g. the URSSAF certificate)?", o:["To get a discount", "To know its other clients", "Otherwise, our company can be held responsible", "To set the delivery date"], c:"The contractor employed undeclared workers… and we can be held responsible! Checking legal documents is not optional."}}
   ]
 ];
 const qText = Q => LANG==="en" && Q.en ? Q.en.q : Q.q;
@@ -872,7 +900,7 @@ let S;
 function reset(){
   MAP.leave();
   $("prologue").hidden = true;
-  buildFlirts(); ["warnMail","updMail","fiche","noah"].forEach(id=>$(id).hidden = true); $("henri").hidden = false;
+  buildFlirts(); ["warnMail","updMail","fiche","noah","sarah"].forEach(id=>$(id).hidden = true); $("henri").hidden = false;
   S = {mood:0, apol:0, lastMood:0, pro:null, love:50, perf:70, errors:0, lives:HEARTS, node:"n1", recv:0, counted:{}, pendingMail:false, scene:"bureau", inQcm:false, ended:false, interrupt:null, qIndex:0, qTimer:null};
   setScene("bureau");
   QUIET = true; setExp("rachele","neutre"); setExp("henri","neutre"); QUIET = false;
@@ -979,17 +1007,20 @@ function show(who, text){
   $("name").textContent = tr(c.name);
   $("name").hidden = !tr(c.name);
   $("text").textContent = text;
-  $("rachele").classList.toggle("dim", who === "henri" || who === "noah");
+  $("rachele").classList.toggle("dim", who === "henri" || who === "noah" || who === "sarah");
   $("henri").classList.toggle("dim", who === "rachele");
-  $("noah").classList.toggle("dim", who === "rachele");
+  ["noah","sarah"].forEach(k=>$(k).classList.toggle("dim", who === "rachele"));
 }
 
+/* qui se tient à droite de la scène : Mickaël, Noah ou Sarah */
+const cast = k => ["henri","noah","sarah"].forEach(n=>{ $(n).hidden = n !== k; });
 function render(){
   $("choices").innerHTML = "";
   if (S.map) return MAP.refresh();
   if (S.brk) return showBreak();
   if (S.interrupt){
     const step = S.interrupt.steps[S.interrupt.i];
+    if (step.cast) cast(step.cast);
     if (step.exp) for (const k in step.exp) setExp(k, step.exp[k]);
     show(step.who, tr(step.text));
     $("next").hidden = false;
@@ -1046,8 +1077,9 @@ $("next").onclick = ()=>{
   if (S.interrupt){
     S.interrupt.i++;
     if (S.interrupt.i >= S.interrupt.steps.length){
-      const warn = S.interrupt.warn, helper = S.interrupt.helper;
+      const warn = S.interrupt.warn, helper = S.interrupt.helper, then = S.interrupt.then;
       S.interrupt = null; $("henri").classList.remove("close");
+      if (then) return then();
       if (warn) return showWarning();
       if (helper) return offerUpdate();   // Noah propose la mise à jour   // 7 s : mail d'avertissement avant que Mickaël revienne
     }
@@ -1057,6 +1089,7 @@ $("next").onclick = ()=>{
 };
 
 function advance(){
+  if (S.pendingMail && !S.need && !S.qDone) return sarahComes();   // avant la première manche, Sarah apporte son besoin
   if (S.pendingMail){ S.pendingMail = false; return openMail(); }
   render();
 }
@@ -1065,6 +1098,23 @@ function setScene(sc){
   S.scene = sc; $("stage").dataset.scene = sc;
   $("pc").tabIndex = sc==="mail" ? 0 : -1;
   $("screenui").hidden = sc!=="ecran";
+}
+
+/* ---- Sarah (appro) soumet son besoin, juste avant la première manche ---- */
+const BESOIN = [
+  {who:"henri", cast:"henri", exp:{henri:"surpris", rachele:"neutre"}, text:{fr:"Tiens, voilà Sarah, de l'appro. Et quand elle marche aussi vite, c'est qu'elle a besoin de toi.",en:"Look, here comes Sarah, from Procurement. And when she walks that fast, it means she needs you."}},
+  {who:"sarah", cast:"sarah", exp:{rachele:"neutre"}, text:{fr:"Pardon de vous interrompre, tous les deux ! Rachel, j'ai un besoin pour toi, et il est urgent.",en:"Sorry to interrupt, you two! Rachel, I have a need for you, and it's urgent."}},
+  {who:"sarah", text:{fr:"Il me faut un nouveau fournisseur de cartons : 5 000 cartons solides par mois, les premiers dans 3 semaines, et 2 500 € par mois maximum.",en:"I need a new box supplier: 5,000 sturdy boxes a month, the first ones in 3 weeks, and €2,500 a month at most."}},
+  {who:"rachele", exp:{rachele:"sourire"}, text:{fr:"(Quoi, combien, quand, quel budget… Son besoin est complet. Je note tout !)",en:"(What, how many, when, what budget… Her need is complete. I'm writing it all down!)"}},
+  {who:"sarah", exp:{rachele:"neutre"}, text:{fr:"D'abord, tu me cherches des fournisseurs : c'est le sourcing. Ensuite, tu gardes les meilleurs : c'est la présélection. Je compte sur toi !",en:"First, you look for suppliers: that's sourcing. Then you keep the best ones: that's preselection. I'm counting on you!"}},
+  {who:"henri", cast:"henri", exp:{henri:"sourire", rachele:"fiere"}, text:{fr:"Je te laisse travailler, alors. Mais je ne suis pas loin…",en:"I'll let you work, then. But I won't be far…"}}
+];
+const BESOIN_NOTE = {fr:"Besoin de Sarah (appro) : 5 000 cartons solides par mois, les premiers sous 3 semaines, 2 500 € par mois maximum.",en:"Sarah's need (Procurement): 5,000 sturdy boxes a month, the first ones within 3 weeks, €2,500 a month at most."};
+function sarahComes(){
+  S.need = true; clearNotifs(); playFile("talons", .6);
+  S.notes = S.notes || []; S.notes.push(BESOIN_NOTE);
+  S.interrupt = {i:0, steps:BESOIN, then:()=>{ S.pendingMail = false; openMail(); }};
+  render();
 }
 
 /* ---- Mail puis QCM ---- */
@@ -1107,6 +1157,7 @@ function ending(){
 }
 
 /* ---- QCM ---- */
+const theme = n => t(n <= 2 ? "thSourcing" : "thPresel");   // manches 1 et 2 : sourcing ; 3 et 4 : présélection
 function startQcm(){
   setScene("ecran"); updateHud(); setExp("rachele","stresse");
   S.qDone = (S.qDone||0) + 1;
@@ -1118,7 +1169,7 @@ function askQuestion(){
   const P = S.pause; P.n++;
   const Q = P.qs[P.n-1]; S.curQ = Q;
   const order = shuffle([0,1,2,3]);   // réponses mélangées à chaque fois
-  $("qnum").textContent = `${t("round")} ${S.qDone} / ${HEARTS}`;
+  $("qnum").textContent = `${t("round")} ${S.qDone} / ${ROUNDS.length}\n${theme(S.qDone)}`;
   $("verdict").textContent = "";
   $("name").className = "name qcm"; $("name").hidden = false; $("name").textContent = `${LANG==="en"?"Quiz":"QCM"} · ${t("question")} ${P.n}/${Q_PER_PAUSE}`;
   $("text").textContent = qText(Q); $("next").hidden = true;
@@ -1185,7 +1236,7 @@ function showWarning(){
   setTimeout(()=>{
     $("warnMail").hidden = true; S.inQcm = false;
     if (S.ended) return;
-    if (S.lastMissed) return startHelper();   // Noah vient réconforter Rachel
+    if (S.lastMissed){ S.lastMissed = null; return afterRound(false); }   // pas de correction
     render();
   }, 11000);   // le mail reste 11 secondes
 }
@@ -1659,31 +1710,29 @@ const SOFT = "b2wise";   // nom du logiciel (modifiable ici)
 /* explication de chaque question, dans l'ordre de ROUNDS, pour la fiche de révision */
 const EXPLAIN = [
   [ ["Le prescripteur est le service qui exprime le besoin (ex. : le service informatique). L'acheteur, lui, cherche le fournisseur.","The prescriber is the department that expresses the need (e.g. IT). The buyer then looks for the supplier."],
-    ["Long list = tous les fournisseurs trouvés pendant le sourcing. La short list (3 à 5) vient après la présélection.","Long list = all the suppliers found during sourcing. The short list (3 to 5) comes after preselection."],
-    ["Le panel fournisseurs regroupe les fournisseurs déjà référencés par l'entreprise : c'est une source interne.","The supplier panel groups the suppliers the company has already approved: it's an internal source."],
-    ["RFP / RFQ = demande de proposition ou de devis, envoyée lors de l'appel d'offres. La RFI, elle, sert à la présélection.","RFP / RFQ = request for proposal or quotation, sent during the tender. The RFI is used for preselection."],
-    ["Un critère éliminatoire est une condition obligatoire : s'il n'est pas rempli, le fournisseur est écarté, quel que soit son prix.","An elimination criterion is mandatory: if it isn't met, the supplier is ruled out, whatever the price."] ],
-  [ ["La démarche : 1. analyser le besoin, 2. analyser le marché, 3. choisir la stratégie, 4. rechercher les fournisseurs.","The process: 1. analyse the need, 2. analyse the market, 3. choose the strategy, 4. search for suppliers."],
-    ["Le sourcing trouve les fournisseurs possibles : son résultat est la long list.","Sourcing finds the possible suppliers: its outcome is the long list."],
+    ["La démarche : 1. analyser le besoin, 2. analyser le marché, 3. choisir la stratégie, 4. rechercher les fournisseurs.","The process: 1. analyse the need, 2. analyse the market, 3. choose the strategy, 4. search for suppliers."],
     ["Sourcing et présélection se placent entre l'expression du besoin et l'appel d'offres.","Sourcing and preselection sit between expressing the need and the tender."],
     ["Objectifs du sourcing : faire jouer la concurrence, réduire les risques, connaître le marché, intégrer la RSE. Signer avec le premier venu va contre tout ça.","Sourcing goals: create competition, reduce risk, know the market, include CSR. Signing with the first supplier goes against all of that."],
-    ["Intégrer la RSE = privilégier des fournisseurs locaux, écoresponsables ou des entreprises adaptées.","Including CSR = favouring local, eco-friendly or disability-inclusive suppliers."] ],
+    ["Le panel fournisseurs regroupe les fournisseurs déjà référencés par l'entreprise : c'est une source interne.","The supplier panel groups the suppliers the company has already approved: it's an internal source."],
+    ["Long list = tous les fournisseurs trouvés pendant le sourcing. La short list (3 à 5) vient après la présélection.","Long list = all the suppliers found during sourcing. The short list (3 to 5) comes after preselection."],
+    ["Le sourcing trouve les fournisseurs possibles : son résultat est la long list.","Sourcing finds the possible suppliers: its outcome is the long list."] ],
   [ ["Single sourcing : relation forte et meilleur prix sur volume, mais dépendance envers un seul fournisseur.","Single sourcing: strong relationship and better volume prices, but dependence on one supplier."],
     ["Global sourcing : prix bas, mais délais longs, douane, risques qualité et éthique.","Global sourcing: low prices, but long lead times, customs, quality and ethical risks."],
-    ["La matrice de Kraljic croise l'impact financier de l'achat et le risque d'approvisionnement.","The Kraljic matrix crosses a purchase's financial impact with its supply risk."],
-    ["Achat critique (impact faible, risque fort, ex. : pièce détachée rare) : on sécurise avec du stock et un fournisseur de secours.","Bottleneck purchase (low impact, high risk, e.g. a rare spare part): secure it with stock and a backup supplier."],
-    ["Achat levier (impact fort, risque faible, ex. : mobilier de bureau) : on fait jouer la concurrence.","Leverage purchase (high impact, low risk, e.g. office furniture): create competition."] ],
+    ["Multiple sourcing : moins de dépendance et plus de concurrence, mais plusieurs fournisseurs à gérer.","Multiple sourcing: less dependence and more competition, but several suppliers to manage."],
+    ["Quand une pièce peut bloquer la production, on sécurise : du stock et un fournisseur de secours.","When a part can stop production, we secure it: stock and a backup supplier."],
+    ["Sourcing local : délais courts, échanges plus faciles et moins de transport, mais parfois un prix plus élevé.","Local sourcing: short lead times, easier communication and less transport, but sometimes a higher price."],
+    ["Intégrer la RSE = privilégier des fournisseurs locaux, écoresponsables ou des entreprises adaptées.","Including CSR = favouring local, eco-friendly or disability-inclusive suppliers."] ],
   [ ["La short list garde 3 à 5 fournisseurs : assez pour la concurrence, pas trop pour analyser les offres.","The short list keeps 3 to 5 suppliers: enough for competition, not too many to analyse."],
-    ["Une santé financière fragile (redressement judiciaire, pertes) est un critère éliminatoire.","Weak financial health (receivership, losses) is an elimination criterion."],
-    ["L'analyse financière (Societe.com, Infogreffe) vérifie la solidité du fournisseur.","Financial analysis (Societe.com, Infogreffe) checks the supplier's soundness."],
+    ["Une entreprise en redressement judiciaire risque de fermer : c'est un critère éliminatoire.","A company in receivership may close: that's an elimination criterion."],
+    ["On vérifie l'état de l'entreprise (sur Societe.com ou Infogreffe) : elle va bien, elle est en difficulté ou elle a fermé.","We check the company's condition (on Societe.com or Infogreffe): doing well, struggling or closed."],
     ["La RFI est un questionnaire pour s'informer sur un fournisseur : taille, capacité, clients, certifications.","The RFI is a questionnaire to learn about a supplier: size, capacity, clients, certifications."],
-    ["Score = somme des (note × coefficient). Les coefficients traduisent les priorités de l'entreprise.","Score = sum of (mark × weight). The weights reflect the company's priorities."] ],
-  [ ["TCO = coût global : prix + transport + entretien + remplacement. Un produit pas cher peut coûter plus cher au final.","TCO = total cost: price + transport + maintenance + replacement. A cheap product can end up costing more."],
-    ["Impact juridique : responsabilité de l'entreprise engagée, sanctions, litiges (ex. : prestataire sans attestation URSSAF).","Legal impact: company liability, penalties, lawsuits (e.g. a contractor with no URSSAF certificate)."],
-    ["Impact image et RSE : scandale médiatique, perte de confiance des clients et des salariés.","Image and CSR impact: media scandal, loss of trust from customers and employees."],
-    ["Impact qualité : produits défectueux ou non conformes, réclamations, rappels de produits.","Quality impact: defective or non-compliant products, complaints, recalls."],
-    ["Impact humain et interne : salariés mécontents, temps perdu, crédibilité de l'acheteur atteinte.","Human and internal impact: unhappy staff, wasted time, damaged buyer credibility."],
-    ["Les critères se fixent AVANT de voir les offres, sinon le choix devient subjectif.","Criteria must be set BEFORE seeing the offers, otherwise the choice becomes subjective."] ]
+    ["Un critère éliminatoire est une condition obligatoire : s'il n'est pas rempli, le fournisseur est écarté, quel que soit son prix.","An elimination criterion is mandatory: if it isn't met, the supplier is ruled out, whatever the price."] ],
+  [ ["Score = somme des (note × coefficient). Les coefficients traduisent les priorités de l'entreprise.","Score = sum of (mark × weight). The weights reflect the company's priorities."],
+    ["Les critères se fixent AVANT de voir les offres, sinon le choix devient subjectif.","Criteria must be set BEFORE seeing the offers, otherwise the choice becomes subjective."],
+    ["Avant de choisir, on teste la qualité : des échantillons et des certifications (ex. : ISO 9001).","Before choosing, we test quality: samples and certifications (e.g. ISO 9001)."],
+    ["RFP / RFQ = demande de proposition ou de devis, envoyée lors de l'appel d'offres. La RFI, elle, sert à la présélection.","RFP / RFQ = request for proposal or quotation, sent during the tender. The RFI is used for preselection."],
+    ["TCO = coût global : prix + transport + entretien + remplacement. Un produit pas cher peut coûter plus cher au final.","TCO = total cost: price + transport + maintenance + replacement. A cheap product can end up costing more."],
+    ["On vérifie les documents légaux (ex. : attestation URSSAF). Sinon, notre entreprise peut être tenue responsable : sanctions, litiges.","We check the legal documents (e.g. the URSSAF certificate). Otherwise, our company can be held responsible: penalties, lawsuits."] ]
 ];
 ROUNDS.forEach((r,ri)=>r.forEach((q,qi)=>{ const e = EXPLAIN[ri] && EXPLAIN[ri][qi]; if (e) q.x = {fr:e[0], en:e[1]}; }));
 
@@ -1754,7 +1803,8 @@ function openFiche(){
   });
   $("fiche").hidden = false; topFiche();
 }
-$("ficheDone").onclick = ()=>{ $("fiche").hidden = true; if (ficheCb){ const f = ficheCb; ficheCb = null; return f(); } endHelper(); };
+$("ficheBack").onclick = ()=>{ if (coursPage) coursPage(-1); };
+$("ficheDone").onclick = ()=>{ if (coursPage && coursPage(1)) return; $("fiche").hidden = true; if (ficheCb){ const f = ficheCb; ficheCb = null; return f(); } endHelper(); };
 function refuseUpdate(){
   $("updMail").hidden = true;
   setExp("noah","triste_tablette"); setExp("rachele","neutre");
@@ -1791,62 +1841,56 @@ CHARS.henri.face = "henri_sourire.png"; CHARS.noah.face = "noah_bienveillant.png
 ["julie","marc","georges","sarah"].forEach(k=>{ new Image().src = CHARS[k].face; });
 const TEAM = ["julie","marc","sarah"];   // ceux qui donnent des conseils
 /* questions du QCM préparées par chaque collègue (numéros dans ROUNDS) */
-const COVER = {julie:[0,1], sarah:[2,3], marc:[4,5]};
-/* conseils : TIPS[manche][collègue] = [[français, anglais], …] */
+const COVER = {julie:[0,1], sarah:[2,3], marc:[4,5,6]};
+/* conseils : TIPS[manche][collègue] = [[français, anglais], …]. Manches 1 et 2 : sourcing ; 3 et 4 : présélection. */
 const TIPS = [
  {julie:[["Première règle, Rachel : avant d'acheter, écoute le prescripteur. C'est le service qui exprime le besoin. Si l'informatique veut des PC, c'est elle qui te dit lesquels.","First rule, Rachel: before buying, listen to the prescriber. That's the department expressing the need. If IT wants PCs, IT tells you which ones."],
-           ["Ensuite, cherche large : tous les fournisseurs que tu trouves vont dans la long list. Après la présélection, il n'en reste que 3 à 5. Ça, c'est la short list.","Then search widely: every supplier you find goes into the long list. After preselection, only 3 to 5 remain. That's the short list."]],
-  sarah:[["Coucou toi ! Bon, vu de l'appro : avant de chercher dehors, regarde chez nous. Le panel fournisseurs, ce sont ceux que l'entreprise a déjà référencés. Eux, je sais s'ils livrent à l'heure !", "Hey you! So, from procurement's side: before looking outside, look in-house. The supplier panel is made of those the company has already approved. I know whether they deliver on time!"], ["Et ne demande pas tes devis trop tôt. La RFI sert à s'informer pendant la présélection. La RFP et la RFQ partent après, avec l'appel d'offres.", "And don't ask for quotes too early. The RFI gathers information during preselection. The RFP and RFQ come later, with the tender."]],
-  marc:[["Moi, je commence toujours par les critères éliminatoires. Ce sont des conditions obligatoires : s'il en manque une, le fournisseur sort. Même s'il est le moins cher !","I always start with elimination criteria. They're mandatory conditions: miss one and the supplier is out. Even if he's the cheapest!"]]},
- {julie:[["Un bon sourcing, c'est quatre étapes dans l'ordre : analyser le besoin, analyser le marché, choisir la stratégie, puis chercher les fournisseurs.","Good sourcing is four steps in order: analyse the need, analyse the market, choose the strategy, then search for suppliers."],
-           ["À la fin, tu obtiens ta long list. Pas un contrat, pas une short list : juste tous les candidats possibles.","At the end you get your long list. Not a contract, not a short list: just every possible candidate."]],
+           ["Le sourcing, c'est quatre étapes dans l'ordre : analyser le besoin (quoi, combien, quand, quel budget), analyser le marché, choisir la stratégie, puis chercher les fournisseurs.","Sourcing is four steps in order: analyse the need (what, how many, when, what budget), analyse the market, choose the strategy, then search for suppliers."]],
   sarah:[["Te voilà ! Moi, je passe les commandes tout au bout. Toi, tu es bien avant : d'abord le besoin, ensuite le sourcing et la présélection, et seulement après, l'appel d'offres.", "There you are! I place orders at the very end. You come much earlier: first the need, then sourcing and preselection, and only after that, the tender."], ["Et pitié, ne signe jamais avec le premier venu ! On source pour avoir de la concurrence, moins de risques et bien connaître le marché. Sinon, c'est moi qui gère les ruptures.", "And please, never sign with the first one who shows up! We source to get competition, lower risk and know the market. Otherwise I'm the one dealing with stock-outs."]],
-  marc:[["Pense à la RSE : privilégie des fournisseurs locaux, écoresponsables, ou des entreprises adaptées. Nos clients nous posent la question à chaque contrat.","Think CSR: favour local, eco-friendly or disability-inclusive suppliers. Our clients ask about it with every contract."]]},
+  marc:[["Avant de chercher dehors, regarde chez nous. Le panel fournisseurs, ce sont ceux que l'entreprise a déjà référencés. On gagne un temps fou !","Before looking outside, look in-house. The supplier panel is made of those the company has already approved. It saves so much time!"],
+        ["Ensuite, cherche large. Tous les fournisseurs que tu trouves vont dans la long list. C'est ça, le résultat du sourcing : pas un contrat, juste tous les candidats possibles.","Then search widely. Every supplier you find goes into the long list. That's the outcome of sourcing: not a contract, just every possible candidate."]]},
  {julie:[["Un seul fournisseur, c'est le single sourcing : une relation forte, de bons prix… mais s'il ferme, tu es coincée. Son défaut, c'est la dépendance.","A single supplier is single sourcing: strong relationship, good prices… but if he closes, you're stuck. Its flaw is dependence."],
            ["Le global sourcing, c'est acheter à l'autre bout du monde. Moins cher, oui. Mais des délais longs, la douane, et des risques sur la qualité et l'éthique.","Global sourcing is buying from the other side of the world. Cheaper, yes. But long lead times, customs, and quality and ethical risks."]],
-  sarah:[["Ah, la matrice de Kraljic, je m'en sers tous les jours ! Deux questions : quel est l'impact financier ? Et quel est le risque d'approvisionnement ?", "Ah, the Kraljic matrix, I use it every day! Two questions: what's the financial impact? And what's the supply risk?"], ["Mon cauchemar, c'est la petite pièce pas chère mais introuvable. C'est un achat critique. On sécurise : du stock et un fournisseur de secours.", "My nightmare is the cheap little part that's impossible to find. That's a bottleneck purchase. We secure it: stock and a backup supplier."]],
-  marc:[["Le mobilier de bureau, c'est l'inverse : gros budget, plein de vendeurs, peu de risque. C'est un achat levier, alors fais jouer la concurrence !","Office furniture is the opposite: big budget, lots of sellers, low risk. It's a leverage purchase, so create competition!"]]},
- {julie:[["Dans ta short list, garde 3 à 5 fournisseurs. Assez pour les mettre en concurrence, pas trop pour analyser sérieusement les offres.","Keep 3 to 5 suppliers in your short list. Enough for competition, not too many to analyse the offers properly."],
-           ["Et regarde leur santé financière. Des pertes, un redressement judiciaire ? C'est éliminatoire, même avec un prix imbattable.","And check their financial health. Losses, receivership? That's an elimination criterion, even with an unbeatable price."]],
-  sarah:[["Un fournisseur qui ferme, et moi je n'ai plus rien à commander. Alors demande une analyse financière : regarde ses comptes sur Societe.com ou Infogreffe.", "A supplier closes, and I have nothing left to order. So do a financial analysis: look up the accounts on Societe.com or Infogreffe."], ["Ensuite, envoie-lui une RFI : un questionnaire sur sa taille, sa capacité, ses clients et ses certifications. La capacité, pour l'appro, c'est vital !", "Then send an RFI: a questionnaire about size, capacity, clients and certifications. Capacity is vital for procurement!"]],
-  marc:[["Jamais au feeling ! Grille multicritère : tu multiplies chaque note par son coefficient, puis tu additionnes tout. Le coefficient, c'est ce qui compte le plus pour nous.","Never on gut feeling! Scoring grid: multiply each mark by its weight, then add everything up. The weight shows what matters most to us."]]},
- {julie:[["Le prix d'achat, c'est la partie visible. Le TCO, c'est le coût global : prix, transport, entretien et remplacement.","The purchase price is only the visible part. TCO is the total cost: price, transport, maintenance and replacement."],
-           ["Et vérifie les documents légaux du prestataire. Sinon, la responsabilité de l'entreprise est engagée : sanctions, litiges… C'est l'impact juridique.","And check the contractor's legal documents. Otherwise the company is liable: penalties, lawsuits… That's the legal impact."]],
-  sarah:[["Tu te rends compte ? Un fournisseur qui maltraite ses salariés, et c'est nous dans les journaux. Scandale, perte de confiance : c'est l'impact sur l'image et la RSE.", "Can you believe it? A supplier mistreats its workers, and we end up in the papers. Scandal, loss of trust: that's the image and CSR impact."], ["Et quand je reçois des produits défectueux, avec les réclamations et les rappels derrière, là, c'est l'impact qualité.", "And when I receive defective products, with complaints and recalls to follow, that's the quality impact."]],
-  marc:[["Un mauvais achat, ce sont aussi des collègues mécontents, du temps perdu et ta crédibilité qui baisse. C'est l'impact humain et interne.","A bad purchase also means unhappy colleagues, wasted time and lost credibility. That's the human and internal impact."],
-        ["Dernier conseil : fixe tes critères AVANT de voir les offres. Après, ton choix n'est plus objectif.","Last tip: set your criteria BEFORE seeing the offers. After that, your choice isn't objective any more."]]}
+  sarah:[["Moi, pour un même produit, je préfère deux fournisseurs. C'est le multiple sourcing : moins de dépendance, plus de concurrence. Ça fait plus de monde à gérer, mais je dors mieux !","For the same product, I'd rather have two suppliers. That's multiple sourcing: less dependence, more competition. More people to manage, but I sleep better!"], ["Mon cauchemar, c'est la petite pièce pas chère mais introuvable : s'il n'y en a plus, la machine s'arrête. Alors on sécurise : du stock et un fournisseur de secours.","My nightmare is the cheap little part that's impossible to find: when it runs out, the machine stops. So we secure it: stock and a backup supplier."]],
+  marc:[["Pense aussi au sourcing local : des délais courts, des échanges faciles, moins de transport. C'est parfois un peu plus cher, mais tu es livrée demain, pas dans deux mois !","Think of local sourcing too: short lead times, easy communication, less transport. Sometimes a little more expensive, but you get it tomorrow, not in two months!"],
+        ["Et la RSE : privilégie des fournisseurs locaux, écoresponsables, ou des entreprises adaptées. Nos clients nous posent la question à chaque contrat.","And CSR: favour local, eco-friendly or disability-inclusive suppliers. Our clients ask about it with every contract."]]},
+ {julie:[["La présélection, c'est passer de la long list à la short list. Garde 3 à 5 fournisseurs : assez pour les mettre en concurrence, pas trop pour bien analyser les offres.","Preselection means going from the long list to the short list. Keep 3 to 5 suppliers: enough for competition, not too many to analyse the offers properly."],
+           ["Et si l'un d'eux est en redressement judiciaire ? Son entreprise risque de fermer. C'est éliminatoire, même avec un prix imbattable.","And what if one of them is in receivership? The company may close. That's an elimination criterion, even with an unbeatable price."]],
+  sarah:[["Un fournisseur qui ferme, et moi je n'ai plus rien à commander. Pas besoin d'éplucher ses comptes : regarde juste sur Societe.com ou Infogreffe si l'entreprise va bien ou si elle est en difficulté.", "A supplier closes, and I have nothing left to order. No need to go through the accounts: just check on Societe.com or Infogreffe whether the company is doing well or struggling."], ["Ensuite, envoie-lui une RFI : un questionnaire sur sa taille, sa capacité, ses clients et ses certifications. La capacité, pour l'appro, c'est vital !", "Then send an RFI: a questionnaire about size, capacity, clients and certifications. Capacity is vital for procurement!"]],
+  marc:[["Moi, je commence toujours par les critères éliminatoires. Ce sont des conditions obligatoires : s'il en manque une, le fournisseur sort. Même s'il est le moins cher !","I always start with elimination criteria. They're mandatory conditions: miss one and the supplier is out. Even if he's the cheapest!"]]},
+ {julie:[["Jamais au feeling ! Grille multicritère : tu multiplies chaque note par son coefficient, puis tu additionnes tout. Le coefficient, c'est ce qui compte le plus pour nous.","Never on gut feeling! Scoring grid: multiply each mark by its weight, then add everything up. The weight shows what matters most to us."],
+           ["Et fixe tes critères AVANT de voir les offres. Après, ton choix n'est plus objectif.","And set your criteria BEFORE seeing the offers. After that, your choice isn't objective any more."]],
+  sarah:[["Avant de choisir, demande des échantillons et les certifications. Je préfère voir un carton qui s'ouvre aujourd'hui que cinq mille le mois prochain !","Before choosing, ask for samples and certifications. I'd rather see one box fall apart today than five thousand next month!"], ["Et les prix ? Pas trop tôt ! La RFI sert à s'informer pendant la présélection. La RFP et la RFQ, pour les devis, partent après, avec l'appel d'offres.", "And prices? Not too early! The RFI gathers information during preselection. The RFP and RFQ, for quotes, come later, with the tender."]],
+  marc:[["Le prix d'achat, c'est la partie visible. Le TCO, c'est le coût global : prix, transport, entretien et remplacement.","The purchase price is only the visible part. TCO is the total cost: price, transport, maintenance and replacement."],
+        ["Et vérifie les documents légaux, comme l'attestation URSSAF. Sinon, notre entreprise peut être tenue responsable : sanctions, litiges…","And check the legal documents, like the URSSAF certificate. Otherwise, our company can be held responsible: penalties, lawsuits…"]]}
 ];
-/* missions du directeur : MISSIONS[manche]. La première réponse est la bonne (l'ordre est mélangé à l'écran). */
+/* missions du directeur : MISSIONS[manche]. La première réponse est la bonne (l'ordre est mélangé à l'écran).
+   À partir de la manche 2, elles suivent le besoin de Sarah : 5 000 cartons par mois. */
 const MISSIONS = [
- {brief:["Rachel, bienvenue dans l'équipe ! Première mission : la logistique veut 30 nouveaux PC portables. Demande conseil à Julie, Marc et Sarah, puis reviens me dire par quoi tu commences.","Rachel, welcome to the team! First mission: logistics wants 30 new laptops. Ask Julie, Marc and Sarah for advice, then come back and tell me where you start."],
+ {brief:["Te voilà, Rachel ! Première mission : la logistique veut 30 nouveaux PC portables. Demande conseil à Julie, Marc et Sarah, puis reviens me dire par quoi tu commences.","There you are, Rachel! First mission: logistics wants 30 new laptops. Ask Julie, Marc and Sarah for advice, then come back and tell me where you start."],
   ask:["Alors, ces 30 PC pour la logistique : par quoi tu commences ?","So, these 30 laptops for logistics: where do you start?"],
-  o:[["Je demande à la logistique ce dont elle a vraiment besoin.","I ask logistics what they really need."],["J'envoie une RFQ à tous les fournisseurs que je trouve.","I send an RFQ to every supplier I find."],["Je prends le moins cher, même s'il lui manque un critère obligatoire.","I take the cheapest, even if a mandatory criterion is missing."]],
+  o:[["Je demande à la logistique ce dont elle a vraiment besoin.","I ask logistics what they really need."],["J'envoie une RFQ à tous les fournisseurs que je trouve.","I send an RFQ to every supplier I find."],["Je signe avec le premier fournisseur trouvé, on gagnera du temps.","I sign with the first supplier I find, it'll save time."]],
   ok:["Exactement. Le prescripteur d'abord, les fournisseurs ensuite. Beau début !","Exactly. The prescriber first, suppliers next. Great start!"],
   no:["Pas si vite ! On écoute d'abord le prescripteur, ici la logistique. Sans besoin clair, on achète les mauvais PC.","Not so fast! First we listen to the prescriber, here logistics. Without a clear need, we buy the wrong laptops."]},
- {brief:["Nouvelle mission : il nous faut un fournisseur d'emballages. Vois ça avec l'équipe, et reviens me voir avant de signer quoi que ce soit.","New mission: we need a packaging supplier. Check with the team, and come and see me before signing anything."],
-  ask:["Un premier fournisseur d'emballages te propose de signer dès aujourd'hui. Tu fais quoi ?","A first packaging supplier offers to sign today. What do you do?"],
-  o:[["Je finis ma long list, pour pouvoir comparer.","I finish my long list, so I can compare."],["Je signe, on gagnera du temps.","I sign, it'll save time."],["Je lance l'appel d'offres, on définira le besoin plus tard.","I launch the tender, we'll define the need later."]],
-  ok:["Bien vu. La concurrence d'abord, la signature à la fin.","Well spotted. Competition first, signing last."],
-  no:["Attention ! Le besoin, puis le sourcing et la long list. On compare toujours avant de s'engager.","Careful! The need, then sourcing and the long list. We always compare before committing."]},
- {brief:["J'ai un souci : une pièce à 12 € bloque une machine, et un seul fournisseur la fabrique. Réfléchis à une stratégie avec l'équipe.","I have a problem: a €12 part is blocking a machine, and only one supplier makes it. Think of a strategy with the team."],
-  ask:["Alors, cette pièce à 12 € avec un seul fournisseur : quelle stratégie ?","So, this €12 part with a single supplier: what strategy?"],
-  o:[["Achat critique : je fais du stock et je cherche un fournisseur de secours.","Bottleneck purchase: I build stock and look for a backup supplier."],["Achat levier : je fais jouer la concurrence.","Leverage purchase: I create competition."],["Achat simple : j'automatise la commande et je n'y pense plus.","Routine purchase: I automate the order and forget about it."]],
-  ok:["Parfait. Petit prix, mais gros risque : tu as sécurisé la production.","Perfect. Small price, big risk: you've secured production."],
-  no:["Regarde le risque, pas seulement le prix. Impact faible, risque fort : c'est un achat critique, donc on sécurise.","Look at the risk, not just the price. Low impact, high risk: it's a bottleneck purchase, so we secure it."]},
- {brief:["Il nous reste trois transporteurs. Alpha est le moins cher, mais il est en redressement judiciaire. Bêta et Gamma sont notés sur le prix et la qualité. Prépare ton choix avec l'équipe.","We have three carriers left. Alpha is the cheapest, but in receivership. Beta and Gamma are scored on price and quality. Prepare your choice with the team."],
-  ask:["Prix : coefficient 2. Qualité : coefficient 3. Bêta a 3 en prix et 5 en qualité. Gamma a 5 en prix et 3 en qualité. Alpha est en redressement judiciaire. Tu choisis qui ?","Price: weight 2. Quality: weight 3. Beta scores 3 on price and 5 on quality. Gamma scores 5 on price and 3 on quality. Alpha is in receivership. Who do you choose?"],
-  o:[["Bêta, avec 21 points.","Beta, with 21 points."],["Gamma, il a la meilleure note en prix.","Gamma, it has the best price mark."],["Alpha, c'est le moins cher.","Alpha, it's the cheapest."]],
-  ok:["Bravo ! Bêta : 3 × 2 + 5 × 3 = 21. Gamma : 5 × 2 + 3 × 3 = 19. Et Alpha était éliminé d'office.","Well done! Beta: 3 × 2 + 5 × 3 = 21. Gamma: 5 × 2 + 3 × 3 = 19. And Alpha was out from the start."],
-  no:["Refais le calcul. Bêta : 3 × 2 + 5 × 3 = 21. Gamma : 5 × 2 + 3 × 3 = 19. Et Alpha est éliminé à cause de sa santé financière.","Redo the maths. Beta: 3 × 2 + 5 × 3 = 21. Gamma: 5 × 2 + 3 × 3 = 19. And Alpha is out because of its financial health."]},
- {brief:["Dernière mission, la plus importante. On change les chaises de bureau, et on les garde 6 ans. Parles-en à l'équipe, puis donne-moi ton choix.","Last mission, the most important one. We're changing the office chairs, and keeping them for 6 years. Talk to the team, then give me your choice."],
-  ask:["La chaise A coûte 80 €, mais il faut la remplacer tous les 2 ans. La chaise B coûte 150 € et tient 6 ans. Laquelle pour 6 ans ?","Chair A costs €80 but must be replaced every 2 years. Chair B costs €150 and lasts 6 years. Which one for 6 years?"],
-  o:[["La B : 150 € au total, contre 240 € pour la A.","B: €150 in total, versus €240 for A."],["La A : 80 €, c'est presque deux fois moins cher.","A: €80, it's almost half the price."],["Je choisis celle qui me plaît, je fixerai les critères après.","I pick the one I like, I'll set the criteria later."]],
-  ok:["Voilà une vraie acheteuse ! Tu as raisonné en coût global, pas en prix d'achat. Je suis fier de toi.","Now that's a real buyer! You thought in total cost, not purchase price. I'm proud of you."],
-  no:["Pense au TCO : trois chaises A sur 6 ans, ça fait 240 €. Une seule chaise B, 150 €. Le moins cher à l'achat coûte parfois plus cher.","Think TCO: three A chairs over 6 years is €240. A single B chair, €150. The cheapest to buy can cost more."]}
+ {brief:["Sarah m'a parlé de son besoin : 5 000 cartons par mois, dans 3 semaines. Maintenant, il te faut une stratégie. Un fournisseur ou plusieurs ? Près d'ici ou loin ? Vois ça avec l'équipe.","Sarah told me about her need: 5,000 boxes a month, in 3 weeks. Now you need a strategy. One supplier or several? Nearby or far away? Talk it over with the team."],
+  ask:["Alors, pour les cartons de Sarah, les premiers dans 3 semaines : quelle stratégie ?","So, for Sarah's boxes, the first ones in 3 weeks: what strategy?"],
+  o:[["Deux fournisseurs de la région : des délais courts, et un secours si l'un des deux ferme.","Two local suppliers: short lead times, and a backup if one of them closes."],["Un seul fournisseur à l'autre bout du monde : c'est le moins cher.","A single supplier on the other side of the world: it's the cheapest."],["Un seul fournisseur, sans plan B : c'est plus simple à gérer.","A single supplier, with no plan B: it's easier to manage."]],
+  ok:["Parfait. Des délais courts et pas de dépendance : Sarah va dormir tranquille.","Perfect. Short lead times and no dependence: Sarah will sleep well."],
+  no:["Et si ce fournisseur ferme ? Et si la douane bloque tout ? Deux fournisseurs proches, c'est des délais courts et moins de dépendance.","And what if that supplier closes? What if customs blocks everything? Two nearby suppliers mean short lead times and less dependence."]},
+ {brief:["Bravo, le sourcing est fini : ta long list compte douze fournisseurs de cartons ! Place à la présélection. Demande à l'équipe comment faire le tri.","Well done, sourcing is finished: your long list has twelve box suppliers! Now for preselection. Ask the team how to sort them."],
+  ask:["Sur tes douze fournisseurs, le moins cher est en redressement judiciaire. Tu fais quoi ?","Out of your twelve suppliers, the cheapest one is in receivership. What do you do?"],
+  o:[["Je l'élimine : son entreprise risque de fermer.","I rule it out: the company may close."],["Je le garde, c'est le moins cher.","I keep it, it's the cheapest."],["Je garde les douze, on verra plus tard.","I keep all twelve, we'll see later."]],
+  ok:["Bien vu. On écarte d'abord les fournisseurs risqués, puis on garde 3 à 5 noms : ta short list.","Well spotted. First we rule out the risky suppliers, then we keep 3 to 5 names: your short list."],
+  no:["Attention ! En redressement judiciaire, il peut fermer demain. On l'élimine, puis on garde 3 à 5 fournisseurs solides : la short list.","Careful! In receivership, it could close tomorrow. We rule it out, then keep 3 to 5 solid suppliers: the short list."]},
+ {brief:["Dernière ligne droite pour les cartons de Sarah ! Deux fournisseurs sortent du lot : Bêta et Gamma. On les note sur le prix et la qualité. Prépare ton choix avec l'équipe.","Final stretch for Sarah's boxes! Two suppliers stand out: Beta and Gamma. We score them on price and quality. Prepare your choice with the team."],
+  ask:["Prix : coefficient 2. Qualité : coefficient 3. Bêta a 3 en prix et 5 en qualité. Gamma a 5 en prix et 3 en qualité. Tu choisis qui ?","Price: weight 2. Quality: weight 3. Beta scores 3 on price and 5 on quality. Gamma scores 5 on price and 3 on quality. Who do you choose?"],
+  o:[["Bêta, avec 21 points.","Beta, with 21 points."],["Gamma, il a la meilleure note en prix.","Gamma, it has the best price mark."],["Celui qui me plaît, je fixerai les critères après.","The one I like, I'll set the criteria later."]],
+  ok:["Bravo ! Bêta : 3 × 2 + 5 × 3 = 21. Gamma : 5 × 2 + 3 × 3 = 19. Sarah va avoir ses cartons. Voilà une vraie acheteuse, je suis fier de toi !","Well done! Beta: 3 × 2 + 5 × 3 = 21. Gamma: 5 × 2 + 3 × 3 = 19. Sarah will get her boxes. Now that's a real buyer, I'm proud of you!"],
+  no:["Refais le calcul. Bêta : 3 × 2 + 5 × 3 = 21. Gamma : 5 × 2 + 3 × 3 = 19. Ici, la qualité compte plus que le prix, donc c'est Bêta.","Redo the maths. Beta: 3 × 2 + 5 × 3 = 21. Gamma: 5 × 2 + 3 × 3 = 19. Here, quality matters more than price, so it's Beta."]}
 ];
 Object.assign(UI, {
-  mIntro:{fr:"Lundi, 9 h 02. Open space du 3e étage. Mickaël t'attend à ton bureau… mais Georges, ton directeur achats, veut te voir d'abord. Il a une mission pour toi !",en:"Monday, 9:02 a.m. Third-floor open space. Mickaël is waiting at your desk… but Georges, your purchasing director, wants to see you first. He has a mission for you!"},
-  mPause:{fr:n=>`Petite pause avant la manche ${n}. Georges a une nouvelle mission pour toi, et Noah une fiche, au coin IT. Tu peux revenir à ton bureau quand tu veux.`,en:n=>`A short break before round ${n}. Georges has a new mission for you, and Noah has a sheet, in the IT corner. You can go back to your desk anytime.`},
+  mIntro:{fr:"Lundi, 9 h 02. Open space du 3e étage. Tu viens à peine d'arriver que Georges, ton directeur achats, vient déjà vers toi.",en:"Monday, 9:02 a.m. Third-floor open space. You've only just arrived, and Georges, your purchasing director, is already walking up to you."},
+  mPause:{fr:n=>`Petite pause avant la manche ${n}. Georges a une nouvelle mission pour toi, et l'équipe a de nouveaux conseils. Tu peux revenir à ton bureau quand tu veux.`,en:n=>`A short break before round ${n}. Georges has a new mission for you, and the team has new tips. You can go back to your desk anytime.`},
   mGoal0:{fr:"Va voir Georges, ton directeur achats",en:"Go and see Georges, your purchasing director"},
   mGoal1:{fr:n=>`Demande conseil à Julie, Marc et Sarah : ${n}/3`,en:n=>`Ask Julie, Marc and Sarah for advice: ${n}/3`},
   mGoal2:{fr:"Retourne voir Georges avec ta réponse",en:"Go back to Georges with your answer"},
@@ -1866,12 +1910,14 @@ Object.assign(UI, {
   mTalk:{fr:"Parler",en:"Talk"}, mSit:{fr:"S'asseoir",en:"Sit down"}, mNotes:{fr:"Notes",en:"Notes"},
   mNotYet:{fr:"(Pas tout de suite… Je dois d'abord finir la mission de Georges.)",en:"(Not yet… I have to finish Georges's mission first.)"},
   mHenri:{fr:"Finis d'abord la mission de Georges. Je t'attends à ton bureau, je ne bouge pas.",en:"Finish Georges's mission first. I'll wait at your desk, I'm not going anywhere."},
-  mNoah1:{fr:"Salut Rachel ! Moi c'est Noah, de l'IT. Passe me voir après ta première manche, je te préparerai des fiches de révision.",en:"Hi Rachel! I'm Noah, from IT. Come and see me after your first round, I'll prepare revision sheets for you."},
-  mNoah:{fr:n=>`Tu tombes bien ! J'ai préparé ta fiche pour la manche ${n}. Lis-la tranquillement.`,en:n=>`Perfect timing! I've prepared your sheet for round ${n}. Take your time reading it.`},
+  mNoah1:{fr:"Salut Rachel ! Moi c'est Noah, de l'IT. Je te prépare une belle fiche de révision. Je te l'apporte après la manche 2 !",en:"Hi Rachel! I'm Noah, from IT. I'm preparing a lovely revision sheet for you. I'll bring it after round 2!"},
+  mNoah:{fr:n=>`Tu tombes bien ! Tu veux relire ta fiche sur le sourcing ? Prends ton temps.`,en:n=>`Perfect timing! Want to read your sourcing sheet again? Take your time.`},
   mNotesSub:{fr:"Ce que tes collègues t'ont appris",en:"What your colleagues taught you"},
   mNoNotes:{fr:"Rien pour l'instant. Va parler à tes collègues !",en:"Nothing yet. Go and talk to your colleagues!"},
-  bWin:{fr:n=>`Manche ${n} réussie ! Qu'est-ce que tu fais avant la suite ?`,en:n=>`Round ${n} passed! What do you do before the next one?`},
-  bLose:{fr:n=>`Manche ${n} terminée, avec quelques erreurs. Qu'est-ce que tu fais avant la suite ?`,en:n=>`Round ${n} is over, with a few mistakes. What do you do before the next one?`},
+  thSourcing:{fr:"Sourcing",en:"Sourcing"}, thPresel:{fr:"Présélection",en:"Preselection"},
+  bNext:{fr:n=>n === 2 ? "Le sourcing est fini, ta long list de fournisseurs est prête. Place à la présélection !" : "",en:n=>n === 2 ? "Sourcing is finished, your long list of suppliers is ready. Now for preselection!" : ""},
+  bWin:{fr:n=>`Manche ${n} réussie ! ${tr(UI.bNext)(n)} Qu'est-ce que tu fais avant la suite ?`,en:n=>`Round ${n} passed! ${tr(UI.bNext)(n)} What do you do before the next one?`},
+  bLose:{fr:n=>`Manche ${n} terminée, avec quelques erreurs. ${tr(UI.bNext)(n)} Qu'est-ce que tu fais avant la suite ?`,en:n=>`Round ${n} is over, with a few mistakes. ${tr(UI.bNext)(n)} What do you do before the next one?`},
   bStay:{fr:"Continuer à parler avec Mickaël",en:"Keep talking with Mickaël"},
   bTour:{fr:"Faire une pause et un tour dans l'open space",en:"Take a break and walk around the open space"},
   bNoah:{fr:"Prendre la fiche de révision de Noah",en:"Get Noah's revision sheet"}
@@ -1904,17 +1950,165 @@ function goOut(){ if (!doorOpen()) return; hintEnd = 0; S.brk = null; $("choices
 setInterval(syncDoor, 200);
 /* ---- choix entre deux manches ---- */
 function afterRound(ok){
+  const k = S.qDone/2-1; if ((k === 0 || k === 1) && !(S.cours||{})[k]) return noahComes(k, ()=>afterRound(ok));   // après les manches 2 et 4
   if (S.node === "fin" || (S.qDone||0) >= ROUNDS.length) return render();   // plus de manche à préparer
-  S.brk = {ok, sheet:false}; clearNotifs(); render();
+  S.brk = {ok}; clearNotifs(); render();
 }
 function showBreak(){
   show("narr", tr(S.brk.ok ? UI.bWin : UI.bLose)(S.qDone)); $("next").hidden = true;
   const list = [[UI.bStay, ()=>{ S.brk = null; render(); }], [UI.bTour, ()=>{ S.brk = null; MAP.enter(); }]];
-  if (!S.brk.sheet) list.push([UI.bNoah, ()=>{
-    S.brk.sheet = true; $("henri").hidden = true; $("noah").hidden = false; setExp("noah","propose");
-    openSheet(S.qDone, ()=>{ $("noah").hidden = true; $("henri").hidden = false; render(); });
-  }]);
   list.forEach(([l,fn])=>{ const b = document.createElement("button"); b.className = "choice"; b.textContent = tr(l); b.onclick = fn; $("choices").appendChild(b); });
+}
+/* ===== Les cours de Noah : COURS[0] = sourcing (après la manche 2), COURS[1] = présélection (après la manche 4) =====
+   Une page = [titre, paragraphes]. « Mot|texte » met le mot en gras ; « !texte » = exemple encadré ; « -texte » = point à retenir. */
+const COURS = [
+ {title:{fr:"Le sourcing",en:"Sourcing"}, fr:[
+  ["C'est quoi, le sourcing ?",[
+   "Le sourcing, c'est chercher tous les fournisseurs qui pourraient répondre à un besoin. Attention : à ce stade, on ne choisit encore personne, on cherche !",
+   "Il se place juste après l'expression du besoin. Après lui viennent la présélection, puis l'appel d'offres.",
+   "À quoi ça sert ?|À faire jouer la concurrence, à réduire les risques, à bien connaître le marché (les prix, les acteurs, les nouveautés) et à intégrer des critères RSE.",
+   "!Tu signes avec le premier vendeur de cartons trouvé. Six mois plus tard, il augmente ses prix de 30 %. Tu ne connais personne d'autre : tu es obligée d'accepter."]],
+  ["Les 4 étapes, dans l'ordre",[
+   "1. Analyser le besoin.|C'est toujours le départ. Le service qui exprime le besoin s'appelle le prescripteur. Pose-lui quatre questions : quoi, combien, quand, quel budget ?",
+   "!Ici, la prescriptrice, c'est Sarah. Quoi ? Des cartons solides. Combien ? 5 000 par mois. Quand ? Dans 3 semaines. Quel budget ? 2 500 € par mois maximum.",
+   "2. Analyser le marché.|Qui vend ce produit ? À quel prix ? Y a-t-il beaucoup de fournisseurs, ou très peu ?",
+   "3. Choisir la stratégie.|Un ou plusieurs fournisseurs ? Près d'ici ou loin ?",
+   "4. Rechercher les fournisseurs.|Regarde d'abord chez nous : le panel fournisseurs regroupe ceux que l'entreprise a déjà référencés. Cherche ensuite dehors : annuaires, salons professionnels, internet, CCI.",
+   "Le résultat : la long list.|C'est la liste de tous les fournisseurs trouvés. Ce n'est ni un contrat, ni une short list."]],
+  ["Choisir sa stratégie",[
+   "Single sourcing : un seul fournisseur.|La relation est forte et le prix souvent bon, car tu lui achètes beaucoup. Mais tu dépends de lui : s'il ferme, tu n'as plus rien.",
+   "Multiple sourcing : plusieurs fournisseurs pour un même produit.|Tu es moins dépendante et tu les mets en concurrence. En échange, c'est plus long à gérer.",
+   "Global sourcing : acheter à l'autre bout du monde.|Les prix sont bas, mais les délais sont longs. Il y a aussi la douane, et des risques sur la qualité et l'éthique.",
+   "Sourcing local : acheter près d'ici.|Les délais sont courts, les échanges sont faciles et il y a moins de transport. C'est parfois un peu plus cher.",
+   "!Aucune stratégie n'est parfaite, tout dépend du besoin. Sarah veut ses cartons dans 3 semaines : un bateau venu de l'autre bout du monde arriverait trop tard."]],
+  ["Réduire les risques et penser RSE",[
+   "La petite pièce qui bloque tout.|Parfois, une pièce à quelques euros peut arrêter une machine entière. Si un seul fournisseur la fabrique, le problème n'est pas son prix, c'est le risque. On sécurise avec deux réflexes : garder du stock et trouver un fournisseur de secours.",
+   "La RSE.|C'est la responsabilité de l'entreprise envers les gens et la planète. Dans un sourcing, on privilégie des fournisseurs locaux, écoresponsables, ou des entreprises adaptées, qui emploient des personnes en situation de handicap.",
+   "-Le besoin du prescripteur vient toujours en premier.",
+   "-Sourcing = chercher. Son résultat, c'est la long list.",
+   "-Panel = les fournisseurs déjà référencés par l'entreprise.",
+   "-Un seul fournisseur = un risque de dépendance."]]],
+ en:[
+  ["What is sourcing?",[
+   "Sourcing means looking for every supplier who could meet a need. Careful: at this stage we don't choose anyone yet, we search!",
+   "It comes right after the need is expressed. Preselection follows, and then the tender.",
+   "What is it for?|Creating competition, reducing risk, knowing the market well (prices, players, new products) and including CSR criteria.",
+   "!You sign with the first box seller you find. Six months later, he raises his prices by 30%. You don't know anyone else: you have to accept."]],
+  ["The 4 steps, in order",[
+   "1. Analyse the need.|It's always the starting point. The department that expresses the need is called the prescriber. Ask four questions: what, how many, when, what budget?",
+   "!Here, the prescriber is Sarah. What? Sturdy boxes. How many? 5,000 a month. When? In 3 weeks. What budget? €2,500 a month at most.",
+   "2. Analyse the market.|Who sells this product? At what price? Are there many suppliers, or very few?",
+   "3. Choose the strategy.|One supplier or several? Nearby or far away?",
+   "4. Search for suppliers.|Look in-house first: the supplier panel groups those the company has already approved. Then search outside: directories, trade shows, the internet, the Chamber of Commerce.",
+   "The outcome: the long list.|It's the list of every supplier found. It's neither a contract nor a short list."]],
+  ["Choosing your strategy",[
+   "Single sourcing: one supplier.|The relationship is strong and the price is often good, because you buy a lot. But you depend on him: if he closes, you have nothing left.",
+   "Multiple sourcing: several suppliers for the same product.|You are less dependent and you make them compete. In return, it takes longer to manage.",
+   "Global sourcing: buying from the other side of the world.|Prices are low, but lead times are long. There are also customs, and quality and ethical risks.",
+   "Local sourcing: buying nearby.|Lead times are short, communication is easy and there is less transport. It's sometimes a little more expensive.",
+   "!No strategy is perfect, it all depends on the need. Sarah wants her boxes in 3 weeks: a ship from the other side of the world would arrive too late."]],
+  ["Reducing risk and thinking CSR",[
+   "The little part that stops everything.|Sometimes a part worth a few euros can stop a whole machine. If only one supplier makes it, the problem isn't the price, it's the risk. We secure it with two habits: keeping stock and finding a backup supplier.",
+   "CSR.|It's the company's responsibility towards people and the planet. In sourcing, we favour suppliers who are local, eco-friendly, or disability-inclusive, meaning they employ people with disabilities.",
+   "-The prescriber's need always comes first.",
+   "-Sourcing = searching. Its outcome is the long list.",
+   "-Panel = the suppliers already approved by the company.",
+   "-A single supplier = a risk of dependence."]]]},
+ {title:{fr:"La présélection",en:"Preselection"}, fr:[
+  ["C'est quoi, la présélection ?",[
+   "La présélection, c'est le tri. Tu pars de la long list, avec tous les fournisseurs trouvés, et tu arrives à la short list : les 3 à 5 meilleurs.",
+   "Pourquoi 3 à 5 ?|Avec un seul, il n'y a plus de concurrence. Avec quinze, tu n'as pas le temps de bien analyser les offres.",
+   "Elle vient après le sourcing et avant l'appel d'offres. Elle t'évite de demander des devis à des fournisseurs incapables de livrer.",
+   "En pratique ?|Tu fais trois choses, dans l'ordre : tu écartes ceux qui ne vont pas, tu vérifies les autres, puis tu les notes pour les comparer.",
+   "!Tu as trouvé douze fournisseurs de cartons pour Sarah. Tu en gardes quatre, et c'est seulement à eux que tu demanderas un devis."]],
+  ["Écarter ceux qui ne vont pas",[
+   "Le critère éliminatoire.|C'est une condition obligatoire. S'il n'est pas rempli, le fournisseur sort, même s'il est le moins cher.",
+   "Le critère comparatif.|Il sert à noter ceux qui restent : le prix, la qualité, le délai…",
+   "!Il faut 5 000 cartons par mois. Un fournisseur qui n'en fabrique que 500 est éliminé, même avec un prix imbattable.",
+   "L'état de l'entreprise.|Pas besoin d'analyser ses comptes en détail. Regarde sur Societe.com ou Infogreffe et pose-toi une seule question : est-ce qu'elle va bien, ou est-ce qu'elle est en difficulté ? Une entreprise en redressement judiciaire a de gros problèmes d'argent et risque de fermer. C'est éliminatoire."]],
+  ["S'informer et vérifier",[
+   "La RFI, pour s'informer.|C'est un questionnaire envoyé pendant la présélection : taille, capacité, clients, certifications. On n'y demande pas encore de devis.",
+   "!Une bonne question de RFI : « Combien de cartons pouvez-vous fabriquer par mois ? »",
+   "La RFP et la RFQ, pour les offres.|Ce sont les demandes de proposition et de devis. Elles partent plus tard, pendant l'appel d'offres, et seulement vers la short list.",
+   "Les échantillons et les certifications.|Un fournisseur, ça se teste avant de lui faire confiance. La norme ISO 9001, par exemple, montre que l'entreprise suit une démarche qualité.",
+   "Les documents légaux.|L'attestation URSSAF montre que le fournisseur est en règle pour ses cotisations sociales. Sans vérification, notre entreprise peut être tenue responsable : sanctions, litiges."]],
+  ["Noter, comparer, choisir",[
+   "La grille multicritère.|On ne choisit jamais au feeling. Chaque critère a un coefficient : plus il compte pour nous, plus le coefficient est grand. Le score, c'est la somme des notes multipliées par leur coefficient.",
+   "!Prix : coefficient 2. Qualité : coefficient 3. Alma a 4 en prix et 2 en qualité : 4 × 2 + 2 × 3 = 14. Boréal a 2 en prix et 4 en qualité : 2 × 2 + 4 × 3 = 16. Boréal gagne.",
+   "Le TCO, ou coût global.|Le prix, plus le transport, l'entretien et le remplacement. Une imprimante à 100 € qu'on remplace chaque année coûte 500 € en 5 ans. Une imprimante à 250 € qui tient 5 ans coûte deux fois moins.",
+   "-Fixe tes critères AVANT de voir les offres, jamais après.",
+   "-Éliminatoire = obligatoire. Comparatif = une note.",
+   "-Présélection = trier. Son résultat, c'est la short list."]]],
+ en:[
+  ["What is preselection?",[
+   "Preselection is sorting. You start from the long list, with every supplier found, and you end up with the short list: the best 3 to 5.",
+   "Why 3 to 5?|With only one, there is no competition left. With fifteen, you don't have time to analyse the offers properly.",
+   "It comes after sourcing and before the tender. It saves you from asking for quotes from suppliers who can't deliver.",
+   "In practice?|You do three things, in order: you rule out the wrong ones, you check the others, then you score them to compare.",
+   "!You found twelve box suppliers for Sarah. You keep four, and only those four will be asked for a quote."]],
+  ["Ruling out the wrong ones",[
+   "The elimination criterion.|It's a mandatory condition. If it isn't met, the supplier is out, even if he's the cheapest.",
+   "The comparison criterion.|It's used to score the ones who are left: price, quality, lead time…",
+   "!We need 5,000 boxes a month. A supplier who can only make 500 is ruled out, even with an unbeatable price.",
+   "The company's condition.|No need to analyse the accounts in detail. Look on Societe.com or Infogreffe and ask yourself one question: is it doing well, or is it struggling? A company in receivership has serious money problems and may close. That's an elimination criterion."]],
+  ["Getting information and checking",[
+   "The RFI, to get information.|It's a questionnaire sent during preselection: size, capacity, clients, certifications. We don't ask for a quote yet.",
+   "!A good RFI question: “How many boxes can you make per month?”",
+   "The RFP and RFQ, to get offers.|These are requests for proposal and for quotation. They go out later, during the tender, and only to the short list.",
+   "Samples and certifications.|A supplier has to be tested before you trust them. The ISO 9001 standard, for example, shows that the company follows a quality approach.",
+   "Legal documents.|The URSSAF certificate shows that the supplier is up to date with social security contributions. Without this check, our company can be held responsible: penalties, lawsuits."]],
+  ["Scoring, comparing, choosing",[
+   "The scoring grid.|We never choose on gut feeling. Each criterion has a weight: the more it matters to us, the bigger the weight. The score is the sum of the marks multiplied by their weight.",
+   "!Price: weight 2. Quality: weight 3. Alma scores 4 on price and 2 on quality: 4 × 2 + 2 × 3 = 14. Boreal scores 2 on price and 4 on quality: 2 × 2 + 4 × 3 = 16. Boreal wins.",
+   "TCO, or total cost.|The price, plus transport, maintenance and replacement. A €100 printer replaced every year costs €500 over 5 years. A €250 printer that lasts 5 years costs half as much.",
+   "-Set your criteria BEFORE seeing the offers, never after.",
+   "-Elimination = mandatory. Comparison = a score.",
+   "-Preselection = sorting. Its outcome is the short list."]]]}
+];
+Object.assign(UI, {
+  cPage:{fr:(n,t)=>`Générée par ${SOFT} · page ${n} sur ${t}`,en:(n,t)=>`Generated by ${SOFT} · page ${n} of ${t}`}, cBack:{fr:"◂ Retour",en:"◂ Back"}, cNext:{fr:"Page suivante ▸",en:"Next page ▸"}, cKeep:{fr:"À retenir",en:"Remember"}, cEx:{fr:"Exemple",en:"Example"},
+  cIn:[{fr:`Hé Rachel ! Les deux manches de sourcing sont finies. Je lance une mise à jour sur ${SOFT} : elle va te préparer une belle fiche de révision.`,en:`Hey Rachel! Both sourcing rounds are done. I'm running an update on ${SOFT}: it'll prepare a lovely revision sheet for you.`},
+       {fr:`Et voilà, la présélection est finie aussi ! Dernière mise à jour sur ${SOFT}, et dernière fiche de révision. Celle-là, garde-la bien.`,en:`There we go, preselection is done too! One last update on ${SOFT}, and one last revision sheet. Hold on to this one.`}],
+  cSubj:{fr:["Objet : Ta fiche de révision · Le sourcing","Objet : Ta fiche de révision · La présélection"],en:["Subject: Your revision sheet · Sourcing","Subject: Your revision sheet · Preselection"]},
+  cLoad:{fr:"Mise à jour en cours… Ta fiche arrive !",en:"Update in progress… Your sheet is on its way!"},
+  cPath:{fr:["Besoin","Sourcing","Présélection","Appel d'offres"],en:["Need","Sourcing","Preselection","Tender"]},
+  cOut:[{fr:"Voilà, tout le sourcing est là ! Si tu veux relire ta fiche, passe me voir au coin IT.",en:"There, that's all of sourcing! If you want to read your sheet again, come and see me in the IT corner."},
+        {fr:"Avec ces deux fiches, tu es prête. Bravo Rachel, tu as fait un sacré chemin !",en:"With these two sheets, you're ready. Well done Rachel, you've come a long way!"}]
+});
+/* le cours s'ouvre en grand, page par page */
+let coursPage = null;
+function openCourse(k, cb){
+  const C = COURS[k], box = $("fiche"), list = $("ficheList"), P = ()=>C[LANG] || C.fr; let p = 0;
+  const el = (tag, cls, txt)=>{ const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+  const draw = ()=>{
+    const [h, L] = P()[p], n = P().length; box.dataset.k = k; $("ficheTitle").textContent = `${tr(NOAH.ficheTitle)} · ${tr(C.title)}`; $("ficheSub").textContent = tr(UI.cPage)(p+1, n); list.innerHTML = "";
+    const li = el("li"), ico = [["🔍","🪜","🧭","🛡️"],["🗂️","🚦","📋","⚖️"]][k][p];
+    if (!p){ const w = el("div","cpath"); tr(UI.cPath).forEach((s,i)=>w.append(el("span", i === k+1 ? "on" : "", s))); li.append(w); }
+    const ti = el("h4"); ti.append(el("i","",ico), h); li.append(ti); let keep = null;
+    L.forEach(x=>{
+      if (x[0] === "-"){ if (!keep){ li.append(keep = el("div","ckeep")); keep.append(el("b","",t("cKeep"))); } keep.append(el("p","",x.slice(1))); return; }
+      const ex = x[0] === "!", [a, b] = (ex ? t("cEx")+(LANG === "fr" ? " :" : ":")+"|"+x.slice(1) : x).split("|"), d = el("p", ex ? "cex" : x.includes("|") ? "cbox" : "cintro"); if (b){ d.append(el("b","",a), " "+b); } else d.textContent = a; li.append(d);
+    });
+    list.append(li); $("ficheBack").hidden = !p; $("ficheBack").textContent = t("cBack"); $("ficheDone").textContent = p < n-1 ? t("cNext") : tr(NOAH.done); topFiche();
+  };
+  coursPage = d => { if (p+d >= P().length) return false; p = Math.max(0, p+d); draw(); return true; };
+  ficheCb = ()=>{ coursPage = null; box.classList.remove("cours"); $("ficheBack").hidden = true; cb(); };
+  box.classList.add("cours"); box.hidden = false; draw();
+}
+/* Noah vient deux fois : après la manche 2 (sourcing) et après la manche 4 (présélection). Mise à jour b2wise, puis la fiche. */
+function noahComes(k, then){
+  S.cours = S.cours || {}; S.cours[k] = true; clearNotifs(); const back = ()=>{ cast("henri"); then(); };
+  S.interrupt = {i:0, steps:[{who:"noah", cast:"noah", exp:{noah:"propose", rachele:"neutre"}, text:UI.cIn[k]}], then:()=>{
+    const G = S; S.inQcm = true; $("next").hidden = true; setExp("noah","concentre"); show("noah", t("cLoad"));
+    $("updFrom").textContent = tr(NOAH.mailFrom); $("updNow").textContent = t("now"); $("updSubj").textContent = tr(UI.cSubj)[k]; $("updBody").textContent = tr(NOAH.loading);
+    $("updMail").hidden = false; $("updMail").classList.add("loading"); playFile("notif", .8);
+    setTimeout(()=>{
+      $("updMail").hidden = true; $("updMail").classList.remove("loading"); if (S !== G) return;
+      setExp("noah","bienveillant");
+      openCourse(k, ()=>{ S.inQcm = false; S.interrupt = {i:0, steps:[{who:"noah", exp:{noah:"sourire", rachele:"sourire"}, text:UI.cOut[k]}], then:back}; render(); $("next").focus({preventScroll:true}); });
+    }, 2800);
+  }};
+  render();
 }
 /* fiche : notions de la manche r, ou carnet des conseils déjà reçus */
 let ficheCb = null;
@@ -1927,6 +2121,14 @@ function fillFiche(title, sub, items, cb){
 function topFiche(){ $("ficheDone").focus({preventScroll:true}); $("fiche").scrollTop = 0; $("fiche").firstElementChild.scrollTop = 0; }
 const openSheet = (r, cb)=>fillFiche(`${tr(NOAH.ficheTitle)} · ${t("round")} ${r+1}`, tr(NOAH.ficheSub), ROUNDS[r].map(q=>q.x), cb);
 
+/* ===== L'accueil de Georges, au tout début : [qui, français, anglais] ===== */
+const WELCOME = [
+  ["georges","Bonjour Rachel, et bienvenue chez Innovatech ! Moi, c'est Georges, ton directeur achats. Toute l'entreprise et toute l'équipe sont très heureuses de t'accueillir.","Hello Rachel, and welcome to Innovatech! I'm Georges, your purchasing director. The whole company and the whole team are very happy to have you with us."],
+  ["georges","Mais je préfère être honnête : en ce moment, la production a de gros besoins, et elle compte sur nous. Tu te dois d'être à la hauteur.","But I'd rather be honest: right now, production has major needs, and it's counting on us. You have to be up to the job."],
+  ["georges","Je prie pour que ton expérience et ton professionnalisme suffisent à épauler la production. Et entre nous, j'y crois.","I'm praying that your experience and your professionalism will be enough to support production. And between you and me, I believe they will."],
+  ["georges","Alors bonne chance, et bon courage ! Quand tu es prête, viens me voir à mon bureau : j'ai une première mission pour toi.","So good luck, and hang in there! When you're ready, come and see me at my desk: I have a first mission for you."],
+  ["rachele","(Être à la hauteur… Allez Rachel, tu vas leur montrer !)","(Be up to the job… Come on Rachel, you'll show them!)"]
+];
 /* ===== Les collègues qui se promènent : name = prénom et métier, hi = bulle quand Rachel passe, lines = ce qu'ils disent (à tour de rôle) ===== */
 const PNJ = {
   leo:{name:["Léo · Monteur pompes","Léo · Pump Assembler"], hi:["Salut !","Hi!"], lines:[
@@ -2140,7 +2342,7 @@ const MAP = (()=>{
   const free = (x,y)=>{
     if (x < 22 || x > F.W-22 || y < WALL+16 || y > F.H-14) return false;
     for (const b of F.b) if (x > b[0]-13 && x < b[0]+b[2]+13 && y > b[1]-5 && y < b[1]+b[3]+9) return false;
-    for (const n of NPC) if (!n.seat && Math.abs(x-n.x) < 23 && Math.abs(y-n.y) < 14) return false;
+    for (const n of NPC) if (!n.seat && !n.roam && Math.abs(x-n.x) < 23 && Math.abs(y-n.y) < 14) return false;
     for (const n of extras) if (n.act === "post" && !n.seat && Math.abs(x-n.x) < 23 && Math.abs(y-n.y) < 13) return false;
     return true;
   };
@@ -2186,7 +2388,17 @@ const MAP = (()=>{
     const st = Math.min(l,e.v*dt/Math.hypot(X/l,Y/l/1.25)); e.x += X/l*st; e.y += Y/l*st; e.ang = Math.atan2(X,Y*.8); e.moving = true; e.ph += dt*8.5; return false;
   }
   const rise = e => { if (e.seat){ e.seat = null; e.hop = .3; } e.si = null; };
+  /* le tout début : Georges vient accueillir Rachel à l'entrée, puis retourne s'asseoir à son bureau */
+  const BOSS = NPC_ALL.find(n=>n.id === "georges"), HOME = {x:BOSS.x, y:BOSS.y, seat:BOSS.seat};
+  function bossHome(){ Object.assign(BOSS,HOME,{roam:false,moving:false,path:null}); }
+  function bossGreets(){ Object.assign(BOSS,{x:812,y:784,seat:null,roam:true,moving:false,path:null,ang:-1.57}); me.x = 752; me.y = 786; me.ang = 1.57; }
+  function bossWalk(dt){
+    BOSS.hop = Math.max(0,(BOSS.hop||0)-dt); if (!BOSS.roam || !BOSS.path) return; const p = BOSS.path[0]; if (!p){ bossHome(); BOSS.hop = .3; return; }
+    const X = p.x-BOSS.x, Y = p.y-BOSS.y, l = Math.hypot(X,Y); if (l < 4){ BOSS.path.shift(); return; }
+    const st = Math.min(l,150*dt*l/Math.hypot(X,Y/1.25)); BOSS.x += X/l*st; BOSS.y += Y/l*st; BOSS.ang = Math.atan2(X,Y*.8); BOSS.moving = true; BOSS.ph = (BOSS.ph||0)+dt*9.5;
+  }
   function live(dt,tm){
+    bossWalk(dt);
     extras.forEach((e,i)=>{
       const dx = me.x-e.x, dy = me.y-e.y, d = flat(dx,dy), chat = talk && talk.who === e.id, held = chat || goalNpc === e.id;
       e.cool = Math.max(0,e.cool-dt); e.moving = false; e.wave = false; e.mug = Math.max(0,e.mug-dt); e.hop = Math.max(0,e.hop-dt); if (e.say && (e.say.s -= dt) <= 0) e.say = null;
@@ -2303,7 +2515,7 @@ const MAP = (()=>{
     if (up){
       TEAM.forEach(k=>{ if (!seen[k] && stage() > 0) add(k,"#e08a2e","!"); });
       if (stage() === 0 || stage() === 2) add("georges","#3f8f7a","!");
-      if (round() > 0 && !seen.noah) add("noah","#2e9e4f","?");
+      if ((S.cours||{})[0] && !seen.noah) add("noah","#2e9e4f","?");
       if (!mustTour()) a.push({X:CHAIR[0],Y:CHAIR[1]*SY-82,c:"#d9604a",s:"♥"});
       if (!mustTour() && q.st < 3) a.push({X:L.X,Y:L.top-16,c:"#4f7fae",s:"▼"});
     } else {
@@ -2326,7 +2538,7 @@ const MAP = (()=>{
     const K = P.k, X0 = Math.max(0,(cam.x-P.x0)*K), Y0 = Math.max(0,(cam.y-P.y0)*K), WW = Math.min(I.fond.width-X0,vw*K), HH = Math.min(I.fond.height-Y0,vh*K); g.drawImage(I.fond,X0,Y0,WW,HH,X0/K+P.x0,Y0/K+P.y0,WW/K,HH/K);
     /* noms des zones, peints au sol */
     g.textAlign = "center"; g.lineJoin = "round"; F.names.forEach(([fr,en,x,y])=>{ if (x < cam.x-120 || x > cam.x+vw+120) return; g.save(); g.translate(x,y*SY); g.scale(1,.8); g.font = "600 19px Fredoka,Nunito,sans-serif"; g.lineWidth = 5; g.strokeStyle = "#fffaf0cc"; const s = LANG === "en" ? en : fr; g.strokeText(s,0,0); g.fillStyle = FL === "bureau" ? "#8a5a36" : "#4c6a78"; g.fillText(s,0,0); g.restore(); });
-    if (FL === "bureau"){ g.font = "600 13.5px Fredoka,Nunito,sans-serif"; g.fillStyle = "#2f7a66"; g.fillText(LANG === "en" ? "Welcome Rachel!" : "Bienvenue Rachel !",760,30); }
+    if (FL === "bureau"){ g.font = "600 12.5px Fredoka,Nunito,sans-serif"; g.fillStyle = "#2f7a66"; g.fillText(LANG === "en" ? "Welcome Rachel!" : "Bienvenue Rachel !",757,29); }
     if (path && path.length){ const p = path[path.length-1], s = 1+Math.sin(tm/160)*.15; el(g,p.x,p.y*SY,11*s,7*s,null,2.6,"#ffffffdd"); }
     /* vie du décor */
     if (FL === "bureau"){ const on = extras.some(e=>e.act === "cafe" && e.step); for (let i=0;i<(on?6:2);i++){ const q = (tm/(on?1300:2400)+i/(on?6:2))%1; el(g,864+Math.sin(q*7+i)*2.5,66-q*24,1.6+q*3.4,1.6+q*3.4,`rgba(255,255,255,${(1-q)*(on?.6:.35)})`); } }
@@ -2335,7 +2547,7 @@ const MAP = (()=>{
     /* personnages et meubles, du fond vers l'avant */
     const L = [], put = (y,X,Y,f)=>L.push([y,f,X,Y]);
     put(me.seat ? me.seat[1] : me.y, me.seat ? me.seat[0] : me.x, (me.seat ? me.seat[1]-20 : me.y)*SY, ()=>puppet("rachel",me.x,me.y*SY,{ang:me.ang,ph:me.ph,moving:me.moving,tm,sit:me.seat,hop:me.hop}));
-    NPC.forEach(n=>{ const by = near && near.id === n.id; hiT[n.id] = by ? hiT[n.id] || tm : 0; const hello = by && (tm-hiT[n.id] < 1900 || (talk && talk.lines[talk.i][0] === n.id)), v = vis(n), A = {down:0,right:1.57,up:3.14,left:-1.57}[n.dir]; put(n.seat ? n.seat[1] : n.y,v.X,v.Y,()=>puppet(n.id,n.x,n.y*SY,{ang:by && !n.seat ? Math.atan2(me.x-n.x,Math.max(20,me.y-n.y)) : A,ph:0,moving:false,tm,hello,sit:n.seat})); });
+    NPC.forEach(n=>{ const by = near && near.id === n.id; hiT[n.id] = by ? hiT[n.id] || tm : 0; const hello = by && (tm-hiT[n.id] < 1900 || (talk && talk.lines[talk.i][0] === n.id)), v = vis(n), A = {down:0,right:1.57,up:3.14,left:-1.57}[n.dir]; put(n.seat ? n.seat[1] : n.y,v.X,v.Y,()=>puppet(n.id,n.x,n.y*SY,{ang:n.roam ? n.ang : by && !n.seat ? Math.atan2(me.x-n.x,Math.max(20,me.y-n.y)) : A,ph:n.ph||0,moving:!!n.moving,tm,hello:n.roam ? !!talk && talk.lines[talk.i][0] === n.id && talk.i < 2 : hello,sit:n.seat,hop:n.hop||0})); });
     extras.forEach(e=>{ const v = vis(e); if (v.X < cam.x-50 || v.X > cam.x+vw+50) return; put(e.seat ? e.seat[6] || e.seat[1] : e.y,v.X,v.Y,()=>puppet(e.id,e.x,e.y*SY,{ang:e.ang,ph:e.ph,moving:e.moving,tm,hello:e.wave,sit:e.seat,hop:e.hop,mug:e.mug>0})); });
     const chars = L.slice(); P.L.forEach(([b,x,y,w,h,ax,ay])=>{ if (x > cam.x+vw || x+w < cam.x || y > cam.y+vh || y+h < cam.y) return; if (chars.some(c=>c[0] < b && c[2]+30 > x && c[2]-30 < x+w && c[3]+6 > y && c[3]-90 < y+h)) L.push([b,()=>g.drawImage(I.meubles,ax,ay,w*K,h*K,x,y,w,h)]); });
     L.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
@@ -2379,7 +2591,7 @@ const MAP = (()=>{
     { const dl = Math.hypot(F.lift[0]-me.x,F.lift[1]-me.y); if (dl < 44 && dl < bd) best = {id:"lift"}; }
     if (!best || extras.some(e=>e.id === goalNpc)){ let b2 = 74; extras.forEach(e=>{ const d = flat(e.x-me.x,e.y-me.y)-(e.id === goalNpc ? 40 : 0); if (d < b2){ b2 = d; best = e; } }); }
     if ((best && best.id) !== (near && near.id)){ near = best; btn(); }
-    if (goalNpc && !path && !busy){ const w = goalNpc; goalNpc = null; if (near && near.id === w) act(); }
+    if (goalNpc && !path && !busy && !(goalNpc === "georges" && BOSS.roam)){ const w = goalNpc; goalNpc = null; if (near && near.id === w) act(); }
     draw(tm);
   }
   function btn(){ const b = $("mAct"); b.hidden = !near; if (near) b.textContent = near.id === "desk" ? t("mSit") : near.id === "lift" ? t("mLift") : `${t("mTalk")} · ${first(near.id)}`; }
@@ -2401,7 +2613,7 @@ const MAP = (()=>{
     const out = []; let cur = {x:sx,y:sy}, i = 0; while (i < r.length){ let j = r.length-1; while (j > i && !see(cur,r[j])) j--; out.push(r[j]); cur = r[j]; i = j+1; }
     return out;
   }
-  const tap = id=>{ const n = id === "desk" ? DESK : id === "lift" ? lift() : who(id); if (!n) return; goalNpc = id; path = route(n.x,n.y,id === "desk" || id === "lift" ? 0 : n.seat ? 0 : 54); };
+  const tap = id=>{ const n = id === "desk" ? DESK : id === "lift" ? lift() : id === "georges" && BOSS.roam ? HOME : who(id); if (!n) return; goalNpc = id; path = route(n.x,n.y,id === "desk" || id === "lift" ? 0 : n.seat ? 0 : 54); };
   cv.addEventListener("pointerdown", e=>{
     if (talk || moving || me.seat) return; cv.focus({preventScroll:true});
     const r = cv.getBoundingClientRect(), X = cam.x+(e.clientX-r.left)/zoom, Y = cam.y+(e.clientY-r.top)/zoom, L = F.lift;
@@ -2426,7 +2638,7 @@ const MAP = (()=>{
   addEventListener("blur", ()=>{ keys = {}; ju(); });
 
   /* ---- l'ascenseur : écran noir, puis l'autre étage ---- */
-  function setFloor(f,x,y,ang){ FL = f; F = FLOORS[f]; NPC = NPC_ALL.filter(n=>n.f === f); extras = EXTRA.filter(e=>e.f === f); Object.assign(me,{x,y,ang,moving:false,seat:null}); near = null; path = null; goalNpc = null; snap = true; load(f); minis(f); }
+  function setFloor(f,x,y,ang){ bossHome(); FL = f; F = FLOORS[f]; NPC = NPC_ALL.filter(n=>n.f === f); extras = EXTRA.filter(e=>e.f === f); Object.assign(me,{x,y,ang,moving:false,seat:null}); near = null; path = null; goalNpc = null; snap = true; load(f); minis(f); }
   const RIDE = 4500;                                        // durée du trajet (ms) : le temps d'entendre la musique d'ascenseur
   let trip = null;
   function ride(){
@@ -2475,6 +2687,7 @@ const MAP = (()=>{
   function act(){
     if (!near || talk || moving || me.seat) return;
     const id = near.id, r = round(), N = who(id);
+    if (id === "georges" && BOSS.roam) bossHome();
     if (N){ const v = vis(N); me.ang = Math.atan2(v.X-me.x,(v.Y/SY-me.y)*.55); }
     if (id === "lift") return ride();
     if (id === "rene") return talkRene();
@@ -2499,7 +2712,7 @@ const MAP = (()=>{
       return say([...(st === 0 ? first : []), ["georges",L2(M.ask),opts]], ()=>{ if (Q().st === 0 && !S.liftTip){ S.liftTip = true; say([["georges",UI.mLiftTip]]); } });
     }
     if (id === "henri") return say([["henri",UI.mHenri]]);
-    if (id === "noah") return r === 0 ? say([["noah",UI.mNoah1]]) : say([["noah",()=>tr(UI.mNoah)(r+1)]], ()=>{ seen.noah = true; openSheet(r, ()=>{ refresh(); cv.focus({preventScroll:true}); }); });
+    if (id === "noah") return say([["noah",!(S.cours||{})[0] ? UI.mNoah1 : ()=>tr(UI.mNoah)(r+1)]], ()=>{ seen.noah = true; if ((S.cours||{})[0]) openCourse(0, ()=>{ refresh(); cv.focus({preventScroll:true}); }); });
     say(TIPS[r][id].map(([fr,en])=>[id,{fr,en}]), ()=>{
       if (seen[id]) return;
       seen[id] = true; COVER[id].forEach(i=>{ const q = ROUNDS[r][i]; if (q) note(q.x); }); sfx("good"); refresh();
@@ -2515,7 +2728,9 @@ const MAP = (()=>{
     const again = round() || S.out; S.out = true; setFloor("bureau", again ? DESK.x : F0.start[0], again ? DESK.y : F0.start[1], again ? 0 : Math.PI);
     $("mapwrap").hidden = false; $("stage").classList.add("mapping","walking"); size();
     cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick);
-    say([["narr", !again ? UI.mIntro : ()=>round() ? tr(UI.mPause)(round()+1)+(Q().st < 3 ? " "+t("mPauseR") : "") : t("mBack")]]);
+    bossHome();
+    if (!again){ bossGreets(); snap = true; return say([["narr",UI.mIntro], ...WELCOME.map(l=>[l[0],{fr:l[1],en:l[2]}])], ()=>{ BOSS.path = plan(BOSS.x,BOSS.y,HOME.x,HOME.y); }); }
+    say([["narr", ()=>round() ? tr(UI.mPause)(round()+1)+(Q().st < 3 ? " "+t("mPauseR") : "") : t("mBack")]]);
   }
   const F0 = FLOORS.bureau;
   function leave(){ if (S) S.map = false; talk = null; moving = false; me.seat = null; cancelAnimationFrame(raf); $("mapwrap").hidden = true; $("stage").classList.remove("mapping","walking"); }
