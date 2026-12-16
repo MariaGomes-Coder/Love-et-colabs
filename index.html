@@ -669,14 +669,18 @@ const CHARS = {
 };
 const FACES = {neutre:"◡", sourire:"ᵔᴗᵔ", gene:"˘︹˘", rougit:"⁄ᴗ⁄", fache:"︶︿︶"};
 
+/* M0 : Mickaël se présente, Rachel répond, puis Sarah arrive. Ensuite f0, f1… : ses phrases tirées au sort. */
 const SCRIPT = {
-  n1:{who:"narr", text:"Lundi, 9 h 02. Open space du 3e étage. Les Achats et la Supply partagent enfin le même plateau.", next:"f0"}
+  M0:{who:"henri", noCount:true, exp:{henri:"sourire", rachele:"rougit"}, text:"Re-bonjour Rachel ! Ce matin, tout est allé très vite, alors je me présente comme il faut : Mickaël, de la supply. Les stocks, les livraisons, les plannings, c'est moi. On va beaucoup travailler ensemble.",
+    choices:[{t:"« Enchantée, Mickaël ! Moi, c'est Rachel, la nouvelle acheteuse. J'ai hâte de travailler avec toi. »", love:5, next:"f0"},
+      {t:"« Enchantée ! Alors c'est toi que j'appelle quand une livraison est en retard ? »", love:5, next:"f0"},
+      {t:"« Bonjour. Merci, mais j'ai beaucoup de travail qui m'attend. »", love:0, next:"f0"}]}
 };
 
 /* ===== Les phrases de Mickaël : tirées au sort à chaque partie (2 par manche, plus une à la fin) ===== */
 const FLIRTS = [
-  {exp:"sourire",  fr:"Alors, cette première semaine ? Si quelqu'un t'embête, tu peux venir te plaindre à la supply. Surtout à moi.",
-   en:"So, how's your first week? If anyone bothers you, you can come and complain to Supply. Especially to me."},
+  {exp:"sourire",  fr:"Alors, cette première journée ? Si quelqu'un t'embête, tu peux venir te plaindre à la supply. Surtout à moi.",
+   en:"So, how's your first day? If anyone bothers you, you can come and complain to Supply. Especially to me."},
   {exp:"sourire",  fr:"Tu t'adaptes vite, dis donc. Moi il m'a fallu trois mois pour comprendre le logiciel de stock, alors un peu d'aide de ta part ne serait pas de refus.",
    en:"You're settling in fast! It took me three months to understand the stock software, so a little help from you wouldn't hurt."},
   {exp:"charmeur", fr:"Ta présentation fournisseurs était vraiment claire. Tu pourrais me la refaire, mais autour d'un verre ?",
@@ -700,7 +704,7 @@ const FLIRTS = [
 ];
 /* réponses de Rachel écrites par l'illustratrice : froide (−5) / joueuse (+5) / corpo (+10) — même ordre que FLIRTS */
 const REPLIES = [
-  [{fr:"« Tout va bien, merci. Je saurai gérer seule. »",en:"“All good, thanks. I can handle it myself.”",love:-5},{fr:"« Et si c'est toi qui m'embêtes, je vais me plaindre à qui ? »",en:"“And if you're the one bothering me, who do I complain to?”",love:5},{fr:"« Très bonne semaine, merci ! C'est rassurant de savoir que la supply veille sur moi. »",en:"“A great week, thanks! It's reassuring to know Supply is looking out for me.”",love:10}],
+  [{fr:"« Tout va bien, merci. Je saurai gérer seule. »",en:"“All good, thanks. I can handle it myself.”",love:-5},{fr:"« Et si c'est toi qui m'embêtes, je vais me plaindre à qui ? »",en:"“And if you're the one bothering me, who do I complain to?”",love:5},{fr:"« Très bonne journée, merci ! C'est rassurant de savoir que la supply veille sur moi. »",en:"“A great week, thanks! It's reassuring to know Supply is looking out for me.”",love:10}],
   [{fr:"« Il y a un tutoriel sur l'intranet. Il est très bien fait. »",en:"“There's a tutorial on the intranet. It's very well made.”",love:-5},{fr:"« Trois mois ? Je vais devoir te donner des cours particuliers, alors. »",en:"“Three months? I'll have to give you private lessons, then.”",love:5},{fr:"« Avec plaisir, je te montrerai mes astuces. Ça me fera une bonne excuse pour passer à la supply. »",en:"“With pleasure, I'll show you my tricks. It'll give me a good excuse to drop by Supply.”",love:10}],
   [{fr:"« Je t'envoie le PowerPoint par mail, ce sera plus simple. »",en:"“I'll email you the PowerPoint, it'll be easier.”",love:-5},{fr:"« Seulement si c'est toi qui paies la tournée. Les achats, ça négocie toujours. »",en:"“Only if you buy the round. Purchasing always negotiates.”",love:5},{fr:"« Merci, ça me touche ! On peut en reparler, je suis sûre qu'on trouvera un moment. »",en:"“Thanks, that's sweet! Let's talk about it, I'm sure we'll find a moment.”",love:10}],
   [{fr:"« Je préfère qu'on reste sur les fournisseurs, si ça ne te dérange pas. »",en:"“I'd rather we stick to suppliers, if you don't mind.”",love:-5},{fr:"« Attention, une perle rare, ça se mérite. Il faut passer la présélection. »",en:"“Careful, a rare gem has to be earned. You'll need to pass preselection.”",love:5},{fr:"« C'est gentil, ça fait plaisir pour une nouvelle. Et j'ai aussi l'impression d'être bien tombée. »",en:"“That's kind, it's nice to hear as a newcomer. And I feel I landed in the right place too.”",love:10}],
@@ -714,7 +718,7 @@ const REPLIES = [
 ];
 /* versions de chaque phrase selon l'humeur de Mickaël : 1 = moins dragueur (après une réponse méchante), 2 = corpo (si on ne le drague toujours pas) */
 const FLIRT_MOODS = [
-  [{fr:"Alors, cette première semaine ? Si tu as le moindre souci, la supply est là pour t'aider.",en:"So, how's your first week? If you have any problem at all, Supply is here to help."},{fr:"Bonjour Rachel. Comment se passe ta première semaine ? N'hésite pas à remonter tes difficultés à la supply.",en:"Hello Rachel. How is your first week going? Feel free to report any difficulties to Supply."}],
+  [{fr:"Alors, cette première journée ? Si tu as le moindre souci, la supply est là pour t'aider.",en:"So, how's your first day? If you have any problem at all, Supply is here to help."},{fr:"Bonjour Rachel. Comment se passe ta première journée ? N'hésite pas à remonter tes difficultés à la supply.",en:"Hello Rachel. How is your first day going? Feel free to report any difficulties to Supply."}],
   [{fr:"Tu t'adaptes vite. Il m'a fallu trois mois pour maîtriser le logiciel de stock… si tu as des astuces, je suis preneur.",en:"You're settling in fast. It took me three months to master the stock software… if you have tips, I'm all ears."},{fr:"Tu prends vite tes marques. Si tu as des astuces sur le logiciel de stock, partage-les avec l'équipe.",en:"You're finding your feet quickly. If you have tips on the stock software, share them with the team."}],
   [{fr:"Ta présentation fournisseurs était vraiment claire. Tu pourrais me la refaire, à l'occasion ?",en:"Your supplier presentation was really clear. Could you walk me through it again sometime?"},{fr:"Ta présentation fournisseurs était claire. Tu pourras l'envoyer à toute l'équipe supply ?",en:"Your supplier presentation was clear. Could you send it to the whole Supply team?"}],
   [{fr:"Tu aimes le sourcing ? On voit que tu es passionnée, c'est agréable de travailler avec toi.",en:"Do you like sourcing? You can tell you're passionate, it's nice working with you."},{fr:"Tu aimes le sourcing ? Ton travail est apprécié par la supply, en tout cas.",en:"Do you like sourcing? Supply appreciates your work, anyway."}],
@@ -735,7 +739,7 @@ const APOLOGY = [
 function buildFlirts(){
   for (const k in SCRIPT) if (k[0] === "f" || k[0] === "a") delete SCRIPT[k];
   for (const k in SCRIPT_EN) if (k[0] === "f") delete SCRIPT_EN[k];
-  const order = shuffle(FLIRTS.map((_,i)=>i)).slice(0, QCM_EVERY*ROUNDS.length + 1);
+  const order = shuffle(FLIRTS.map((_,i)=>i)).slice(0, QCM_EVERY*(ROUNDS.length-1) + 1);   // la manche 1 suit la visite de Sarah
   order.forEach((fi, k)=>{
     const F = FLIRTS[fi], R = shuffle(REPLIES[fi]);   // ses 3 réponses, dans un ordre mélangé
     const next = k === order.length-1 ? "fin" : "f"+(k+1);
@@ -747,27 +751,8 @@ function buildFlirts(){
 }
 
 const SCRIPT_EN = {
-  n1:{text:"Monday, 9:02 a.m. Third-floor open space. Purchasing and Supply Chain finally share the same floor."},
-  n2:{text:"Hi! Are you the new buyer? I'm Mickaël, from Supply Chain. I have a feeling we'll be talking a lot."},
-  n3:{text:"(He's kind of cute… What do I say?)", choices:["“Nice to meet you! I hope you're more patient than my suppliers.”","“If you're here to chase me about orders, this is off to a bad start.”","“Yeah, hi. Sorry, I've got 40 emails to deal with.”"]},
-  n4a:{text:"Patient, yes. Except when a container gets stuck in Rotterdam."},
-  n4b:{text:"Ah… okay. I'll come back with croissants, then."},
-  n4c:{text:"No worries, I'll let you work. Good luck!"},
-  n5:{text:"A little later. Mickaël comes back and perches on the corner of your desk."},
-  n6:{text:"What are you up to this weekend?", choices:["“Nothing planned… and you?”","“Revising my Incoterms. Living the dream.”","“Why, do you need my schedule for the S&OP?”"]},
-  n7a:{text:"Me neither. Funny, that."},
-  n7b:{text:"Ha! I knew you were my kind of person."},
-  n7c:{text:"Uh, no, it was… a real question."},
-  n8:{text:"There's a little Italian place downstairs. On Thursdays they make huge tiramisus.", choices:["“Is that an invitation?”","“Only if you sign off on my forecasts first.”","“I eat at my desk, too much work.”"]},
-  n9a:{text:"Maybe it is. Thursday, 12:30?"},
-  n9b:{text:"Deal. A negotiator, too."},
-  n9c:{text:"I understand. Another time, maybe."},
-  n10:{text:"By the way, the pallet supplier chased me again. Could you take a look at his order?"},
-  n11:{text:"Thanks. With you in Purchasing, it feels like Supply Chain can finally breathe."},
-  n12:{text:"So… Thursday, the tiramisu, is it still on?", choices:["“Only if you tell me how your planning works.”","“We'll see… if my suppliers deliver on time.”","“I have a supplier audit that day.”"]},
-  n13a:{text:"It's a date. I'll bring my best charts."},
-  n13b:{text:"Then I'll keep my fingers crossed for your suppliers."},
-  n13c:{text:"Oh… Another time, then."}
+  M0:{text:"Hello again, Rachel! This morning went by so fast, so let me introduce myself properly: Mickaël, from Supply Chain. Stock, deliveries, schedules, that's me. We'll be working together a lot.",
+    choices:["“Nice to meet you, Mickaël! I'm Rachel, the new buyer. I can't wait to work with you.”","“Nice to meet you! So you're the one I call when a delivery is late?”","“Hello. Thanks, but I have a lot of work waiting for me.”"]}
 };
 /* ===== QCM : cours « Sourcing et présélection des fournisseurs » =====
    4 manches : 2 sur le sourcing, 2 sur la présélection. 3 questions tirées au hasard à chaque manche.
@@ -901,7 +886,7 @@ function reset(){
   MAP.leave();
   $("prologue").hidden = true;
   buildFlirts(); ["warnMail","updMail","fiche","noah","sarah"].forEach(id=>$(id).hidden = true); $("henri").hidden = false;
-  S = {mood:0, apol:0, lastMood:0, pro:null, love:50, perf:70, errors:0, lives:HEARTS, node:"n1", recv:0, counted:{}, pendingMail:false, scene:"bureau", inQcm:false, ended:false, interrupt:null, qIndex:0, qTimer:null};
+  S = {mood:0, apol:0, lastMood:0, pro:null, love:50, perf:70, errors:0, lives:HEARTS, node:"M0", recv:0, counted:{}, pendingMail:false, scene:"bureau", inQcm:false, ended:false, interrupt:null, qIndex:0, qTimer:null};
   setScene("bureau");
   QUIET = true; setExp("rachele","neutre"); setExp("henri","neutre"); QUIET = false;
   $("henri").classList.remove("close");
@@ -1020,7 +1005,7 @@ function render(){
   if (S.brk) return showBreak();
   if (S.interrupt){
     const step = S.interrupt.steps[S.interrupt.i];
-    if (step.cast) cast(step.cast);
+    if (step.cast != null) cast(step.cast);
     if (step.exp) for (const k in step.exp) setExp(k, step.exp[k]);
     show(step.who, tr(step.text));
     $("next").hidden = false;
@@ -1089,7 +1074,7 @@ $("next").onclick = ()=>{
 };
 
 function advance(){
-  if (S.pendingMail && !S.need && !S.qDone) return sarahComes();   // avant la première manche, Sarah apporte son besoin
+  if (!S.need) return sarahComes();   // Mickaël vient de se présenter, Rachel a répondu : Sarah apporte son besoin
   if (S.pendingMail){ S.pendingMail = false; return openMail(); }
   render();
 }
@@ -1102,12 +1087,14 @@ function setScene(sc){
 
 /* ---- Sarah (appro) soumet son besoin, juste avant la première manche ---- */
 const BESOIN = [
-  {who:"henri", cast:"henri", exp:{henri:"surpris", rachele:"neutre"}, text:{fr:"Tiens, voilà Sarah, de l'appro. Et quand elle marche aussi vite, c'est qu'elle a besoin de toi.",en:"Look, here comes Sarah, from Procurement. And when she walks that fast, it means she needs you."}},
-  {who:"sarah", cast:"sarah", exp:{rachele:"neutre"}, text:{fr:"Pardon de vous interrompre, tous les deux ! Rachel, j'ai un besoin pour toi, et il est urgent.",en:"Sorry to interrupt, you two! Rachel, I have a need for you, and it's urgent."}},
+  {who:"henri", cast:"henri", exp:{henri:"sourire", rachele:"neutre"}, text:{fr:"Ah, voilà Sarah, de l'appro. Je vous laisse entre vous. À tout à l'heure, Rachel !",en:"Ah, here comes Sarah, from Procurement. I'll leave you two to it. See you later, Rachel!"}},
+  {who:"sarah", cast:"sarah", text:{fr:"Coucou Rachel, et bienvenue ! Georges, le directeur achats, m'a parlé de toi. Ça tombe bien : j'ai une petite commande à te confier.",en:"Hi Rachel, and welcome! Georges, the purchasing director, told me about you. Perfect timing: I have a little order for you."}},
   {who:"sarah", text:{fr:"Il me faut un nouveau fournisseur de cartons : 5 000 cartons solides par mois, les premiers dans 3 semaines, et 2 500 € par mois maximum.",en:"I need a new box supplier: 5,000 sturdy boxes a month, the first ones in 3 weeks, and €2,500 a month at most."}},
   {who:"rachele", exp:{rachele:"sourire"}, text:{fr:"(Quoi, combien, quand, quel budget… Son besoin est complet. Je note tout !)",en:"(What, how many, when, what budget… Her need is complete. I'm writing it all down!)"}},
-  {who:"sarah", exp:{rachele:"neutre"}, text:{fr:"D'abord, tu me cherches des fournisseurs : c'est le sourcing. Ensuite, tu gardes les meilleurs : c'est la présélection. Je compte sur toi !",en:"First, you look for suppliers: that's sourcing. Then you keep the best ones: that's preselection. I'm counting on you!"}},
-  {who:"henri", cast:"henri", exp:{henri:"sourire", rachele:"fiere"}, text:{fr:"Je te laisse travailler, alors. Mais je ne suis pas loin…",en:"I'll let you work, then. But I won't be far…"}}
+  {who:"sarah", exp:{rachele:"neutre"}, text:{fr:"D'abord, tu me cherches des fournisseurs : c'est le sourcing. Ensuite, tu gardes les meilleurs : c'est la présélection. Je compte sur toi. Allez, je file !",en:"First, you look for suppliers: that's sourcing. Then you keep the best ones: that's preselection. I'm counting on you. Right, I'm off!"}},
+  {who:"narr", cast:"", exp:{rachele:"stresse"}, text:{fr:"Sarah repart aussi vite qu'elle est venue. Te voilà toute seule devant ton écran.",en:"Sarah leaves as fast as she came. You're all alone in front of your screen."}},
+  {who:"rachele", exp:{rachele:"stresse"}, text:{fr:"(Ok… Faut pas que je merde. C'est mon premier jour, il faut que je réussisse à faire mes preuves.)",en:"(Ok… I can't mess this up. It's my first day, I have to prove myself.)"}},
+  {who:"rachele", exp:{rachele:"fiere"}, text:{fr:"(Allez Rachel, respire. Un besoin, une méthode, et c'est parti !)",en:"(Come on Rachel, breathe. One need, one method, and off we go!)"}}
 ];
 const BESOIN_NOTE = {fr:"Besoin de Sarah (appro) : 5 000 cartons solides par mois, les premiers sous 3 semaines, 2 500 € par mois maximum.",en:"Sarah's need (Procurement): 5,000 sturdy boxes a month, the first ones within 3 weeks, €2,500 a month at most."};
 function sarahComes(){
@@ -1159,6 +1146,7 @@ function ending(){
 /* ---- QCM ---- */
 const theme = n => t(n <= 2 ? "thSourcing" : "thPresel");   // manches 1 et 2 : sourcing ; 3 et 4 : présélection
 function startQcm(){
+  cast("henri");
   setScene("ecran"); updateHud(); setExp("rachele","stresse");
   S.qDone = (S.qDone||0) + 1;
   // 3 questions tirées au hasard dans la partie du cours de cette manche
@@ -1741,7 +1729,7 @@ const NOAH = {
     {fr:"Hé, ça arrive à tout le monde. Même les meilleurs acheteurs se trompent au début.", en:"Hey, it happens to everyone. Even the best buyers make mistakes at first."},
     {fr:"Ne t'inquiète pas : Mickaël râle, mais il ne pense pas la moitié de ce qu'il dit.", en:"Don't worry: Mickaël grumbles, but he doesn't mean half of what he says."},
     {fr:"Une erreur, c'est juste une info de plus pour progresser. Respire un coup.", en:"A mistake is just one more piece of info to improve. Take a breath."},
-    {fr:"Courage, tu es là depuis une semaine et tu te débrouilles déjà très bien.", en:"Hang in there, you've been here a week and you're already doing great."}
+    {fr:"Courage, tu viens d'arriver et tu te débrouilles déjà très bien.", en:"Hang in there, you've only just arrived and you're already doing great."}
   ],
   offer:{fr:`Je passais justement pour la maintenance : je peux lancer la mise à jour de tes données sur ${SOFT}. Elle te prépare une fiche sur ce que tu viens de rater.`,
          en:`I was just doing IT maintenance: I can run the update of your data on ${SOFT}. It'll prepare a sheet on what you just missed.`},
@@ -1867,7 +1855,7 @@ const TIPS = [
 /* missions du directeur : MISSIONS[manche]. La première réponse est la bonne (l'ordre est mélangé à l'écran).
    À partir de la manche 2, elles suivent le besoin de Sarah : 5 000 cartons par mois. */
 const MISSIONS = [
- {brief:["Te voilà, Rachel ! Première mission : la logistique veut 30 nouveaux PC portables. Demande conseil à Julie, Marc et Sarah, puis reviens me dire par quoi tu commences.","There you are, Rachel! First mission: logistics wants 30 new laptops. Ask Julie, Marc and Sarah for advice, then come back and tell me where you start."],
+ {brief:["Te voilà, Rachel ! Première mission : la logistique veut 30 nouveaux PC portables. Julie, Marc et Sarah peuvent te conseiller, si tu veux.","There you are, Rachel! First mission: logistics wants 30 new laptops. Julie, Marc and Sarah can advise you, if you like."],
   ask:["Alors, ces 30 PC pour la logistique : par quoi tu commences ?","So, these 30 laptops for logistics: where do you start?"],
   o:[["Je demande à la logistique ce dont elle a vraiment besoin.","I ask logistics what they really need."],["J'envoie une RFQ à tous les fournisseurs que je trouve.","I send an RFQ to every supplier I find."],["Je signe avec le premier fournisseur trouvé, on gagnera du temps.","I sign with the first supplier I find, it'll save time."]],
   ok:["Exactement. Le prescripteur d'abord, les fournisseurs ensuite. Beau début !","Exactly. The prescriber first, suppliers next. Great start!"],
@@ -1891,11 +1879,12 @@ const MISSIONS = [
 Object.assign(UI, {
   mIntro:{fr:"Lundi, 9 h 02. Open space du 3e étage. Tu viens à peine d'arriver que Georges, ton directeur achats, vient déjà vers toi.",en:"Monday, 9:02 a.m. Third-floor open space. You've only just arrived, and Georges, your purchasing director, is already walking up to you."},
   mPause:{fr:n=>`Petite pause avant la manche ${n}. Georges a une nouvelle mission pour toi, et l'équipe a de nouveaux conseils. Tu peux revenir à ton bureau quand tu veux.`,en:n=>`A short break before round ${n}. Georges has a new mission for you, and the team has new tips. You can go back to your desk anytime.`},
-  mGoal0:{fr:"Va voir Georges, ton directeur achats",en:"Go and see Georges, your purchasing director"},
-  mGoal1:{fr:n=>`Demande conseil à Julie, Marc et Sarah : ${n}/3`,en:n=>`Ask Julie, Marc and Sarah for advice: ${n}/3`},
-  mGoal2:{fr:"Retourne voir Georges avec ta réponse",en:"Go back to Georges with your answer"},
+  mGoal0:{fr:"Va voir Mickaël à ton bureau, ou rencontre l'équipe",en:"Go and see Mickaël at your desk, or meet the team first"},
+  mGoal1:{fr:n=>`Conseils, si tu veux : ${n}/3. Sinon, va voir Mickaël !`,en:n=>`Tips, if you like: ${n}/3. Otherwise, go and see Mickaël!`},
+  mGoal2:{fr:"Réponds à Georges, ou va voir Mickaël à ton bureau",en:"Answer Georges, or go and see Mickaël at your desk"},
   mGoalDesk:{fr:"Retourne à ton bureau voir Mickaël",en:"Go back to your desk to see Mickaël"},
-  mWait:{fr:"Prends le temps d'écouter Julie, Marc et Sarah. Je t'attends ici.",en:"Take the time to listen to Julie, Marc and Sarah. I'll wait here."},
+  mWait:{fr:"Prends ton temps. Julie, Marc et Sarah sont là si tu as besoin. Et si tu es pressée, Mickaël est à ton bureau.",en:"Take your time. Julie, Marc and Sarah are there if you need them. And if you're in a hurry, Mickaël is at your desk."},
+  mReady:{fr:"Tu as déjà une idée, ou tu préfères demander conseil à l'équipe avant ?",en:"Do you already have an idea, or would you rather ask the team for advice first?"}, mNow:{fr:"Je réponds tout de suite",en:"I'll answer right now"}, mLater:{fr:"Je demande d'abord conseil",en:"I'll ask for advice first"},
   mDone:{fr:"Beau travail. File à ton bureau, je crois que quelqu'un t'attend…",en:"Nice work. Off to your desk, I think someone is waiting for you…"},
   doorShort:{fr:"Sortir",en:"Go out"}, doorSign:{fr:"Open space",en:"Open space"},
   doorTips:{fr:n=>`${n} conseil${n>1?"s":""} à récupérer`,en:n=>`${n} tip${n>1?"s":""} to collect`},
@@ -1940,7 +1929,7 @@ function syncDoor(){
     if ($("doorSign").textContent !== t("doorSign")) $("doorSign").textContent = t("doorSign");
     const a = t("doorOut")+(n ? " · "+tr(UI.doorTips)(n) : ""); if ($("door").getAttribute("aria-label") !== a) ["door","doorBtn"].forEach(id=>$(id).setAttribute("aria-label", a));
     /* bulle d'aide : une fois par manche, quand la discussion reprend */
-    if (!S.brk && S.hintR !== (S.qDone||0)){ S.hintR = S.qDone||0; $("doorHint").textContent = n ? tr(UI.doorHint)(n) : t("doorHint0"); hintEnd = performance.now()+9000; }
+    if (!S.brk && S.node !== "M0" && S.hintR !== (S.qDone||0)){ S.hintR = S.qDone||0; $("doorHint").textContent = n ? tr(UI.doorHint)(n) : t("doorHint0"); hintEnd = performance.now()+9000; }
   }
   const show = on && !S.brk && performance.now() < hintEnd; if ($("doorHint").hidden === show) $("doorHint").hidden = !show;
 }
@@ -2124,11 +2113,16 @@ const openSheet = (r, cb)=>fillFiche(`${tr(NOAH.ficheTitle)} · ${t("round")} ${
 /* ===== L'accueil de Georges, au tout début : [qui, français, anglais] ===== */
 const WELCOME = [
   ["georges","Bonjour Rachel, et bienvenue chez Innovatech ! Moi, c'est Georges, ton directeur achats. Toute l'entreprise et toute l'équipe sont très heureuses de t'accueillir.","Hello Rachel, and welcome to Innovatech! I'm Georges, your purchasing director. The whole company and the whole team are very happy to have you with us."],
-  ["georges","Mais je préfère être honnête : en ce moment, la production a de gros besoins, et elle compte sur nous. Tu te dois d'être à la hauteur.","But I'd rather be honest: right now, production has major needs, and it's counting on us. You have to be up to the job."],
-  ["georges","Je prie pour que ton expérience et ton professionnalisme suffisent à épauler la production. Et entre nous, j'y crois.","I'm praying that your experience and your professionalism will be enough to support production. And between you and me, I believe they will."],
-  ["georges","Alors bonne chance, et bon courage ! Quand tu es prête, viens me voir à mon bureau : j'ai une première mission pour toi.","So good luck, and hang in there! When you're ready, come and see me at my desk: I have a first mission for you."],
-  ["rachele","(Être à la hauteur… Allez Rachel, tu vas leur montrer !)","(Be up to the job… Come on Rachel, you'll show them!)"]
+  ["georges","Ici, on fabrique des pompes et des pistolets à peinture. À cet étage, tu as les bureaux. En bas, par l'ascenseur, tu as l'atelier de production.","Here, we make pumps and spray guns for paint. The offices are on this floor. Downstairs, by elevator, is the production workshop."],
+  ["georges","Je préfère être honnête : en ce moment, la production a de gros besoins, et elle compte sur nous. Je prie pour que ton expérience et ton professionnalisme suffisent à l'épauler. Tu te dois d'être à la hauteur !","I'd rather be honest: right now, production has major needs, and it's counting on us. I'm praying that your experience and your professionalism will be enough to support it. You have to be up to the job!"],
+  ["georges","Pour ton intégration, si tu as besoin d'explications sur ton métier, ou au moindre problème, va voir Julie, Marc et Sarah. Ce n'est pas obligatoire, c'est toi qui choisis.","To help you settle in, if you need your job explained, or if you have any problem, go and see Julie, Marc and Sarah. It's not compulsory, it's up to you."],
+  ["georges","Et si tu veux une petite mission, passe à mon bureau. Bonne chance Rachel, et bon courage !","And if you'd like a little mission, stop by my desk. Good luck Rachel, and hang in there!"]
 ];
+/* Rachel choisit ; « Aller directement au QCM » n'apparaît que si on a déjà joué */
+const PLAN_A = {ask:{fr:"(Être à la hauteur… Bon, par quoi je commence ?)",en:"(Be up to the job… Right, where do I start?)"},
+  visit:{fr:"Visiter l'open space et rencontrer l'équipe",en:"Explore the open space and meet the team"}, desk:{fr:"Aller directement voir Mickaël à mon bureau",en:"Go straight to Mickaël at my desk"},
+  again:{fr:"Lundi, 9 h 02. Tu connais déjà la maison ! Par où veux-tu commencer ?",en:"Monday, 9:02 a.m. You already know the place! Where do you want to start?"}, listen:{fr:"Écouter l'accueil de Georges",en:"Listen to Georges's welcome"}, qcm:{fr:"Passer directement au premier QCM",en:"Go straight to the first quiz"}};
+let dejaJoue = false; try{ dejaJoue = localStorage.getItem("lc_deja_joue") === "1"; }catch(e){}
 /* ===== Les collègues qui se promènent : name = prénom et métier, hi = bulle quand Rachel passe, lines = ce qu'ils disent (à tour de rôle) ===== */
 const PNJ = {
   leo:{name:["Léo · Monteur pompes","Léo · Pump Assembler"], hi:["Salut !","Hi!"], lines:[
@@ -2442,7 +2436,6 @@ const MAP = (()=>{
   let raf = 0, last = 0, cw = 0, ch = 0, VW = 780, vw = 780, cam = {x:0,y:0}, snap = true, keys = {}, joy = null, path = null, goalNpc = null, near = null, talk = null, seen = {}, stuck = 0, moving = false, hiT = {};
   const done3 = ()=>TEAM.every(k=>seen[k]);
   const stage = ()=>seen.mission ? 3 : !seen.brief ? 0 : done3() ? 2 : 1;   // étape de la quête de Georges
-  const mustTour = ()=>round() === 0 && !seen.mission;
   const Q = ()=>S.rene = S.rene || {st:0, info:{}, tries:0};                 // quête de René, au magasin
   const qLeft = ()=>["leo","samuel","maya"].filter(k=>!Q().info[k]);
 
@@ -2516,12 +2509,12 @@ const MAP = (()=>{
       TEAM.forEach(k=>{ if (!seen[k] && stage() > 0) add(k,"#e08a2e","!"); });
       if (stage() === 0 || stage() === 2) add("georges","#3f8f7a","!");
       if ((S.cours||{})[0] && !seen.noah) add("noah","#2e9e4f","?");
-      if (!mustTour()) a.push({X:CHAIR[0],Y:CHAIR[1]*SY-82,c:"#d9604a",s:"♥"});
-      if (!mustTour() && q.st < 3) a.push({X:L.X,Y:L.top-16,c:"#4f7fae",s:"▼"});
+      a.push({X:CHAIR[0],Y:CHAIR[1]*SY-82,c:"#d9604a",s:"♥"});
+      if (q.st < 3) a.push({X:L.X,Y:L.top-16,c:"#4f7fae",s:"▼"});
     } else {
       if (q.st === 0 || (q.st === 1 && !qLeft().length)) add("rene","#e08a2e","!");
       if (q.st === 1) qLeft().forEach(k=>add(k,"#3f8f7a","?"));
-      if (q.st === 3 || mustTour()) a.push({X:L.X,Y:L.top-16,c:"#4f7fae",s:"▲"});
+      if (q.st === 3) a.push({X:L.X,Y:L.top-16,c:"#4f7fae",s:"▲"});
     }
     return a;
   }
@@ -2691,8 +2684,7 @@ const MAP = (()=>{
     if (N){ const v = vis(N); me.ang = Math.atan2(v.X-me.x,(v.Y/SY-me.y)*.55); }
     if (id === "lift") return ride();
     if (id === "rene") return talkRene();
-    if (id === "desk" || (id === "henri" && !mustTour())){
-      if (mustTour()) return say([["rachele",UI.mNotYet]]);
+    if (id === "desk" || id === "henri"){
       if (id === "henri") return sit();
       me.seat = CHAIR; me.hop = .3; keys = {}; return void setTimeout(()=>{ if (S.map) sit(); }, 650);
     }
@@ -2705,13 +2697,13 @@ const MAP = (()=>{
     if (id === "georges"){
       const M = MISSIONS[r], st = stage(), first = [["georges",L2(M.brief)]];
       if (st === 3) return say([["georges",UI.mDone]]);
-      if (st === 1) return say([["georges",UI.mWait]]);
-      if (st === 0 && !done3()) return say(first, ()=>{ seen.brief = true; sfx("mail"); refresh(); });
-      const answer = good => { talk.lines.push(["georges",L2(good ? M.ok : M.no)]); talk.i++; seen.brief = seen.mission = true; sfx(good ? "win" : "bad"); if (good) changePerf(10); refresh(); $("next").focus({preventScroll:true}); };
-      const opts = shuffle(M.o.map((o,i)=>({t:L2(o), fn:()=>answer(i === 0)})));
-      return say([...(st === 0 ? first : []), ["georges",L2(M.ask),opts]], ()=>{ if (Q().st === 0 && !S.liftTip){ S.liftTip = true; say([["georges",UI.mLiftTip]]); } });
+      const more = (...L)=>{ talk.lines.push(...L); talk.i++; refresh(); $("next").focus({preventScroll:true}); };
+      const answer = good => { seen.brief = seen.mission = true; sfx(good ? "win" : "bad"); if (good) changePerf(10); more(["georges",L2(good ? M.ok : M.no)]); };
+      const ask = ["georges",L2(M.ask),shuffle(M.o.map((o,i)=>({t:L2(o), fn:()=>answer(i === 0)})))];
+      /* on peut répondre tout de suite, ou demander conseil avant : au choix */
+      const ready = ["georges",UI.mReady,[{t:UI.mNow,fn:()=>more(ask)},{t:UI.mLater,fn:()=>{ seen.brief = true; sfx("mail"); more(["georges",UI.mWait]); }}]];
+      return say([...(seen.brief ? [] : first), done3() ? ask : ready], ()=>{ if (seen.mission && Q().st === 0 && !S.liftTip){ S.liftTip = true; say([["georges",UI.mLiftTip]]); } });
     }
-    if (id === "henri") return say([["henri",UI.mHenri]]);
     if (id === "noah") return say([["noah",!(S.cours||{})[0] ? UI.mNoah1 : ()=>tr(UI.mNoah)(r+1)]], ()=>{ seen.noah = true; if ((S.cours||{})[0]) openCourse(0, ()=>{ refresh(); cv.focus({preventScroll:true}); }); });
     say(TIPS[r][id].map(([fr,en])=>[id,{fr,en}]), ()=>{
       if (seen[id]) return;
@@ -2721,7 +2713,8 @@ const MAP = (()=>{
   $("mAct").onclick = act;
   $("mNotes").onclick = ()=>fillFiche(t("mNotes"), t("mNotesSub"), (S.notes||[]).length ? S.notes : [UI.mNoNotes], ()=>cv.focus({preventScroll:true}));
   /* on reprend la discussion exactement là où on l'avait laissée */
-  function sit(){ leave(); setExp("rachele","neutre"); $("next").textContent = t("next"); render(); }
+  function sit0(){ leave(); setExp("rachele","neutre"); $("next").textContent = t("next"); }
+  function sit(){ sit0(); render(); }
 
   function enter(){
     clearNotifs(); S.map = true; S.seenBy = S.seenBy || {}; seen = S.seenBy[round()] = S.seenBy[round()] || {}; keys = {}; joy = null; talk = null; moving = false; trip = null; loadFile("musique_open"); loadFile("musique_ascenseur"); $("mFade").classList.remove("on"); $("stage").classList.remove("riding");
@@ -2729,7 +2722,14 @@ const MAP = (()=>{
     $("mapwrap").hidden = false; $("stage").classList.add("mapping","walking"); size();
     cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick);
     bossHome();
-    if (!again){ bossGreets(); snap = true; return say([["narr",UI.mIntro], ...WELCOME.map(l=>[l[0],{fr:l[1],en:l[2]}])], ()=>{ BOSS.path = plan(BOSS.x,BOSS.y,HOME.x,HOME.y); }); }
+    if (!again){
+      bossGreets(); snap = true; const home = ()=>{ BOSS.path = plan(BOSS.x,BOSS.y,HOME.x,HOME.y); }, end = ()=>{ talk = null; $("stage").classList.add("walking"); cv.focus({preventScroll:true}); refresh(); home(); };
+      const desk = ()=>{ end(); tap("desk"); }, choice = [{t:PLAN_A.visit,fn:end},{t:PLAN_A.desk,fn:desk}], hello = [...WELCOME.map(l=>[l[0],{fr:l[1],en:l[2]}]), ["rachele",PLAN_A.ask,choice]];
+      const quiz = ()=>{ sit0(); S.need = true; S.node = "f0"; S.notes = S.notes || []; S.notes.push(BESOIN_NOTE); openMail(); };
+      const first = dejaJoue ? ["narr",PLAN_A.again,[{t:PLAN_A.listen,fn:()=>{ talk.i++; refresh(); }},...choice,{t:PLAN_A.qcm,fn:quiz}]] : ["narr",UI.mIntro];
+      dejaJoue = true; try{ localStorage.setItem("lc_deja_joue","1"); }catch(e){}
+      return say([first, ...hello]);
+    }
     say([["narr", ()=>round() ? tr(UI.mPause)(round()+1)+(Q().st < 3 ? " "+t("mPauseR") : "") : t("mBack")]]);
   }
   const F0 = FLOORS.bureau;
@@ -2738,7 +2738,7 @@ const MAP = (()=>{
   return {EXTRA, FLOORS, get floor(){ return FL; }, get NPC(){ return NPC; }, get extras(){ return extras; }, get cam(){ return {...cam,zoom}; }, get moving(){ return moving; }, get trip(){ return trip; }, plan, scr, vis, choose, take, setFloor, enter, leave, next, refresh, tap, me, DESK, free, act:()=>act(), near:()=>near};
 })();
 
-function newGame(){ stopLoops(); stopAmbience(); stopGroupLaugh(); reset(); ficheCb = null; S.node = "f0"; MAP.enter(); }   // la partie commence dans l'open space
+function newGame(){ stopLoops(); stopAmbience(); stopGroupLaugh(); reset(); ficheCb = null; S.node = "M0"; MAP.enter(); }   // la partie commence dans l'open space
 $("play").onclick = ()=>{ preloadFiles(); playFile("talons", .8); $("title").hidden = true; newGame(); };
 reset();
 </script>
