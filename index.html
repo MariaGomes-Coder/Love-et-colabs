@@ -447,13 +447,14 @@ body.fs .fq{font-size:clamp(18px,2.8vh,26px)} body.fs .fa,body.fs .fx{font-size:
 #mAct{background:linear-gradient(180deg,#5fb39d,#3a8671);box-shadow:0 3px 0 #27604f,0 6px 14px #3a867144}
 #mNotes{color:#6b4226;border-color:#d9a76a;box-shadow:0 4px 0 #c08d52,0 8px 18px #6b422633}
 #mNotes b{background:#e08a2e}
-.mfade{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#0c0a0d;color:#fff6e2;opacity:0;pointer-events:none;transition:opacity .45s ease;text-align:center;padding:16px}
+.mfade{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#0c0a0d;color:#fff6e2;opacity:0;pointer-events:none;transition:opacity .4s ease;text-align:center;padding:16px}
 .mfade.on{opacity:1;pointer-events:auto}
 .mfade span{font-size:clamp(18px,3vw,30px);color:#ffcf5a;animation:liftarrow 1s ease-in-out infinite}
 .mfade b{font-family:"Fredoka",var(--f-body);font-weight:600;font-size:clamp(54px,11vw,110px);line-height:1;color:#ffcf5a}
 .mfade p{margin:6px 0 0;font-weight:700;font-size:clamp(15px,2vw,21px)}
 @keyframes liftarrow{50%{transform:translateY(5px);opacity:.5}}
 .stage.riding .mbtns,.stage.riding .joy,.stage.riding .goal{visibility:hidden}
+.mfade.on{transition-duration:.25s}
 .name.georges,.box .name.georges{color:#a4531d}.name.julie,.box .name.julie{color:#8a5a2c}.name.sarah,.box .name.sarah{color:#bf4632}.name.marc,.box .name.marc{color:#2f5580}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1293,7 +1294,7 @@ function breath(start, dur, vol=.05, freq=900){
 /* ===== Vrais sons (fichiers) ===== */
 const FILES = {talons:"talons.mp3", rachele_rire:"rachele_rire.mp3", coeur:"coeur.mp3", notif:"notif.mp3", mail:"mail.mp3",
   mickeal_rire:"mickeal_rire.mp3", mickeal_surpris1:"mickeal_surpris1.mp3", mickeal_surpris2:"mickeal_surpris2.mp3", mickeal_surpris3:"mickeal_surpris3.mp3",
-  yeah:"yeah.mp3", fin_triste_musique:"fin_triste_musique.mp3", pleurs:"pleurs.mp3", fin_heureuse_hey:"fin_heureuse_hey.mp3", fin_heureuse_musique:"fin_heureuse_musique.mp3", ambiance_bureau:"ambiance_bureau.mp3", angoisse:"angoisse.mp3", musique_fond:"musique_fond.mp3", musique_jeu:"musique_jeu.mp3", rires_groupe:"rires_groupe.mp3"};
+  yeah:"yeah.mp3", fin_triste_musique:"fin_triste_musique.mp3", pleurs:"pleurs.mp3", fin_heureuse_hey:"fin_heureuse_hey.mp3", fin_heureuse_musique:"fin_heureuse_musique.mp3", ambiance_bureau:"ambiance_bureau.mp3", angoisse:"angoisse.mp3", musique_fond:"musique_fond.mp3", musique_open:"musique_open.mp3", musique_ascenseur:"musique_ascenseur.mp3", musique_atelier:"musique_atelier.mp3", rires_groupe:"rires_groupe.mp3"};
 for (let i=1;i<=5;i++) FILES["mickeal_grogne"+i] = `mickeal_grogne${i}.mp3`;
 const BUF = {};
 function loadFile(k){
@@ -1454,6 +1455,13 @@ function emote(who, exp){
    - bruit de bureau très discret : tout le jeu (conversations, mail, QCM)
    Rien pendant les fins ni sur l'ascenseur / l'ambiance bureau du prologue. */
 const BG = {};   // piste -> {src, g, on}
+/* musiques de la carte, en secondes : debut = où on commence, boucle = [retour, fin] sans coupure, vol = volume, entree / sortie = fondus */
+const MUSIQUES = {
+  musique_open:{debut:0, boucle:[3, 83], vol:.3, entree:1, sortie:.4},
+  musique_ascenseur:{debut:0, boucle:[0, 60], vol:.75, entree:.08, sortie:.35},
+  musique_atelier:{debut:0, boucle:[5.069, 71.2759], vol:.36, entree:.08, sortie:.4}
+};
+const MUSIQUE_MICKAEL = "musique_open";   // pendant les discussions avec Mickaël
 const BG_VOL = {musique_fond:.5, musique_jeu:.18, bureau_jeu:.12};
 const BG_FILE = {musique_fond:"musique_fond", musique_jeu:"musique_jeu", bureau_jeu:"ambiance_bureau"};
 function inGame(){
@@ -1461,7 +1469,7 @@ function inGame(){
     $("sad").hidden && $("happy").hidden && $("finale").hidden && $("victory").hidden;
 }
 function wanted(){
-  const w = {musique_fond:false, musique_jeu:false, bureau_jeu:false};
+  const w = {musique_fond:false, musique_jeu:false, bureau_jeu:false, musique_open:false, musique_ascenseur:false, musique_atelier:false};
   if (!S) return w;
   if (!$("title").hidden){ w.musique_fond = PREF.music; return w; }
   if (!$("prologue").hidden){
@@ -1470,7 +1478,8 @@ function wanted(){
     return w;
   }
   if (inGame()){
-    w.musique_jeu = PREF.music && S.scene === "bureau" && !S.inQcm;   // musique pendant les dialogues
+    if (S.map){ const k = MAP.trip ? "musique_ascenseur" : MAP.floor === "atelier" ? "musique_atelier" : "musique_open"; w[k] = PREF.music; w.bureau_jeu = PREF.sfx && k === "musique_open"; return w; }
+    w[MUSIQUE_MICKAEL] = PREF.music && S.scene === "bureau" && !S.inQcm;   // musique pendant les dialogues
     w.bureau_jeu = PREF.sfx;                                           // bruit de bureau sur toute la partie jeu
   }
   return w;
@@ -1479,6 +1488,7 @@ function fadeTrack(k, on){
   const T = BG[k] || (BG[k] = {on:false});
   if (T.on === on || !audio()) return;
   T.on = on;
+  if (MUSIQUES[k]) return mapTrack(k, T, on);
   if (on){
     Promise.resolve(loadFile(BG_FILE[k])).then(buf=>{
       if (!buf || !T.on) return;
@@ -1490,8 +1500,18 @@ function fadeTrack(k, on){
       const t = AC.currentTime; T.g.gain.cancelScheduledValues(t); T.g.gain.setValueAtTime(T.g.gain.value, t); T.g.gain.linearRampToValueAtTime(BG_VOL[k], t + 1.5);
     });
   } else if (T.g){
-    const t = AC.currentTime; T.g.gain.cancelScheduledValues(t); T.g.gain.setValueAtTime(T.g.gain.value, t); T.g.gain.linearRampToValueAtTime(0, t + .8);
+    const t = AC.currentTime; T.g.gain.cancelScheduledValues(t); T.g.gain.setValueAtTime(T.g.gain.value, t); T.g.gain.linearRampToValueAtTime(0, t + (S && S.map ? .35 : .8));
   }
+}
+/* chaque musique de la carte repart de son début quand on arrive */
+function mapTrack(k, T, on){
+  const M = MUSIQUES[k], s0 = T.src;
+  if (!on){ if (s0){ const g = T.g, t = AC.currentTime; T.src = T.g = null; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + M.sortie); s0.stop(t + M.sortie + .1); } return; }
+  Promise.resolve(loadFile(k)).then(buf=>{
+    if (!buf || !T.on || T.src) return;
+    const s = AC.createBufferSource(), g = AC.createGain(), t = AC.currentTime; s.buffer = buf; s.loop = true; s.loopStart = M.boucle[0] < buf.duration ? M.boucle[0] : 0; s.loopEnd = Math.min(M.boucle[1], buf.duration);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(M.vol, t + M.entree); s.connect(g); g.connect(AC.destination); s.start(t, M.debut); T.src = s; T.g = g;
+  });
 }
 let bgmOn = false;
 function syncMusic(){
@@ -1499,11 +1519,11 @@ function syncMusic(){
   if (!$("settings").hidden) return;           // ouvrir les paramètres ne change rien
   const w = wanted();
   for (const k in w) fadeTrack(k, w[k]);
-  bgmOn = w.musique_fond || w.musique_jeu;
+  bgmOn = Object.keys(w).some(k=>k !== "bureau_jeu" && w[k]);
 }
 setInterval(syncMusic, 250);
 function startMusic(){ audio(); syncMusic(); }
-function stopMusic(){ fadeTrack("musique_fond", false); fadeTrack("musique_jeu", false); }
+function stopMusic(){ fadeTrack("musique_fond", false); ["musique_jeu", ...Object.keys(MUSIQUES)].forEach(k=>fadeTrack(k, false)); }
 function savePrefs(){ try{ localStorage.setItem("lc-audio2", JSON.stringify(PREF)); }catch(e){} }
 
 /* ===== Panneau paramètres ===== */
@@ -2407,12 +2427,14 @@ const MAP = (()=>{
 
   /* ---- l'ascenseur : écran noir, puis l'autre étage ---- */
   function setFloor(f,x,y,ang){ FL = f; F = FLOORS[f]; NPC = NPC_ALL.filter(n=>n.f === f); extras = EXTRA.filter(e=>e.f === f); Object.assign(me,{x,y,ang,moving:false,seat:null}); near = null; path = null; goalNpc = null; snap = true; load(f); minis(f); }
+  const RIDE = 4500;                                        // durée du trajet (ms) : le temps d'entendre la musique d'ascenseur
+  let trip = null;
   function ride(){
     if (moving) return; moving = true; keys = {}; ju(); path = null; goalNpc = null; me.ang = Math.PI; const to = FL === "bureau" ? "atelier" : "bureau", N = FLOORS[to], o = $("mFade"); load(to); minis(to);
-    $("mFadeNo").textContent = F.no; $("mFadeTxt").textContent = t("mRide"); $("mFadeDir").textContent = to === "bureau" ? "▲" : "▼"; o.classList.add("on"); $("stage").classList.add("riding"); sfx("click");
-    setTimeout(()=>{ $("mFadeNo").textContent = N.no; $("mFadeTxt").textContent = tr(N.name); }, 1100);
-    const t0 = performance.now(); const open = ()=>{ const I = load(to); if ((!I.fond || !I.meubles) && !I.err && performance.now()-t0 < 12000) return setTimeout(open,120); sfx("mail"); setFloor(to,N.lift[0],N.lift[1]+8,0); refresh(); setTimeout(()=>{ o.classList.remove("on"); $("stage").classList.remove("riding"); moving = false; const q = Q(); if (to === "atelier" && !q.hi){ q.hi = true; say([["narr",UI.mShop]]); } else cv.focus({preventScroll:true}); },450); };
-    setTimeout(open,2100);
+    $("mFadeNo").textContent = F.no; $("mFadeTxt").textContent = t("mRide"); $("mFadeDir").textContent = to === "bureau" ? "▲" : "▼"; o.classList.add("on"); $("stage").classList.add("riding"); trip = to === "atelier" ? "down" : "up"; loadFile("musique_open"); loadFile("musique_atelier"); audio(); syncMusic();
+    setTimeout(()=>{ $("mFadeNo").textContent = N.no; $("mFadeTxt").textContent = tr(N.name); }, RIDE*.45);
+    const t0 = performance.now(); const open = ()=>{ const I = load(to); if ((!I.fond || !I.meubles) && !I.err && performance.now()-t0 < 12000) return setTimeout(open,120); setFloor(to,N.lift[0],N.lift[1]+8,0); refresh(); setTimeout(()=>{ o.classList.remove("on"); $("stage").classList.remove("riding"); moving = false; trip = null; syncMusic(); const q = Q(); if (to === "atelier" && !q.hi){ q.hi = true; say([["narr",UI.mShop]]); } else cv.focus({preventScroll:true}); },450); };
+    setTimeout(open, RIDE-450);
   }
 
   /* ---- dialogues ---- */
@@ -2489,7 +2511,7 @@ const MAP = (()=>{
   function sit(){ leave(); setExp("rachele","neutre"); $("next").textContent = t("next"); render(); }
 
   function enter(){
-    clearNotifs(); S.map = true; S.seenBy = S.seenBy || {}; seen = S.seenBy[round()] = S.seenBy[round()] || {}; keys = {}; joy = null; talk = null; moving = false; $("mFade").classList.remove("on"); $("stage").classList.remove("riding");
+    clearNotifs(); S.map = true; S.seenBy = S.seenBy || {}; seen = S.seenBy[round()] = S.seenBy[round()] || {}; keys = {}; joy = null; talk = null; moving = false; trip = null; loadFile("musique_open"); loadFile("musique_ascenseur"); $("mFade").classList.remove("on"); $("stage").classList.remove("riding");
     const again = round() || S.out; S.out = true; setFloor("bureau", again ? DESK.x : F0.start[0], again ? DESK.y : F0.start[1], again ? 0 : Math.PI);
     $("mapwrap").hidden = false; $("stage").classList.add("mapping","walking"); size();
     cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick);
@@ -2498,7 +2520,7 @@ const MAP = (()=>{
   const F0 = FLOORS.bureau;
   function leave(){ if (S) S.map = false; talk = null; moving = false; me.seat = null; cancelAnimationFrame(raf); $("mapwrap").hidden = true; $("stage").classList.remove("mapping","walking"); }
   new ResizeObserver(()=>{ if (S && S.map) size(); }).observe(cv);
-  return {EXTRA, FLOORS, get floor(){ return FL; }, get NPC(){ return NPC; }, get extras(){ return extras; }, get cam(){ return {...cam,zoom}; }, get moving(){ return moving; }, plan, scr, vis, choose, take, setFloor, enter, leave, next, refresh, tap, me, DESK, free, act:()=>act(), near:()=>near};
+  return {EXTRA, FLOORS, get floor(){ return FL; }, get NPC(){ return NPC; }, get extras(){ return extras; }, get cam(){ return {...cam,zoom}; }, get moving(){ return moving; }, get trip(){ return trip; }, plan, scr, vis, choose, take, setFloor, enter, leave, next, refresh, tap, me, DESK, free, act:()=>act(), near:()=>near};
 })();
 
 function newGame(){ stopLoops(); stopAmbience(); stopGroupLaugh(); reset(); ficheCb = null; S.node = "f0"; MAP.enter(); }   // la partie commence dans l'open space
