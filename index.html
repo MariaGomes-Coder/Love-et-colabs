@@ -1391,7 +1391,7 @@ function stopAmbience(){
 function duckBackground(sec){
   if (!AC) return;
   const n = AC.currentTime;
-  const gs = Object.values(BG).filter(T=>T.g && T.on).map(T=>[T.g, BG_VOL[Object.keys(BG).find(k=>BG[k]===T)]]);
+  const gs = Object.values(BG).filter(T=>T.g && T.on).map(T=>[T.g, (k=>(MUSIQUES[k] || {}).vol || BG_VOL[k] || .1)(Object.keys(BG).find(k=>BG[k]===T))]);
   if (AMB && AMB.g) gs.push([AMB.g, .55]);
   if (LAUGH) gs.push([LAUGH.g, .55]);
   gs.forEach(([g, v])=>{ g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n); g.gain.linearRampToValueAtTime(v*.25, n + .25); g.gain.setValueAtTime(v*.25, n + sec); g.gain.linearRampToValueAtTime(v, n + sec + .8); });
@@ -2448,14 +2448,20 @@ const MAP = (()=>{
   load("bureau"); minis("bureau"); setTimeout(()=>{ load("atelier"); minis("atelier"); }, 5000);
   /* planches : version réduite (plus nette quand on dessine petit) et jambes foncées pour la marche de côté */
   const SH = {};
+  /* le navigateur peut vider un canvas quand l'ordinateur se met en veille ou que la page reste longtemps ouverte :
+     on garde donc chaque copie sous forme d'image, qui ne se perd pas */
+  function keep(o, key, c){ o[key] = c; try{ c.toBlob(b=>{ if (!b) return; const i = new Image(); i.onload = ()=>{ o[key] = i; URL.revokeObjectURL(i.src); }; i.src = URL.createObjectURL(b); }); }catch(e){} return o; }
+  const renew = ()=>{ for (const k in SH) if (["m","d"].some(q=>SH[k][q] && SH[k][q].tagName === "CANVAS")) delete SH[k]; if (SHADOW.c.tagName === "CANVAS") keep(SHADOW,"c",mkShadow()); };
+  document.addEventListener("visibilitychange", ()=>{ if (!document.hidden) renew(); }); addEventListener("pageshow", ()=>renew()); cv.addEventListener("contextrestored", ()=>renew());
   function sheet(k){
     if (SH[k]) return SH[k]; const im = SHEET[k]; if (!im) return null;
     const mk = (w,h)=>{ const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; return [c,x]; };
-    if (MONO.includes(k)){ const [m,x] = mk(160,256); x.drawImage(im,0,0,160,256); return SH[k] = {im,m}; }
+    if (MONO.includes(k)){ const [m,x] = mk(160,256); x.drawImage(im,0,0,160,256); return keep(SH[k] = {im},"m",m); }
     const [m,x] = mk(640,256); x.drawImage(im,0,0,640,256); const [d,y] = mk(160,256); y.drawImage(im,640,0,320,512,0,0,160,256); y.globalCompositeOperation = "source-atop"; y.fillStyle = "#24183055"; y.fillRect(0,0,160,256);
-    return SH[k] = {im,m,d};
+    keep(SH[k] = {im},"m",m); return keep(SH[k],"d",d);
   }
-  const shadow = (()=>{ const c = document.createElement("canvas"); c.width = 128; c.height = 64; const x = c.getContext("2d"), q = x.createRadialGradient(64,64,4,64,64,62); q.addColorStop(0,"#3a1e10cc"); q.addColorStop(.45,"#3a1e1088"); q.addColorStop(1,"#3a1e1000"); x.scale(1,.5); x.fillStyle = q; x.fillRect(0,0,128,128); return c; })();
+  const mkShadow = ()=>{ const c = document.createElement("canvas"); c.width = 128; c.height = 64; const x = c.getContext("2d"), q = x.createRadialGradient(64,64,4,64,64,62); q.addColorStop(0,"#3a1e10cc"); q.addColorStop(.45,"#3a1e1088"); q.addColorStop(1,"#3a1e1000"); x.scale(1,.5); x.fillStyle = q; x.fillRect(0,0,128,128); return c; };
+  const SHADOW = keep({},"c",mkShadow());
   /* ---- un personnage : X, Y = ses pieds à l'écran (unités du décor) ---- */
   function puppet(k, X, Y, o){
     const s = sheet(k), mono = MONO.includes(k); if (!s) return; const big = zoom*U > .52, im = big ? s.im : s.m, q = big ? 1 : .5, h = HIP[k];
@@ -2471,7 +2477,7 @@ const MAP = (()=>{
       g.restore(); return;
     }
     const hop = o.hop ? Math.sin(o.hop/.3*3.14)*12 : 0; if (o.hop) Y -= 0;
-    g.drawImage(shadow,X-21,Y-9,48,17);
+    g.drawImage(SHADOW.c,X-21,Y-9,48,17);
     const sw = o.moving ? Math.sin(o.ph) : 0, bob = (o.moving ? Math.abs(Math.cos(o.ph))*1.7 : 0)+hop;
     g.save(); g.translate(X,Y-bob); if (flip) g.scale(-1,1);
     if (!o.moving){ const b = 1+Math.sin(o.tm/560+X)*.007; if (o.hello) g.rotate(Math.sin(o.tm/170)*.03); g.scale(1,b); part(0,512); }
